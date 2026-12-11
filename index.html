@@ -22,8 +22,8 @@
       defer
       src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"
     ></script>
-    <script defer src="js/app.js"></script>
-    <script defer src="js/export.js"></script>
+    <script defer src="js/app.js?v=urgencias1"></script>
+    <script defer src="js/export.js?v=urgencias1"></script>
   </head>
   <body>
     <header>
@@ -57,6 +57,7 @@
             <option>Consulta externa</option>
             <option>Cirugías</option>
             <option>Hospitalizaciones</option>
+            <option>Urgencias</option>
           </select>
         </label>
 
@@ -120,18 +121,18 @@
       <section class="cards">
         <article>
           <span>CLUES con EDS</span><strong id="cohort">—</strong
-          ><small>Unidades EDS con registros en el periodo, incluso sin histórico SINBA</small>
+          ><small>Unidades EDS con registros en el periodo, incluso sin histórico</small>
         </article>
         <article>
-          <span>SINBA 2025 · acumulado</span><strong id="sinba2025">—</strong
+          <span id="ref25Title">SINBA 2025 · acumulado</span><strong id="sinba2025">—</strong
           ><small>Hasta la semana de corte equivalente</small>
         </article>
         <article>
-          <span>SINBA 2026 · acumulado</span><strong id="sinba2026">—</strong
+          <span id="ref26Title">SINBA 2026 · acumulado</span><strong id="sinba2026">—</strong
           ><small>Hasta la semana de corte</small>
         </article>
         <article>
-          <span>EDS 2026 · acumulado</span><strong id="eds">—</strong
+          <span id="edsTitle">EDS 2026 · acumulado</span><strong id="eds">—</strong
           ><small>Hasta la semana de corte</small>
         </article>
         <article>
@@ -161,8 +162,7 @@
           aria-label="Comparación principal de tres series"
         ></div>
         <p class="note" id="emptyNotice" hidden>
-          Sin CLUES compartidas en esta área: los gráficos con valor cero no
-          representan ausencia de actividad institucional.
+          Sin CLUES EDS en esta selección. Si acaba de incorporar Urgencias, regenere los JSON.
         </p>
         <div class="interpretation">
           <strong></strong>
@@ -178,7 +178,7 @@
             <div class="panel-head">
               <div>
                 <h2>Relación histórica por entidad</h2>
-                <p>
+                <p id="mapSubtitle">
                   EDS 2026 / SINBA 2025 · El 100% representa igualdad de
                   volúmenes
                 </p>
@@ -196,7 +196,7 @@
             <div class="panel-head">
               <div>
                 <h2>Volúmenes comparativos por entidad</h2>
-                <p>
+                <p id="barsSubtitle">
                   SINBA 2025: referencia · EDS 2026: barra verde · SINBA 2026:
                   marca dorada
                 </p>
@@ -217,7 +217,7 @@
                 aria-label="Barras de volumen y marca de referencia por entidad"
               ></div>
             </div>
-            <p class="note">
+            <p class="note" id="barsNote">
               Las barras se superponen desde cero; no se suman registros de años
               diferentes. El porcentaje dentro de la barra verde es EDS 2026 /
               SINBA 2025.
@@ -226,7 +226,7 @@
           </div>
         </div>
       </section>
-      <!-- <footer id="status">Cargando información...</footer> -->
+      <p class="note" id="status" aria-live="polite">Cargando información...</p>
       <footer>
         <div class="footer-center">
           <strong>Coordinación de Planeación Estratégica</strong> · División de

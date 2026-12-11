@@ -82,3 +82,15 @@ Después de sustituir los archivos del proyecto, **es obligatorio reconstruir lo
 - El porcentaje EDS/SINBA de cada año utiliza únicamente CLUES con datos SINBA de ese año, para no mezclar universos.
 - El aviso del tablero informa cuántas CLUES carecen de referencia histórica por año.
 - Los conteos por CLUES no deben publicarse en GitHub Pages sin autorización institucional.
+
+## Actualización: Urgencias (SEUL / PHEDS)
+
+Se añade Urgencias como cuarto módulo. Configure `seul_urgencias.paths` (2025 y 2026) y `pheds_urgencias.path` (2026) en `config/sources.json`. Las rutas nuevas son ejemplos relativos a la raíz; sustitúyalas por las reales. Se supone `clues` y `fecha_alta` en ambas fuentes; ajuste los nombres exactos según los encabezados. CSV, Excel y Parquet son compatibles. Se cuentan filas, no folios únicos. La fecha de alta define semana ISO y mes calendario. Todas las CLUES PHEDS con actividad válida se incluyen; la referencia de cada año se evalúa independientemente. Los porcentajes utilizan solo unidades comparables. Los JSON anteriores se conservan; Urgencias permanece deshabilitado hasta regenerarlos.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/build_data.py --config config/sources.json
+python -m http.server 8000
+```
+
+Abra http://localhost:8000. Verifique Urgencias, CLUES sin histórico y fecha de corte antes de publicar. `python tests/test_build.py` ejecuta pruebas sintéticas. No publique fuentes clínicas; los JSON agregados requieren autorización institucional. El corte automático es la última semana ISO completa respecto a la fecha de ejecución, no una certificación de completitud de las fuentes. Puede fijarlo con `--as-of AAAA-MM-DD` (fecha posterior al domingo de corte). Las vistas mensuales mantienen el comportamiento previo de agregación por mes calendario al corte de generación.

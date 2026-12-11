@@ -17,6 +17,8 @@ const names = {
   eds_moce: "MoCE",
   eds_cir: "Cirugías",
   eds_hosp: "Hospitalizaciones",
+  seul_urgencias: "Urgencias",
+  pheds_urgencias: "Urgencias",
 };
 let data,
   quality,
@@ -196,13 +198,15 @@ function updateClues() {
   render();
 }
 
+const refName = s => s.area === "Urgencias" ? "SEUL" : "SINBA";
+const edsName = s => s.area === "Urgencias" ? "PHEDS" : "EDS";
 function scenarioName(s) {
   if (s.id === "integral_triple")
-    return `SINBA 2025 vs SINBA 2026 vs EDS ${
+    return `${refName(s)} 2025 vs ${refName(s)} 2026 vs EDS ${
       names[s.eds_source]
     } 2026 (${s.sinba_sources.map((k) => names[k]).join(" + ")})`;
   const left = s.sinba_sources.map((x) => names[x]).join(" + ");
-  return `SINBA ${s.sinba_year}: ${left} vs EDS 2026: ${names[s.eds_source]}`;
+  return `${refName(s)} ${s.sinba_year}: ${left} vs ${edsName(s)} 2026: ${names[s.eds_source]}`;
 }
 function visibleScenarios(area) {
   return data.escenarios.filter(
@@ -236,31 +240,31 @@ function seriesFor(s, rows, isCumulative) {
   return triple
     ? [
         {
-          name: "SINBA 2025",
+          name: `${refName(s)} 2025`,
           data: rows.map((r) => (isCumulative ? (a += r.sinba) : r.sinba)),
           color: "#9F2241",
         },
         {
-          name: "SINBA 2026",
+          name: `${refName(s)} 2026`,
           data: rows.map((r) =>
             isCumulative ? (c += r.sinba2026 || 0) : r.sinba2026 || 0,
           ),
           color: "#A57F2C",
         },
         {
-          name: `EDS ${names[s.eds_source]} 2026`,
+          name: `${edsName(s)} ${names[s.eds_source]} 2026`,
           data: rows.map((r) => (isCumulative ? (b += r.eds) : r.eds)),
           color: "#006657",
         },
       ]
     : [
         {
-          name: `SINBA ${s.sinba_year}`,
+          name: `${refName(s)} ${s.sinba_year}`,
           data: rows.map((r) => (isCumulative ? (a += r.sinba) : r.sinba)),
           color: s.sinba_year === 2025 ? "#9F2241" : "#A57F2C",
         },
         {
-          name: `EDS ${names[s.eds_source]} 2026`,
+          name: `${edsName(s)} ${names[s.eds_source]} 2026`,
           data: rows.map((r) => (isCumulative ? (b += r.eds) : r.eds)),
           color: "#006657",
         },
@@ -269,6 +273,14 @@ function seriesFor(s, rows, isCumulative) {
 function graphOption(s, rows, isCumulative, compact = false) {
   const monthly = $("view").value === "monthly",
     series = seriesFor(s, rows, isCumulative);
+  const cut = Number($("week").value);
+  // No dibujar una línea de cero cuando no existe referencia histórica.
+  for (const year of [2025, 2026]) {
+    if (!historicalComparison(s, year, cut).comparable) {
+      const line = series.find(x => x.name === `${refName(s)} ${year}`);
+      if (line) line.data = line.data.map(() => null);
+    }
+  }
   return {
     animation: true,
     animationDuration: 1300,
@@ -282,9 +294,7 @@ function graphOption(s, rows, isCumulative, compact = false) {
         params
           .map(
             (x) =>
-              `${x.marker} ${x.seriesName}: <strong>${fmt(
-                x.value ?? 0,
-              )}</strong>`,
+              `${x.marker} ${x.seriesName}: <strong>${x.value == null ? "Sin histórico" : fmt(x.value)}</strong>`,
           )
           .join("<br>"),
     },
@@ -372,9 +382,9 @@ function renderMatrix(cut) {
     const head = document.createElement("div");
     head.className = "scenario-card-head";
     const title = document.createElement("h3");
-    title.textContent = `SINBA ${s.sinba_year} vs ${names[s.eds_source]} 2026`;
+    title.textContent = `${refName(s)} ${s.sinba_year} vs ${names[s.eds_source]} 2026`;
     const subtitle = document.createElement("p");
-    subtitle.textContent = `SINBA: ${s.sinba_sources
+    subtitle.textContent = `${refName(s)}: ${s.sinba_sources
       .map((k) => names[k])
       .join(" + ")} · ${fmt(s.clues_compartidas)} CLUES EDS`;
     head.append(title, subtitle);
@@ -433,6 +443,12 @@ function render() {
   const original = selected();
   const s = original ? filteredScenario(original) : null;
   if (!s) return;
+  $("ref25Title").textContent = `${refName(s)} 2025 · acumulado`;
+  $("ref26Title").textContent = `${refName(s)} 2026 · acumulado`;
+  $("edsTitle").textContent = `${edsName(s)} 2026 · acumulado`;
+  $("mapSubtitle").textContent = `${edsName(s)} 2026 / ${refName(s)} 2025 · El 100% representa igualdad de volúmenes`;
+  $("barsSubtitle").textContent = `${refName(s)} 2025: referencia · ${edsName(s)} 2026: barra verde · ${refName(s)} 2026: marca dorada`;
+  $("barsNote").textContent = `Las barras se superponen desde cero; no se suman registros de años diferentes. El porcentaje es ${edsName(s)} 2026 / ${refName(s)} 2025, solo CLUES comparables.`;
   const cut = Number($("week").value),
     monthly = $("view").value === "monthly",
     start = Number($("weekStart").value) || 1,
@@ -483,17 +499,19 @@ function render() {
   $("eds").textContent = fmt(edsCorte);
   const ref25 = historicalComparison(s, 2025, cut);
   const ref26 = historicalComparison(s, 2026, cut);
-  $("shareTitle").textContent = "Relación EDS 2026 / SINBA 2025";
-  $("shareExplanation").textContent = "Solo CLUES con referencia histórica SINBA 2025";
+  if (!ref25.comparable) $("sinba2025").textContent = "Sin histórico";
+  if (!ref26.comparable) $("sinba2026").textContent = "Sin histórico";
+  $("shareTitle").textContent = `Relación ${edsName(s)} 2026 / ${refName(s)} 2025`;
+  $("shareExplanation").textContent = `Solo CLUES con referencia histórica ${refName(s)} 2025`;
   $("share").textContent = ref25.ratio === null ? "No calculable" : pct(ref25.ratio / 100);
   $("emptyNotice").hidden = s.clues_compartidas !== 0;
   const warning = $("cohortWarning");
   warning.hidden = ref25.withoutHistory === 0 && ref26.withoutHistory === 0;
   if (!warning.hidden)
-    warning.textContent = `Referencia histórica no disponible: ${fmt(ref25.withoutHistory)} CLUES sin SINBA 2025 y ${fmt(ref26.withoutHistory)} sin SINBA 2026. Sus registros EDS sí se incluyen en los gráficos, indicadores y avance; no se consideran en los porcentajes del año sin referencia. Las categorías pueden solaparse.`;
+    warning.textContent = `Referencia histórica no disponible: ${fmt(ref25.withoutHistory)} CLUES sin ${refName(s)} 2025 y ${fmt(ref26.withoutHistory)} sin ${refName(s)} 2026. Sus registros EDS sí se incluyen en los gráficos, indicadores y avance; no se consideran en los porcentajes del año sin referencia. Las categorías pueden solaparse.`;
   $("filterNotice").textContent = `Grupo: ${
     $("group").value === "hraes" ? "HRAES" : "Unidades generales"
-  } · Universo EDS: ${fmt(s.clues_compartidas)} CLUES · Con referencia SINBA 2025: ${fmt(ref25.comparable)} · Con referencia SINBA 2026: ${fmt(ref26.comparable)} · ${$("entity").selectedOptions[0].text} · ${
+  } · Universo EDS: ${fmt(s.clues_compartidas)} CLUES · Con referencia ${refName(s)} 2025: ${fmt(ref25.comparable)} · Con referencia ${refName(s)} 2026: ${fmt(ref26.comparable)} · ${$("entity").selectedOptions[0].text} · ${
     $("clues").value === "ALL" ? "todas las CLUES" : $("clues").value
   }. Todas las CLUES EDS se incluyen en los volúmenes; las relaciones históricas utilizan solo unidades comparables.`;
   $("chartTitle").textContent =
@@ -519,16 +537,16 @@ function render() {
       third.push(isCumulative ? running : r.sinba2026);
     }
   }
-  const edsLabel = `EDS ${names[s.eds_source]} 2026`;
+  const edsLabel = `${edsName(s)} ${names[s.eds_source]} 2026`;
   const chartSeries = triple
     ? [
-        { name: "SINBA 2025", data: left, color: "#9F2241" },
-        { name: "SINBA 2026", data: third, color: "#A57F2C" },
+        { name: `${refName(s)} 2025`, data: left, color: "#9F2241" },
+        { name: `${refName(s)} 2026`, data: third, color: "#A57F2C" },
         { name: edsLabel, data: right, color: "#006657" },
       ]
     : [
         {
-          name: `SINBA ${s.sinba_year}`,
+          name: `${refName(s)} ${s.sinba_year}`,
           data: left,
           color: s.sinba_year === 2025 ? "#9F2241" : "#A57F2C",
         },
@@ -541,10 +559,10 @@ function render() {
   const edsModule = names[s.eds_source];
   $("executiveReading").textContent =
     `En el periodo seleccionado, ${fmt(s.clues_compartidas)} CLUES del universo EDS están incluidas en el tablero. ` +
-    `${fmt(ref25.withoutHistory)} no cuentan con referencia SINBA 2025 y ${fmt(ref26.withoutHistory)} no cuentan con referencia SINBA 2026. ` +
+    `${fmt(ref25.withoutHistory)} no cuentan con referencia ${refName(s)} 2025 y ${fmt(ref26.withoutHistory)} no cuentan con referencia ${refName(s)} 2026. ` +
     (ratio === null
-      ? `No es posible calcular una relación histórica SINBA 2025 para esta selección. `
-      : `Entre las ${fmt(ref25.comparable)} CLUES con referencia SINBA 2025, el volumen ${edsModule} 2026 representa el ${ratio.toFixed(1)}% del volumen SINBA 2025 en las semanas comparadas. `) +
+      ? `No es posible calcular una relación histórica ${refName(s)} 2025 para esta selección. `
+      : `Entre las ${fmt(ref25.comparable)} CLUES con referencia ${refName(s)} 2025, el volumen ${edsModule} 2026 representa el ${ratio.toFixed(1)}% del volumen ${refName(s)} 2025 en las semanas comparadas. `) +
     `Las CLUES sin histórico permanecen en los gráficos y conteos EDS. La relación no mide el porcentaje de adopción ni de unidades usuarias; se cuentan filas, no eventos deduplicados.`;
 }
 function rebuild() {
@@ -557,8 +575,8 @@ function download() {
   const start = Number($("weekStart").value) || 1;
   const lines = [
     triple
-      ? "semana_iso,sinba_2025,sinba_2026,eds_2026"
-      : "semana_iso,sinba_" + s.sinba_year + ",eds_2026",
+      ? `${"semana_iso"},${refName(s).toLowerCase()}_2025,${refName(s).toLowerCase()}_2026,${edsName(s).toLowerCase()}_2026`
+      : `semana_iso,${refName(s).toLowerCase()}_${s.sinba_year},${edsName(s).toLowerCase()}_2026`,
     ...s.series
       .filter((r) => r.week >= start && r.week <= cut)
       .map((r) =>
@@ -573,7 +591,7 @@ function download() {
   const url = URL.createObjectURL(blob),
     a = document.createElement("a");
   a.href = url;
-  a.download = `adopcion_${s.id}_semanas_${start}_a_${cut}.csv`;
+  a.download = `adopcion_${s.area}_${s.id}_semanas_${start}_a_${cut}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -584,11 +602,11 @@ async function init() {
         "No se pudo cargar ECharts. Comprueba la conexión a internet.",
       );
     const [r, q, d, ad, md] = await Promise.all([
-      fetch("data/series_semanales.json"),
-      fetch("data/resumen_calidad.json"),
-      fetch("data/detalle_clues.json"),
-      fetch("data/auditoria_clues.json"),
-      fetch("data/detalle_mensual.json"),
+      fetch("data/series_semanales.json", {cache: "no-store"}),
+      fetch("data/resumen_calidad.json", {cache: "no-store"}),
+      fetch("data/detalle_clues.json", {cache: "no-store"}),
+      fetch("data/auditoria_clues.json", {cache: "no-store"}),
+      fetch("data/detalle_mensual.json", {cache: "no-store"}),
     ]);
     if (!r.ok || !q.ok || !d.ok || !ad.ok || !md.ok)
       throw new Error(
@@ -602,6 +620,10 @@ async function init() {
     if (!data.metadata?.metodo_cruce?.startsWith("Universo EDS por área"))
       throw new Error("Los JSON todavía corresponden al cruce antiguo SINBA–EDS. Ejecuta python scripts/build_data.py y recarga el tablero.");
 
+    if (!data.escenarios.some(s => s.area === "Urgencias")) {
+      const option = [...$("area").options].find(o => o.value === "Urgencias");
+      if (option) { option.disabled = true; option.textContent = "Urgencias (regenerar datos)"; }
+    }
     chart = echarts.init($("chart"));
     // window.addEventListener("resize", () => {
     //   chart.resize();
@@ -761,8 +783,9 @@ function renderAudit() {
       ? [...INTEGRAL, "eds_moce"]
       : areaName === "Cirugías"
         ? ["sinba_proc", "sinba_proc_q", "eds_cir"]
-        : ["sinba_egr", "eds_hosp"];
+        : areaName === "Urgencias" ? ["seul_urgencias", "pheds_urgencias"] : ["sinba_egr", "eds_hosp"];
   const tb = $("quality");
+  if (!tb) return;
   tb.replaceChildren();
   for (const key of relevant) {
     const vals = {
@@ -986,7 +1009,7 @@ function renderTerritory(s, cut) {
   
         <div>CLUES del universo EDS: <b>${fmt(o.clues)}</b></div>
         <div style="font-size:11px;color:#66736d;">
-          CLUES EDS incluidas, con o sin histórico SINBA.
+          CLUES EDS incluidas, con o sin histórico ${refName(s)}.
         </div>
   
         <div>CLUES con EDS: <b>${fmt(o.withEds)}</b></div>
@@ -999,24 +1022,24 @@ function renderTerritory(s, cut) {
         <hr style="border:0;border-top:1px solid #e5e9e6;">
   
         <div style="font-weight:600;">Volumen de registros</div>
-        <div>SINBA 2025: <b>${fmt(o.s25)}</b></div>
-        <div>SINBA 2026: <b>${fmt(o.s26)}</b></div>
-        <div>EDS 2026: <b>${fmt(o.eds)}</b></div>
+        <div>${refName(s)} 2025: <b>${o.comparable25 ? fmt(o.s25) : "Sin histórico"}</b></div>
+        <div>${refName(s)} 2026: <b>${o.comparable26 ? fmt(o.s26) : "Sin histórico"}</b></div>
+        <div>${edsName(s)} 2026: <b>${fmt(o.eds)}</b></div>
   
         <hr style="border:0;border-top:1px solid #e5e9e6;">
   
         <div style="font-weight:600;">Relación de volúmenes</div>
-        <div>EDS / SINBA 2025: <b>${porcentaje(o.p25)}</b></div>
-        <div>EDS / SINBA 2026: <b>${porcentaje(o.p26)}</b></div>
+        <div>EDS / ${refName(s)} 2025: <b>${porcentaje(o.p25)}</b></div>
+        <div>EDS / ${refName(s)} 2026: <b>${porcentaje(o.p26)}</b></div>
   
         <div style="margin-top:8px;font-size:11px;color:#66736d;">
-          Los porcentajes se calculan únicamente con CLUES que tienen referencia SINBA del año correspondiente; no miden adopción EDS.
+          Los porcentajes se calculan únicamente con CLUES que tienen referencia ${refName(s)} del año correspondiente; no miden adopción EDS.
           Los valores corresponden al corte temporal aplicado al mapa.
         </div>
       </div>
     `;
   };
-  // Una sola escala absoluta: SINBA 2025 como referencia, EDS 2026 desde cero,
+  // Una sola escala absoluta: SINBA 2025 como referencia, ${edsName(s)} 2026 desde cero,
   // y SINBA 2026 como marca horizontal. Nunca apilar volúmenes entre años.
   const maxValue = Math.max(1, ...values.flatMap((v) => [v.s25, v.s26, v.eds]));
   const columnWidth = 76,
@@ -1028,15 +1051,15 @@ function renderTerritory(s, cut) {
   plot.style.height = "440px";
   barChart.resize();
   const barData = values.map((v) => ({
-    value: v.s25,
+    value: v.comparable25 ? v.s25 : null,
     itemStyle: { color: "#f1c7d7", borderRadius: [5, 5, 0, 0] },
   }));
   const edsData = values.map((v) => ({
     value: v.eds,
     itemStyle: { color: "#9bd1bd", borderRadius: [4, 4, 0, 0] },
   }));
-  const markData = values.map((v, i) => [i, v.s26]);
-  const legendNames = ["SINBA 2025", "EDS 2026", "SINBA 2026"];
+  const markData = values.flatMap((v, i) => v.comparable26 ? [[i, v.s26]] : []);
+  const legendNames = [`${refName(s)} 2025`, `${edsName(s)} 2026`, `${refName(s)} 2026`];
   barChart.setOption(
     {
       animation: true,
@@ -1049,9 +1072,9 @@ function renderTerritory(s, cut) {
         type: "scroll",
         selectedMode: true,
         data: [
-          { name: "SINBA 2025", icon: "roundRect" },
-          { name: "EDS 2026", icon: "roundRect" },
-          { name: "SINBA 2026", icon: "path://M0,4 L28,4 L28,7 L0,7 Z" },
+          { name: `${refName(s)} 2025`, icon: "roundRect" },
+          { name: `${edsName(s)} 2026`, icon: "roundRect" },
+          { name: `${refName(s)} 2026`, icon: "path://M0,4 L28,4 L28,7 L0,7 Z" },
         ],
         textStyle: { color: "#235B4E", fontSize: 11 },
         itemWidth: 19,
@@ -1097,7 +1120,7 @@ function renderTerritory(s, cut) {
       },
       series: [
         {
-          name: "SINBA 2025",
+          name: `${refName(s)} 2025`,
           type: "bar",
           data: barData,
           itemStyle: { color: "#f1c7d7" },
@@ -1106,7 +1129,7 @@ function renderTerritory(s, cut) {
           z: 1,
         },
         {
-          name: "EDS 2026",
+          name: `${edsName(s)} 2026`,
           type: "bar",
           data: edsData,
           itemStyle: { color: "#9bd1bd" },
@@ -1125,7 +1148,7 @@ function renderTerritory(s, cut) {
           },
         },
         {
-          name: "SINBA 2026",
+          name: `${refName(s)} 2026`,
           type: "custom",
           data: markData,
           itemStyle: { color: "#A57F2C" },
@@ -1219,6 +1242,7 @@ function renderWeekComparison(s, start, end) {
   const sums = (cut, key) =>
     series.filter((r) => r.week <= cut).reduce((v, r) => v + (r[key] || 0), 0);
   const format = (key, label) => {
+    if (key !== "eds" && !historicalComparison(s, key === "sinba" ? 2025 : 2026, end).comparable) return `${label}: Sin histórico`;
     const initial = sums(start, key),
       final = sums(end, key),
       delta = final - initial;
@@ -1232,9 +1256,9 @@ function renderWeekComparison(s, start, end) {
 
   if (weekComparisonElement) {
     $("weekComparison").textContent = [
-      format("sinba", "SINBA 2025"),
-      format("sinba2026", "SINBA 2026"),
-      format("eds", "EDS 2026"),
+      format("sinba", `${refName(s)} 2025`),
+      format("sinba2026", `${refName(s)} 2026`),
+      format("eds", `${edsName(s)} 2026`),
     ].join("  |  ");
   }
 

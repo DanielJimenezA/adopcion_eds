@@ -2,7 +2,7 @@
 Run from project root: python scripts/build_data.py --config config/sources.json --as-of 2026-10-08
 """
 
-import argparse, json, glob, re
+import argparse, json, glob, re, uuid
 from pathlib import Path
 from datetime import date, timedelta
 import pandas as pd
@@ -50,7 +50,7 @@ SCENARIOS.extend(
         ("urg_2026", "Urgencias", ["seul_urgencias"], 2026, "pheds_urgencias"),
     ]
 )
-DATES.update(seul_urgencias="fecha_alta", pheds_urgencias="fecha_alta")
+DATES.update(seul_urgencias="fecha_alta", pheds_urgencias="fecha_hora_egreso")
 
 
 def normalizar_fecha_urgencias(serie):
@@ -75,6 +75,7 @@ def normalizar_fecha_urgencias(serie):
         "%Y-%m-%d %H:%M:%S",
         "%Y-%m-%d %H:%M:%S.%f",
         "%Y-%m-%d %H:%M",
+        "%Y-%m-%dT%H:%M",
         "%Y-%m-%dT%H:%M:%S",
         "%Y-%m-%dT%H:%M:%S.%f",
     ]
@@ -166,21 +167,44 @@ def frames(path, cfg):
 
 
 def parse_dates(series):
-    s = series.astype("string").str.strip().replace({"": "", "nan": ""})
+    # Ruta rápida para fechas comunes (en particular Parquet).
+    # Las variantes con hora, minutos o a. m./p. m. usan el mismo
+    # analizador explícito de Urgencias; no se intercambian día y mes.
+    strings = series.astype("string").str.strip()
     out = pd.Series(pd.NaT, index=series.index, dtype="datetime64[ns]")
-    for fmt in [
-        "%d/%m/%Y",
-        "%d/%m/%Y %H:%M:%S",
-        "%Y-%m-%d",
-        "%Y-%m-%d %H:%M:%S",
-        "%Y-%m-%dT%H:%M:%S",
-        "%Y-%m-%d %H:%M:%S.%f",
-        "%Y-%m-%dT%H:%M:%S.%f",
-    ]:
-        mask = out.isna() & s.notna() & s.ne("")
-        if mask.any():
-            out.loc[mask] = pd.to_datetime(s.loc[mask], format=fmt, errors="coerce")
+    for fmt in ("%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%d/%m/%Y",
+                "%d/%m/%Y %H:%M:%S", "%Y-%m-%d %H:%M:%S.%f"):
+        mask = out.isna() & strings.notna() & strings.ne("")
+        if not mask.any():
+            break
+        out.loc[mask] = pd.to_datetime(strings.loc[mask], format=fmt, errors="coerce")
+    mask = out.isna() & strings.notna() & strings.ne("")
+    if mask.any():
+        out.loc[mask] = normalizar_fecha_urgencias(strings.loc[mask])
     return out
+
+
+def historical_end(end):
+    """Hasta el mismo día de la misma semana ISO de 2025.
+    2025 tiene 52 semanas; no existe una referencia ISO S53 para ese año.
+    """
+    week, weekday = end.isocalendar().week, end.isoweekday()
+    if week > date(2025, 12, 28).isocalendar().week:
+        return date(2025, 12, 28)
+    return date.fromisocalendar(2025, week, weekday)
+
+
+def period_mask(dates, end, eds_only=False):
+    """Límites inclusivos por fecha clínica, no por fecha de procesamiento."""
+    current = dates.ge(pd.Timestamp("2026-01-01")) & dates.lt(
+        pd.Timestamp(end) + pd.Timedelta(days=1)
+    )
+    if eds_only:
+        return current
+    historical = dates.ge(pd.Timestamp("2025-01-01")) & dates.lt(
+        pd.Timestamp(historical_end(end)) + pd.Timedelta(days=1)
+    )
+    return current | historical
 
 
 def read_source(key, cfg, root, end):
@@ -210,6 +234,7 @@ def read_source(key, cfg, root, end):
         raise ValueError(f"{key}: un mismo archivo está declarado más de una vez")
     counts = {}
     monthly_counts = {}
+    eds_only = key.startswith("eds_") or key == "pheds_urgencias"
     stats = {
         "total": 0,
         "clues_faltante": 0,
@@ -275,18 +300,7 @@ def read_source(key, cfg, root, end):
                     else pd.Series(False, index=group.index)
                 )
                 a["anio_no_corresponde_archivo"] += int(wrong.sum())
-                within = (
-                    valid
-                    & ~wrong
-                    & group.dates.ge(pd.Timestamp("2025-01-01"))
-                    & group.dates.le(
-                        (
-                            pd.Timestamp(end)
-                            + pd.Timedelta(days=1)
-                            - pd.Timedelta(nanoseconds=1)
-                        )
-                    )
-                )
+                within = valid & ~wrong & period_mask(group.dates, end, eds_only)
                 a["fuera_periodo"] += int((valid & ~wrong & ~within).sum())
                 a["validos"] += int(within.sum())
             stats["total"] += len(df)
@@ -300,17 +314,7 @@ def read_source(key, cfg, root, end):
                 wrong_year = good & dates.dt.year.ne(expected_year)
                 stats["anio_no_corresponde_archivo"] += int(wrong_year.sum())
                 good = good & ~wrong_year
-            inrange = (
-                good
-                & dates.ge(pd.Timestamp("2025-01-01"))
-                & dates.le(
-                    (
-                        pd.Timestamp(end)
-                        + pd.Timedelta(days=1)
-                        - pd.Timedelta(nanoseconds=1)
-                    )
-                )
-            )
+            inrange = good & period_mask(dates, end, eds_only)
             stats["fuera_periodo"] += int((good & ~inrange).sum())
             stats["registros_fecha_valida_clues_valida_periodo"] += int(inrange.sum())
             if inrange.any():
@@ -318,7 +322,7 @@ def read_source(key, cfg, root, end):
                     {"clues": clues.loc[inrange], "fecha": dates.loc[inrange]}
                 )
                 iso = d["fecha"].dt.isocalendar()
-                d["year"] = iso.year.astype(int)
+                d["year"] = d["fecha"].dt.year.astype(int)
                 d["week"] = iso.week.astype(int)
                 for (c, y, w), n in (
                     d.groupby(["clues", "year", "week"], sort=False).size().items()
@@ -328,28 +332,24 @@ def read_source(key, cfg, root, end):
                     ) + int(n)
                 d["calendar_year"] = d["fecha"].dt.year.astype(int)
                 d["month"] = d["fecha"].dt.month.astype(int)
-                for (c, y, m), n in (
-                    d.groupby(["clues", "calendar_year", "month"], sort=False)
+                for (c, y, m, w), n in (
+                    d.groupby(["clues", "calendar_year", "month", "week"], sort=False)
                     .size()
                     .items()
                 ):
-                    monthly_counts[(str(c), int(y), int(m))] = monthly_counts.get(
-                        (str(c), int(y), int(m)), 0
+                    monthly_counts[(str(c), int(y), int(m), int(w))] = monthly_counts.get(
+                        (str(c), int(y), int(m), int(w)), 0
                     ) + int(n)
         print(f"{key}: {path.name} leído")
-    if stats["total"] and stats["fecha_invalida"] == stats["total"]:
+    if stats["total"] > stats["fecha_nula"] and stats["fecha_invalida"] == stats["total"]:
         raise ValueError(
-            f"{key}: todas las fechas son nulas o inválidas; no se actualizarán los JSON"
-        )
-    if key == "pheds_urgencias" and not any(y == 2026 for c, y, w in counts):
-        raise ValueError(
-            f"{key}: no hay registros válidos en el universo 2026; no se actualizarán los JSON"
+            f"{key}: ninguna fecha no nula pudo interpretarse; no se actualizarán los JSON"
         )
     return counts, stats, audit_by_clues, monthly_counts
 
 
 def last_full_sunday(today):
-    return today - timedelta(days=today.weekday() + 1)
+    return today - timedelta(days=(today.weekday() + 1) % 7)
 
 
 def build(config_path, as_of=None):
@@ -359,11 +359,24 @@ def build(config_path, as_of=None):
     print(f"Configuración: {config_path}", flush=True)
     cfg = json.loads(config_path.read_text(encoding="utf-8-sig"))
     root = config_path.parent.parent
-    today = date.fromisoformat(as_of) if as_of else date.today()
-    end = min(last_full_sunday(today), date(2026, 12, 27))
-    if end < date(2026, 1, 4):
-        raise ValueError("Aún no hay semanas ISO completas de 2026")
+    today = date.today()
+    cut_value = as_of or cfg.get("fecha_corte")
+    if not cut_value:
+        raise ValueError("Define fecha_corte (AAAA-MM-DD) en config/sources.json o usa --as-of.")
+    end = date.fromisoformat(cut_value)
+    if not date(2026, 1, 1) <= end <= date(2026, 12, 31):
+        raise ValueError("fecha_corte debe pertenecer a 2026")
     maxweek = end.isocalendar().week
+    end25 = historical_end(end)
+    cut_meta = {
+        "version_corte": 2,
+        "id_proceso": uuid.uuid4().hex,
+        "fecha_corte": end.isoformat(),
+        "fecha_corte_2025": end25.isoformat(),
+        "ultima_semana_iso": maxweek,
+        "semana_final_parcial": end.isoweekday() != 7,
+    }
+    print(f"Corte inclusivo 2026: {end} (S{maxweek:02d}); referencia 2025: {end25}", flush=True)
     sources = cfg["sources"]
     missing = set(DATES) - set(sources)
     if missing:
@@ -465,16 +478,17 @@ def build(config_path, as_of=None):
             detalle_mensual[area][clue] = {}
             for key in left + [right]:
                 values = {}
-                for (c, y, m), n in monthly_grouped[key].items():
+                for (c, y, m, w), n in monthly_grouped[key].items():
                     if c == clue and y in (2025, 2026):
-                        values[f"{y}-{m:02d}"] = n
+                        values[f"{y}-{m:02d}-{w:02d}"] = n
                 if values:
                     detalle_mensual[area][clue][key] = values
     (out / "detalle_mensual.json").write_text(
         json.dumps(
             {
+                "metadata": cut_meta,
                 "areas": detalle_mensual,
-                "nota": "Conteos por mes calendario, cortados a la última semana ISO completa de 2026; meses de 2025 completos hasta el mes de corte.",
+                "nota": "Conteos por mes calendario y semana ISO (AAAA-MM-SS), con corte exacto por año.",
             },
             ensure_ascii=False,
             separators=(",", ":"),
@@ -507,9 +521,9 @@ def build(config_path, as_of=None):
             }
         )
     meta = {
+        **cut_meta,
         "fecha_proceso": today.isoformat(),
-        "ultima_semana_completa": end.isoformat(),
-        "ultima_semana_iso": maxweek,
+        "ultima_semana_completa": (last_full_sunday(end).isoformat() if last_full_sunday(end).year == 2026 else None),
         "semana_iso_anio": 2026,
         "metodo_cruce": "Universo EDS por área: todas las CLUES con actividad EDS 2026, sin exigir histórico SINBA",
         "nota": "Se cuentan filas, no eventos clínicos deduplicados; escenarios CE simples conservados para auditoría",
@@ -539,6 +553,7 @@ def build(config_path, as_of=None):
     (out / "auditoria_clues.json").write_text(
         json.dumps(
             {
+                "metadata": cut_meta,
                 "areas": quality_by_clues,
                 "nota": "La auditoría filtrada incluye todas las CLUES con actividad EDS. Registros sin CLUES no pueden asignarse a entidad o unidad.",
             },
@@ -551,7 +566,7 @@ def build(config_path, as_of=None):
         json.dumps(
             {
                 "metadata": {
-                    "ultima_semana_iso": maxweek,
+                    **cut_meta,
                     "nota": "Conteos por CLUES y semana; publicar únicamente en un entorno autorizado",
                 },
                 "areas": detalle_clues,
@@ -570,6 +585,7 @@ def build(config_path, as_of=None):
     (out / "resumen_calidad.json").write_text(
         json.dumps(
             {
+                "metadata": cut_meta,
                 "fuentes": quality,
                 "exclusiones_cruce": exclusions,
                 "cohortes": {a: len(c) for a, c in cohorts.items()},
@@ -593,6 +609,6 @@ def build(config_path, as_of=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--config", default=str(Path(__file__).resolve().parent.parent / "config" / "sources.json"))
-    p.add_argument("--as-of")
+    p.add_argument("--as-of", help="Fecha de corte inclusiva (AAAA-MM-DD), prevalece sobre fecha_corte de la configuración")
     a = p.parse_args()
     build(a.config, a.as_of)

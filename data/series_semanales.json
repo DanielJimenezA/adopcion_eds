@@ -1,8 +1,13 @@
 {
   "metadata": {
+    "version_corte": 2,
+    "id_proceso": "78570d8219514878b6ca7737981bfb6f",
+    "fecha_corte": "2026-12-17",
+    "fecha_corte_2025": "2025-12-18",
+    "ultima_semana_iso": 51,
+    "semana_final_parcial": true,
     "fecha_proceso": "2026-12-18",
     "ultima_semana_completa": "2026-12-13",
-    "ultima_semana_iso": 50,
     "semana_iso_anio": 2026,
     "metodo_cruce": "Universo EDS por área: todas las CLUES con actividad EDS 2026, sin exigir histórico SINBA",
     "nota": "Se cuentan filas, no eventos clínicos deduplicados; escenarios CE simples conservados para auditoría"
@@ -17,262 +22,267 @@
       "sinba_year": 2025,
       "eds_source": "eds_moce",
       "eds_year": 2026,
-      "clues_compartidas": 271,
-      "clues_universo_eds": 271,
+      "clues_compartidas": 277,
+      "clues_universo_eds": 277,
       "series": [
         {
           "week": 1,
-          "sinba": 15514,
-          "eds": 39
+          "sinba": 15668,
+          "eds": 7
         },
         {
           "week": 2,
-          "sinba": 54621,
+          "sinba": 55326,
           "eds": 611
         },
         {
           "week": 3,
-          "sinba": 70213,
+          "sinba": 71089,
           "eds": 1536
         },
         {
           "week": 4,
-          "sinba": 68478,
+          "sinba": 69101,
           "eds": 2081
         },
         {
           "week": 5,
-          "sinba": 67872,
+          "sinba": 68648,
           "eds": 2605
         },
         {
           "week": 6,
-          "sinba": 61819,
+          "sinba": 62466,
           "eds": 1911
         },
         {
           "week": 7,
-          "sinba": 72613,
+          "sinba": 73363,
           "eds": 2657
         },
         {
           "week": 8,
-          "sinba": 73141,
+          "sinba": 73805,
           "eds": 2589
         },
         {
           "week": 9,
-          "sinba": 71380,
+          "sinba": 72198,
           "eds": 2989
         },
         {
           "week": 10,
-          "sinba": 71626,
+          "sinba": 72337,
           "eds": 3194
         },
         {
           "week": 11,
-          "sinba": 75604,
+          "sinba": 76428,
           "eds": 3598
         },
         {
           "week": 12,
-          "sinba": 64829,
+          "sinba": 65566,
           "eds": 3259
         },
         {
           "week": 13,
-          "sinba": 74868,
+          "sinba": 75732,
           "eds": 4928
         },
         {
           "week": 14,
-          "sinba": 71544,
+          "sinba": 72277,
           "eds": 2819
         },
         {
           "week": 15,
-          "sinba": 76071,
+          "sinba": 76971,
           "eds": 5557
         },
         {
           "week": 16,
-          "sinba": 48841,
+          "sinba": 49262,
           "eds": 7143
         },
         {
           "week": 17,
-          "sinba": 64938,
+          "sinba": 65749,
           "eds": 7890
         },
         {
           "week": 18,
-          "sinba": 54632,
+          "sinba": 55206,
           "eds": 6699
         },
         {
           "week": 19,
-          "sinba": 62712,
+          "sinba": 63537,
           "eds": 6785
         },
         {
           "week": 20,
-          "sinba": 72369,
+          "sinba": 73255,
           "eds": 8822
         },
         {
           "week": 21,
-          "sinba": 72491,
+          "sinba": 73358,
           "eds": 9253
         },
         {
           "week": 22,
-          "sinba": 71628,
+          "sinba": 72515,
           "eds": 11778
         },
         {
           "week": 23,
-          "sinba": 73472,
+          "sinba": 74376,
           "eds": 12031
         },
         {
           "week": 24,
-          "sinba": 75235,
+          "sinba": 76174,
           "eds": 13014
         },
         {
           "week": 25,
-          "sinba": 73217,
+          "sinba": 74075,
           "eds": 14145
         },
         {
           "week": 26,
-          "sinba": 72824,
+          "sinba": 73714,
           "eds": 11722
         },
         {
           "week": 27,
-          "sinba": 73292,
+          "sinba": 74006,
           "eds": 14817
         },
         {
           "week": 28,
-          "sinba": 76222,
+          "sinba": 77167,
           "eds": 15184
         },
         {
           "week": 29,
-          "sinba": 74102,
+          "sinba": 74905,
           "eds": 14957
         },
         {
           "week": 30,
-          "sinba": 70916,
+          "sinba": 71776,
           "eds": 15604
         },
         {
           "week": 31,
-          "sinba": 68053,
+          "sinba": 68855,
           "eds": 15454
         },
         {
           "week": 32,
-          "sinba": 72905,
+          "sinba": 73804,
           "eds": 16245
         },
         {
           "week": 33,
-          "sinba": 76093,
+          "sinba": 76966,
           "eds": 17254
         },
         {
           "week": 34,
-          "sinba": 77665,
+          "sinba": 78619,
           "eds": 18961
         },
         {
           "week": 35,
-          "sinba": 74393,
+          "sinba": 75241,
           "eds": 20199
         },
         {
           "week": 36,
-          "sinba": 80012,
+          "sinba": 80846,
           "eds": 20703
         },
         {
           "week": 37,
-          "sinba": 83448,
+          "sinba": 84340,
           "eds": 23110
         },
         {
           "week": 38,
-          "sinba": 67070,
+          "sinba": 67805,
           "eds": 18797
         },
         {
           "week": 39,
-          "sinba": 81299,
+          "sinba": 82039,
           "eds": 27203
         },
         {
           "week": 40,
-          "sinba": 83265,
+          "sinba": 84207,
           "eds": 30181
         },
         {
           "week": 41,
-          "sinba": 81528,
+          "sinba": 82485,
           "eds": 28097
         },
         {
           "week": 42,
-          "sinba": 79577,
+          "sinba": 80441,
           "eds": 30739
         },
         {
           "week": 43,
-          "sinba": 79232,
+          "sinba": 80075,
           "eds": 29505
         },
         {
           "week": 44,
-          "sinba": 71432,
+          "sinba": 72272,
           "eds": 28287
         },
         {
           "week": 45,
-          "sinba": 81806,
+          "sinba": 82563,
           "eds": 27451
         },
         {
           "week": 46,
-          "sinba": 82872,
+          "sinba": 83557,
           "eds": 34665
         },
         {
           "week": 47,
-          "sinba": 67803,
+          "sinba": 68394,
           "eds": 29238
         },
         {
           "week": 48,
-          "sinba": 79662,
+          "sinba": 80333,
           "eds": 35701
         },
         {
           "week": 49,
-          "sinba": 77393,
+          "sinba": 78080,
           "eds": 37048
         },
         {
           "week": 50,
-          "sinba": 70517,
+          "sinba": 71289,
           "eds": 39122
+        },
+        {
+          "week": 51,
+          "sinba": 47687,
+          "eds": 21673
         }
       ],
-      "sinba_total": 3563109,
-      "eds_total": 738177
+      "sinba_total": 3649948,
+      "eds_total": 759818
     },
     {
       "id": "integral_2025",
@@ -286,262 +296,267 @@
       "sinba_year": 2025,
       "eds_source": "eds_moce",
       "eds_year": 2026,
-      "clues_compartidas": 271,
-      "clues_universo_eds": 271,
+      "clues_compartidas": 277,
+      "clues_universo_eds": 277,
       "series": [
         {
           "week": 1,
-          "sinba": 19436,
-          "eds": 39
+          "sinba": 19616,
+          "eds": 7
         },
         {
           "week": 2,
-          "sinba": 66584,
+          "sinba": 67369,
           "eds": 611
         },
         {
           "week": 3,
-          "sinba": 85974,
+          "sinba": 86984,
           "eds": 1536
         },
         {
           "week": 4,
-          "sinba": 84273,
+          "sinba": 85003,
           "eds": 2081
         },
         {
           "week": 5,
-          "sinba": 83778,
+          "sinba": 84694,
           "eds": 2605
         },
         {
           "week": 6,
-          "sinba": 77502,
+          "sinba": 78266,
           "eds": 1911
         },
         {
           "week": 7,
-          "sinba": 89989,
+          "sinba": 90886,
           "eds": 2657
         },
         {
           "week": 8,
-          "sinba": 90824,
+          "sinba": 91611,
           "eds": 2589
         },
         {
           "week": 9,
-          "sinba": 88023,
+          "sinba": 88958,
           "eds": 2989
         },
         {
           "week": 10,
-          "sinba": 89454,
+          "sinba": 90308,
           "eds": 3194
         },
         {
           "week": 11,
-          "sinba": 93219,
+          "sinba": 94176,
           "eds": 3598
         },
         {
           "week": 12,
-          "sinba": 79777,
+          "sinba": 80627,
           "eds": 3259
         },
         {
           "week": 13,
-          "sinba": 91585,
+          "sinba": 92583,
           "eds": 4928
         },
         {
           "week": 14,
-          "sinba": 88182,
+          "sinba": 89040,
           "eds": 2819
         },
         {
           "week": 15,
-          "sinba": 92962,
+          "sinba": 93992,
           "eds": 5557
         },
         {
           "week": 16,
-          "sinba": 59335,
+          "sinba": 59823,
           "eds": 7143
         },
         {
           "week": 17,
-          "sinba": 78628,
+          "sinba": 79542,
           "eds": 7890
         },
         {
           "week": 18,
-          "sinba": 66787,
+          "sinba": 67451,
           "eds": 6699
         },
         {
           "week": 19,
-          "sinba": 76510,
+          "sinba": 77439,
           "eds": 6785
         },
         {
           "week": 20,
-          "sinba": 89290,
+          "sinba": 90320,
           "eds": 8822
         },
         {
           "week": 21,
-          "sinba": 88598,
+          "sinba": 89593,
           "eds": 9253
         },
         {
           "week": 22,
-          "sinba": 87830,
+          "sinba": 88853,
           "eds": 11778
         },
         {
           "week": 23,
-          "sinba": 90795,
+          "sinba": 91801,
           "eds": 12031
         },
         {
           "week": 24,
-          "sinba": 92258,
+          "sinba": 93293,
           "eds": 13014
         },
         {
           "week": 25,
-          "sinba": 89914,
+          "sinba": 90838,
           "eds": 14145
         },
         {
           "week": 26,
-          "sinba": 88649,
+          "sinba": 89635,
           "eds": 11722
         },
         {
           "week": 27,
-          "sinba": 90291,
+          "sinba": 91115,
           "eds": 14817
         },
         {
           "week": 28,
-          "sinba": 93620,
+          "sinba": 94728,
           "eds": 15184
         },
         {
           "week": 29,
-          "sinba": 90386,
+          "sinba": 91360,
           "eds": 14957
         },
         {
           "week": 30,
-          "sinba": 86967,
+          "sinba": 87995,
           "eds": 15604
         },
         {
           "week": 31,
-          "sinba": 83655,
+          "sinba": 84595,
           "eds": 15454
         },
         {
           "week": 32,
-          "sinba": 89097,
+          "sinba": 90115,
           "eds": 16245
         },
         {
           "week": 33,
-          "sinba": 93114,
+          "sinba": 94157,
           "eds": 17254
         },
         {
           "week": 34,
-          "sinba": 94444,
+          "sinba": 95517,
           "eds": 18961
         },
         {
           "week": 35,
-          "sinba": 90861,
+          "sinba": 91856,
           "eds": 20199
         },
         {
           "week": 36,
-          "sinba": 97697,
+          "sinba": 98669,
           "eds": 20703
         },
         {
           "week": 37,
-          "sinba": 101410,
+          "sinba": 102467,
           "eds": 23110
         },
         {
           "week": 38,
-          "sinba": 81984,
+          "sinba": 82870,
           "eds": 18797
         },
         {
           "week": 39,
-          "sinba": 98753,
+          "sinba": 99635,
           "eds": 27203
         },
         {
           "week": 40,
-          "sinba": 101450,
+          "sinba": 102566,
           "eds": 30181
         },
         {
           "week": 41,
-          "sinba": 100264,
+          "sinba": 101367,
           "eds": 28097
         },
         {
           "week": 42,
-          "sinba": 97623,
+          "sinba": 98616,
           "eds": 30739
         },
         {
           "week": 43,
-          "sinba": 97258,
+          "sinba": 98253,
           "eds": 29505
         },
         {
           "week": 44,
-          "sinba": 87986,
+          "sinba": 88952,
           "eds": 28287
         },
         {
           "week": 45,
-          "sinba": 101052,
+          "sinba": 101925,
           "eds": 27451
         },
         {
           "week": 46,
-          "sinba": 101820,
+          "sinba": 102630,
           "eds": 34665
         },
         {
           "week": 47,
-          "sinba": 83207,
+          "sinba": 83898,
           "eds": 29238
         },
         {
           "week": 48,
-          "sinba": 98016,
+          "sinba": 98773,
           "eds": 35701
         },
         {
           "week": 49,
-          "sinba": 95675,
+          "sinba": 96461,
           "eds": 37048
         },
         {
           "week": 50,
-          "sinba": 86116,
+          "sinba": 86995,
           "eds": 39122
+        },
+        {
+          "week": 51,
+          "sinba": 57657,
+          "eds": 21673
         }
       ],
-      "sinba_total": 4372902,
-      "eds_total": 738177
+      "sinba_total": 4475873,
+      "eds_total": 759818
     },
     {
       "id": "ce_2026",
@@ -552,262 +567,267 @@
       "sinba_year": 2026,
       "eds_source": "eds_moce",
       "eds_year": 2026,
-      "clues_compartidas": 271,
-      "clues_universo_eds": 271,
+      "clues_compartidas": 277,
+      "clues_universo_eds": 277,
       "series": [
         {
           "week": 1,
-          "sinba": 26559,
-          "eds": 39
+          "sinba": 12093,
+          "eds": 7
         },
         {
           "week": 2,
-          "sinba": 65353,
+          "sinba": 66211,
           "eds": 611
         },
         {
           "week": 3,
-          "sinba": 83465,
+          "sinba": 84442,
           "eds": 1536
         },
         {
           "week": 4,
-          "sinba": 86493,
+          "sinba": 87412,
           "eds": 2081
         },
         {
           "week": 5,
-          "sinba": 82234,
+          "sinba": 83043,
           "eds": 2605
         },
         {
           "week": 6,
-          "sinba": 75783,
+          "sinba": 76505,
           "eds": 1911
         },
         {
           "week": 7,
-          "sinba": 87391,
+          "sinba": 88330,
           "eds": 2657
         },
         {
           "week": 8,
-          "sinba": 87390,
+          "sinba": 88304,
           "eds": 2589
         },
         {
           "week": 9,
-          "sinba": 83010,
+          "sinba": 83769,
           "eds": 2989
         },
         {
           "week": 10,
-          "sinba": 86835,
+          "sinba": 87761,
           "eds": 3194
         },
         {
           "week": 11,
-          "sinba": 90876,
+          "sinba": 91830,
           "eds": 3598
         },
         {
           "week": 12,
-          "sinba": 78266,
+          "sinba": 79089,
           "eds": 3259
         },
         {
           "week": 13,
-          "sinba": 89444,
+          "sinba": 90403,
           "eds": 4928
         },
         {
           "week": 14,
-          "sinba": 53856,
+          "sinba": 54283,
           "eds": 2819
         },
         {
           "week": 15,
-          "sinba": 79952,
+          "sinba": 80815,
           "eds": 5557
         },
         {
           "week": 16,
-          "sinba": 82522,
+          "sinba": 83331,
           "eds": 7143
         },
         {
           "week": 17,
-          "sinba": 84762,
+          "sinba": 85709,
           "eds": 7890
         },
         {
           "week": 18,
-          "sinba": 69077,
+          "sinba": 69751,
           "eds": 6699
         },
         {
           "week": 19,
-          "sinba": 69294,
+          "sinba": 69981,
           "eds": 6785
         },
         {
           "week": 20,
-          "sinba": 82034,
+          "sinba": 82894,
           "eds": 8822
         },
         {
           "week": 21,
-          "sinba": 80059,
+          "sinba": 80895,
           "eds": 9253
         },
         {
           "week": 22,
-          "sinba": 80293,
+          "sinba": 81073,
           "eds": 11778
         },
         {
           "week": 23,
-          "sinba": 78185,
+          "sinba": 79228,
           "eds": 12031
         },
         {
           "week": 24,
-          "sinba": 79942,
+          "sinba": 80973,
           "eds": 13014
         },
         {
           "week": 25,
-          "sinba": 78192,
+          "sinba": 79251,
           "eds": 14145
         },
         {
           "week": 26,
-          "sinba": 74862,
+          "sinba": 75789,
           "eds": 11722
         },
         {
           "week": 27,
-          "sinba": 73607,
+          "sinba": 74501,
           "eds": 14817
         },
         {
           "week": 28,
-          "sinba": 79328,
+          "sinba": 80360,
           "eds": 15184
         },
         {
           "week": 29,
-          "sinba": 77775,
+          "sinba": 78721,
           "eds": 14957
         },
         {
           "week": 30,
-          "sinba": 76008,
+          "sinba": 76980,
           "eds": 15604
         },
         {
           "week": 31,
-          "sinba": 73665,
+          "sinba": 74573,
           "eds": 15454
         },
         {
           "week": 32,
-          "sinba": 75095,
+          "sinba": 76100,
           "eds": 16245
         },
         {
           "week": 33,
-          "sinba": 78042,
+          "sinba": 79250,
           "eds": 17254
         },
         {
           "week": 34,
-          "sinba": 81550,
+          "sinba": 82521,
           "eds": 18961
         },
         {
           "week": 35,
-          "sinba": 78488,
+          "sinba": 79342,
           "eds": 20199
         },
         {
           "week": 36,
-          "sinba": 77502,
+          "sinba": 78442,
           "eds": 20703
         },
         {
           "week": 37,
-          "sinba": 81532,
+          "sinba": 82630,
           "eds": 23110
         },
         {
           "week": 38,
-          "sinba": 65725,
+          "sinba": 66590,
           "eds": 18797
         },
         {
           "week": 39,
-          "sinba": 78889,
+          "sinba": 79856,
           "eds": 27203
         },
         {
           "week": 40,
-          "sinba": 77279,
+          "sinba": 78334,
           "eds": 30181
         },
         {
           "week": 41,
-          "sinba": 79576,
+          "sinba": 80721,
           "eds": 28097
         },
         {
           "week": 42,
-          "sinba": 76786,
+          "sinba": 77862,
           "eds": 30739
         },
         {
           "week": 43,
-          "sinba": 74118,
+          "sinba": 75176,
           "eds": 29505
         },
         {
           "week": 44,
-          "sinba": 66290,
+          "sinba": 67357,
           "eds": 28287
         },
         {
           "week": 45,
-          "sinba": 55992,
+          "sinba": 56555,
           "eds": 27451
         },
         {
           "week": 46,
-          "sinba": 64129,
+          "sinba": 65000,
           "eds": 34665
         },
         {
           "week": 47,
-          "sinba": 52773,
+          "sinba": 53417,
           "eds": 29238
         },
         {
           "week": 48,
-          "sinba": 59112,
+          "sinba": 59692,
           "eds": 35701
         },
         {
           "week": 49,
-          "sinba": 48267,
+          "sinba": 48864,
           "eds": 37048
         },
         {
           "week": 50,
-          "sinba": 39462,
+          "sinba": 40004,
           "eds": 39122
+        },
+        {
+          "week": 51,
+          "sinba": 10772,
+          "eds": 21673
         }
       ],
-      "sinba_total": 3707119,
-      "eds_total": 738177
+      "sinba_total": 3746785,
+      "eds_total": 759818
     },
     {
       "id": "integral_2026",
@@ -821,262 +841,267 @@
       "sinba_year": 2026,
       "eds_source": "eds_moce",
       "eds_year": 2026,
-      "clues_compartidas": 271,
-      "clues_universo_eds": 271,
+      "clues_compartidas": 277,
+      "clues_universo_eds": 277,
       "series": [
         {
           "week": 1,
-          "sinba": 31585,
-          "eds": 39
+          "sinba": 14436,
+          "eds": 7
         },
         {
           "week": 2,
-          "sinba": 79566,
+          "sinba": 80525,
           "eds": 611
         },
         {
           "week": 3,
-          "sinba": 102126,
+          "sinba": 103279,
           "eds": 1536
         },
         {
           "week": 4,
-          "sinba": 105902,
+          "sinba": 106978,
           "eds": 2081
         },
         {
           "week": 5,
-          "sinba": 100640,
+          "sinba": 101598,
           "eds": 2605
         },
         {
           "week": 6,
-          "sinba": 92034,
+          "sinba": 92874,
           "eds": 1911
         },
         {
           "week": 7,
-          "sinba": 106178,
+          "sinba": 107264,
           "eds": 2657
         },
         {
           "week": 8,
-          "sinba": 106029,
+          "sinba": 107079,
           "eds": 2589
         },
         {
           "week": 9,
-          "sinba": 100957,
+          "sinba": 101858,
           "eds": 2989
         },
         {
           "week": 10,
-          "sinba": 105639,
+          "sinba": 106762,
           "eds": 3194
         },
         {
           "week": 11,
-          "sinba": 110413,
+          "sinba": 111569,
           "eds": 3598
         },
         {
           "week": 12,
-          "sinba": 94611,
+          "sinba": 95555,
           "eds": 3259
         },
         {
           "week": 13,
-          "sinba": 108031,
+          "sinba": 109167,
           "eds": 4928
         },
         {
           "week": 14,
-          "sinba": 65579,
+          "sinba": 66070,
           "eds": 2819
         },
         {
           "week": 15,
-          "sinba": 97342,
+          "sinba": 98357,
           "eds": 5557
         },
         {
           "week": 16,
-          "sinba": 100723,
+          "sinba": 101640,
           "eds": 7143
         },
         {
           "week": 17,
-          "sinba": 103253,
+          "sinba": 104348,
           "eds": 7890
         },
         {
           "week": 18,
-          "sinba": 83866,
+          "sinba": 84680,
           "eds": 6699
         },
         {
           "week": 19,
-          "sinba": 84631,
+          "sinba": 85468,
           "eds": 6785
         },
         {
           "week": 20,
-          "sinba": 100057,
+          "sinba": 101087,
           "eds": 8822
         },
         {
           "week": 21,
-          "sinba": 97619,
+          "sinba": 98574,
           "eds": 9253
         },
         {
           "week": 22,
-          "sinba": 98112,
+          "sinba": 99051,
           "eds": 11778
         },
         {
           "week": 23,
-          "sinba": 96563,
+          "sinba": 97771,
           "eds": 12031
         },
         {
           "week": 24,
-          "sinba": 97865,
+          "sinba": 99010,
           "eds": 13014
         },
         {
           "week": 25,
-          "sinba": 95903,
+          "sinba": 97082,
           "eds": 14145
         },
         {
           "week": 26,
-          "sinba": 91279,
+          "sinba": 92276,
           "eds": 11722
         },
         {
           "week": 27,
-          "sinba": 89940,
+          "sinba": 90908,
           "eds": 14817
         },
         {
           "week": 28,
-          "sinba": 97088,
+          "sinba": 98268,
           "eds": 15184
         },
         {
           "week": 29,
-          "sinba": 94658,
+          "sinba": 95735,
           "eds": 14957
         },
         {
           "week": 30,
-          "sinba": 92640,
+          "sinba": 93715,
           "eds": 15604
         },
         {
           "week": 31,
-          "sinba": 88955,
+          "sinba": 89980,
           "eds": 15454
         },
         {
           "week": 32,
-          "sinba": 92120,
+          "sinba": 93275,
           "eds": 16245
         },
         {
           "week": 33,
-          "sinba": 94744,
+          "sinba": 96122,
           "eds": 17254
         },
         {
           "week": 34,
-          "sinba": 97804,
+          "sinba": 98938,
           "eds": 18961
         },
         {
           "week": 35,
-          "sinba": 94813,
+          "sinba": 95766,
           "eds": 20199
         },
         {
           "week": 36,
-          "sinba": 94107,
+          "sinba": 95160,
           "eds": 20703
         },
         {
           "week": 37,
-          "sinba": 98706,
+          "sinba": 99962,
           "eds": 23110
         },
         {
           "week": 38,
-          "sinba": 79938,
+          "sinba": 80927,
           "eds": 18797
         },
         {
           "week": 39,
-          "sinba": 95797,
+          "sinba": 96872,
           "eds": 27203
         },
         {
           "week": 40,
-          "sinba": 93219,
+          "sinba": 94379,
           "eds": 30181
         },
         {
           "week": 41,
-          "sinba": 96180,
+          "sinba": 97443,
           "eds": 28097
         },
         {
           "week": 42,
-          "sinba": 92989,
+          "sinba": 94194,
           "eds": 30739
         },
         {
           "week": 43,
-          "sinba": 89752,
+          "sinba": 90941,
           "eds": 29505
         },
         {
           "week": 44,
-          "sinba": 80139,
+          "sinba": 81311,
           "eds": 28287
         },
         {
           "week": 45,
-          "sinba": 68681,
+          "sinba": 69324,
           "eds": 27451
         },
         {
           "week": 46,
-          "sinba": 78713,
+          "sinba": 79713,
           "eds": 34665
         },
         {
           "week": 47,
-          "sinba": 64473,
+          "sinba": 65207,
           "eds": 29238
         },
         {
           "week": 48,
-          "sinba": 71294,
+          "sinba": 71945,
           "eds": 35701
         },
         {
           "week": 49,
-          "sinba": 59423,
+          "sinba": 60118,
           "eds": 37048
         },
         {
           "week": 50,
-          "sinba": 48608,
+          "sinba": 49233,
           "eds": 39122
+        },
+        {
+          "week": 51,
+          "sinba": 13660,
+          "eds": 21673
         }
       ],
-      "sinba_total": 4511284,
-      "eds_total": 738177
+      "sinba_total": 4557454,
+      "eds_total": 759818
     },
     {
       "id": "proc_2025",
@@ -1087,262 +1112,267 @@
       "sinba_year": 2025,
       "eds_source": "eds_cir",
       "eds_year": 2026,
-      "clues_compartidas": 143,
-      "clues_universo_eds": 143,
+      "clues_compartidas": 145,
+      "clues_universo_eds": 145,
       "series": [
         {
           "week": 1,
-          "sinba": 2117,
-          "eds": 25
+          "sinba": 2134,
+          "eds": 11
         },
         {
           "week": 2,
-          "sinba": 3834,
+          "sinba": 3859,
           "eds": 79
         },
         {
           "week": 3,
-          "sinba": 4113,
+          "sinba": 4133,
           "eds": 87
         },
         {
           "week": 4,
-          "sinba": 4167,
+          "sinba": 4192,
           "eds": 113
         },
         {
           "week": 5,
-          "sinba": 4205,
+          "sinba": 4234,
           "eds": 140
         },
         {
           "week": 6,
-          "sinba": 4014,
+          "sinba": 4036,
           "eds": 136
         },
         {
           "week": 7,
-          "sinba": 4211,
+          "sinba": 4236,
           "eds": 171
         },
         {
           "week": 8,
-          "sinba": 4252,
+          "sinba": 4274,
           "eds": 186
         },
         {
           "week": 9,
-          "sinba": 4209,
+          "sinba": 4233,
           "eds": 257
         },
         {
           "week": 10,
-          "sinba": 4391,
+          "sinba": 4402,
           "eds": 283
         },
         {
           "week": 11,
-          "sinba": 4518,
+          "sinba": 4531,
           "eds": 273
         },
         {
           "week": 12,
-          "sinba": 4298,
+          "sinba": 4321,
           "eds": 234
         },
         {
           "week": 13,
-          "sinba": 4651,
+          "sinba": 4673,
           "eds": 324
         },
         {
           "week": 14,
-          "sinba": 4677,
+          "sinba": 4689,
           "eds": 234
         },
         {
           "week": 15,
-          "sinba": 4493,
+          "sinba": 4510,
           "eds": 358
         },
         {
           "week": 16,
-          "sinba": 3810,
+          "sinba": 3825,
           "eds": 601
         },
         {
           "week": 17,
-          "sinba": 4148,
+          "sinba": 4160,
           "eds": 672
         },
         {
           "week": 18,
-          "sinba": 4011,
+          "sinba": 4024,
           "eds": 640
         },
         {
           "week": 19,
-          "sinba": 3947,
+          "sinba": 3974,
           "eds": 635
         },
         {
           "week": 20,
-          "sinba": 4282,
+          "sinba": 4299,
           "eds": 694
         },
         {
           "week": 21,
-          "sinba": 4320,
+          "sinba": 4346,
           "eds": 731
         },
         {
           "week": 22,
-          "sinba": 4454,
+          "sinba": 4469,
           "eds": 865
         },
         {
           "week": 23,
-          "sinba": 4551,
+          "sinba": 4576,
           "eds": 1240
         },
         {
           "week": 24,
-          "sinba": 4401,
+          "sinba": 4427,
           "eds": 1145
         },
         {
           "week": 25,
-          "sinba": 4392,
+          "sinba": 4411,
           "eds": 1115
         },
         {
           "week": 26,
-          "sinba": 4521,
+          "sinba": 4545,
           "eds": 1070
         },
         {
           "week": 27,
-          "sinba": 4386,
+          "sinba": 4412,
           "eds": 1278
         },
         {
           "week": 28,
-          "sinba": 4709,
+          "sinba": 4740,
           "eds": 1309
         },
         {
           "week": 29,
-          "sinba": 4591,
+          "sinba": 4602,
           "eds": 1245
         },
         {
           "week": 30,
-          "sinba": 4594,
+          "sinba": 4616,
           "eds": 1328
         },
         {
           "week": 31,
-          "sinba": 4484,
+          "sinba": 4506,
           "eds": 1369
         },
         {
           "week": 32,
-          "sinba": 4551,
+          "sinba": 4570,
           "eds": 1423
         },
         {
           "week": 33,
-          "sinba": 4668,
+          "sinba": 4689,
           "eds": 1426
         },
         {
           "week": 34,
-          "sinba": 4552,
+          "sinba": 4571,
           "eds": 1624
         },
         {
           "week": 35,
-          "sinba": 4600,
+          "sinba": 4625,
           "eds": 1511
         },
         {
           "week": 36,
-          "sinba": 4752,
+          "sinba": 4773,
           "eds": 1839
         },
         {
           "week": 37,
-          "sinba": 4712,
+          "sinba": 4735,
           "eds": 1836
         },
         {
           "week": 38,
-          "sinba": 4151,
+          "sinba": 4167,
           "eds": 1564
         },
         {
           "week": 39,
-          "sinba": 4839,
+          "sinba": 4854,
           "eds": 1633
         },
         {
           "week": 40,
-          "sinba": 4829,
+          "sinba": 4872,
           "eds": 1550
         },
         {
           "week": 41,
-          "sinba": 4498,
+          "sinba": 4524,
           "eds": 1616
         },
         {
           "week": 42,
-          "sinba": 4720,
+          "sinba": 4754,
           "eds": 1508
         },
         {
           "week": 43,
-          "sinba": 4857,
+          "sinba": 4888,
           "eds": 1511
         },
         {
           "week": 44,
-          "sinba": 4196,
+          "sinba": 4241,
           "eds": 1537
         },
         {
           "week": 45,
-          "sinba": 4586,
+          "sinba": 4629,
           "eds": 1499
         },
         {
           "week": 46,
-          "sinba": 5436,
+          "sinba": 5465,
           "eds": 1949
         },
         {
           "week": 47,
-          "sinba": 4329,
+          "sinba": 4362,
           "eds": 1593
         },
         {
           "week": 48,
-          "sinba": 4784,
+          "sinba": 4823,
           "eds": 1656
         },
         {
           "week": 49,
-          "sinba": 4895,
+          "sinba": 4942,
           "eds": 1744
         },
         {
           "week": 50,
-          "sinba": 4342,
+          "sinba": 4372,
           "eds": 1564
+        },
+        {
+          "week": 51,
+          "sinba": 2780,
+          "eds": 677
         }
       ],
-      "sinba_total": 220048,
-      "eds_total": 49420
+      "sinba_total": 224025,
+      "eds_total": 50083
     },
     {
       "id": "proc_total_2025",
@@ -1354,262 +1384,267 @@
       "sinba_year": 2025,
       "eds_source": "eds_cir",
       "eds_year": 2026,
-      "clues_compartidas": 143,
-      "clues_universo_eds": 143,
+      "clues_compartidas": 145,
+      "clues_universo_eds": 145,
       "series": [
         {
           "week": 1,
-          "sinba": 2232,
-          "eds": 25
+          "sinba": 2249,
+          "eds": 11
         },
         {
           "week": 2,
-          "sinba": 4090,
+          "sinba": 4115,
           "eds": 79
         },
         {
           "week": 3,
-          "sinba": 4433,
+          "sinba": 4454,
           "eds": 87
         },
         {
           "week": 4,
-          "sinba": 4482,
+          "sinba": 4508,
           "eds": 113
         },
         {
           "week": 5,
-          "sinba": 4593,
+          "sinba": 4623,
           "eds": 140
         },
         {
           "week": 6,
-          "sinba": 4327,
+          "sinba": 4349,
           "eds": 136
         },
         {
           "week": 7,
-          "sinba": 4555,
+          "sinba": 4582,
           "eds": 171
         },
         {
           "week": 8,
-          "sinba": 4689,
+          "sinba": 4712,
           "eds": 186
         },
         {
           "week": 9,
-          "sinba": 4553,
+          "sinba": 4577,
           "eds": 257
         },
         {
           "week": 10,
-          "sinba": 4752,
+          "sinba": 4763,
           "eds": 283
         },
         {
           "week": 11,
-          "sinba": 4960,
+          "sinba": 4973,
           "eds": 273
         },
         {
           "week": 12,
-          "sinba": 4657,
+          "sinba": 4680,
           "eds": 234
         },
         {
           "week": 13,
-          "sinba": 5053,
+          "sinba": 5075,
           "eds": 324
         },
         {
           "week": 14,
-          "sinba": 5115,
+          "sinba": 5128,
           "eds": 234
         },
         {
           "week": 15,
-          "sinba": 4921,
+          "sinba": 4939,
           "eds": 358
         },
         {
           "week": 16,
-          "sinba": 4185,
+          "sinba": 4200,
           "eds": 601
         },
         {
           "week": 17,
-          "sinba": 4512,
+          "sinba": 4527,
           "eds": 672
         },
         {
           "week": 18,
-          "sinba": 4345,
+          "sinba": 4358,
           "eds": 640
         },
         {
           "week": 19,
-          "sinba": 4250,
+          "sinba": 4280,
           "eds": 635
         },
         {
           "week": 20,
-          "sinba": 4612,
+          "sinba": 4629,
           "eds": 694
         },
         {
           "week": 21,
-          "sinba": 4679,
+          "sinba": 4705,
           "eds": 731
         },
         {
           "week": 22,
-          "sinba": 4833,
+          "sinba": 4849,
           "eds": 865
         },
         {
           "week": 23,
-          "sinba": 4907,
+          "sinba": 4932,
           "eds": 1240
         },
         {
           "week": 24,
-          "sinba": 4747,
+          "sinba": 4777,
           "eds": 1145
         },
         {
           "week": 25,
-          "sinba": 4742,
+          "sinba": 4761,
           "eds": 1115
         },
         {
           "week": 26,
-          "sinba": 4875,
+          "sinba": 4903,
           "eds": 1070
         },
         {
           "week": 27,
-          "sinba": 4756,
+          "sinba": 4782,
           "eds": 1278
         },
         {
           "week": 28,
-          "sinba": 5128,
+          "sinba": 5161,
           "eds": 1309
         },
         {
           "week": 29,
-          "sinba": 4958,
+          "sinba": 4969,
           "eds": 1245
         },
         {
           "week": 30,
-          "sinba": 4985,
+          "sinba": 5007,
           "eds": 1328
         },
         {
           "week": 31,
-          "sinba": 4834,
+          "sinba": 4856,
           "eds": 1369
         },
         {
           "week": 32,
-          "sinba": 4948,
+          "sinba": 4967,
           "eds": 1423
         },
         {
           "week": 33,
-          "sinba": 5033,
+          "sinba": 5055,
           "eds": 1426
         },
         {
           "week": 34,
-          "sinba": 4943,
+          "sinba": 4962,
           "eds": 1624
         },
         {
           "week": 35,
-          "sinba": 4924,
+          "sinba": 4949,
           "eds": 1511
         },
         {
           "week": 36,
-          "sinba": 5241,
+          "sinba": 5263,
           "eds": 1839
         },
         {
           "week": 37,
-          "sinba": 5136,
+          "sinba": 5160,
           "eds": 1836
         },
         {
           "week": 38,
-          "sinba": 4489,
+          "sinba": 4506,
           "eds": 1564
         },
         {
           "week": 39,
-          "sinba": 5234,
+          "sinba": 5250,
           "eds": 1633
         },
         {
           "week": 40,
-          "sinba": 5251,
+          "sinba": 5294,
           "eds": 1550
         },
         {
           "week": 41,
-          "sinba": 4918,
+          "sinba": 4944,
           "eds": 1616
         },
         {
           "week": 42,
-          "sinba": 5124,
+          "sinba": 5159,
           "eds": 1508
         },
         {
           "week": 43,
-          "sinba": 5253,
+          "sinba": 5285,
           "eds": 1511
         },
         {
           "week": 44,
-          "sinba": 4561,
+          "sinba": 4606,
           "eds": 1537
         },
         {
           "week": 45,
-          "sinba": 4993,
+          "sinba": 5039,
           "eds": 1499
         },
         {
           "week": 46,
-          "sinba": 5902,
+          "sinba": 5932,
           "eds": 1949
         },
         {
           "week": 47,
-          "sinba": 4721,
+          "sinba": 4756,
           "eds": 1593
         },
         {
           "week": 48,
-          "sinba": 5201,
+          "sinba": 5240,
           "eds": 1656
         },
         {
           "week": 49,
-          "sinba": 5317,
+          "sinba": 5366,
           "eds": 1744
         },
         {
           "week": 50,
-          "sinba": 4757,
+          "sinba": 4788,
           "eds": 1564
+        },
+        {
+          "week": 51,
+          "sinba": 3060,
+          "eds": 677
         }
       ],
-      "sinba_total": 238706,
-      "eds_total": 49420
+      "sinba_total": 243004,
+      "eds_total": 50083
     },
     {
       "id": "proc_2026",
@@ -1620,262 +1655,267 @@
       "sinba_year": 2026,
       "eds_source": "eds_cir",
       "eds_year": 2026,
-      "clues_compartidas": 143,
-      "clues_universo_eds": 143,
+      "clues_compartidas": 145,
+      "clues_universo_eds": 145,
       "series": [
         {
           "week": 1,
-          "sinba": 2795,
-          "eds": 25
+          "sinba": 1391,
+          "eds": 11
         },
         {
           "week": 2,
-          "sinba": 3799,
+          "sinba": 3835,
           "eds": 79
         },
         {
           "week": 3,
-          "sinba": 4252,
+          "sinba": 4285,
           "eds": 87
         },
         {
           "week": 4,
-          "sinba": 4263,
+          "sinba": 4294,
           "eds": 113
         },
         {
           "week": 5,
-          "sinba": 4459,
+          "sinba": 4483,
           "eds": 140
         },
         {
           "week": 6,
-          "sinba": 4074,
+          "sinba": 4101,
           "eds": 136
         },
         {
           "week": 7,
-          "sinba": 4513,
+          "sinba": 4535,
           "eds": 171
         },
         {
           "week": 8,
-          "sinba": 4400,
+          "sinba": 4432,
           "eds": 186
         },
         {
           "week": 9,
-          "sinba": 4446,
+          "sinba": 4482,
           "eds": 257
         },
         {
           "week": 10,
-          "sinba": 4793,
+          "sinba": 4825,
           "eds": 283
         },
         {
           "week": 11,
-          "sinba": 4789,
+          "sinba": 4807,
           "eds": 273
         },
         {
           "week": 12,
-          "sinba": 4035,
+          "sinba": 4057,
           "eds": 234
         },
         {
           "week": 13,
-          "sinba": 4424,
+          "sinba": 4451,
           "eds": 324
         },
         {
           "week": 14,
-          "sinba": 3734,
+          "sinba": 3745,
           "eds": 234
         },
         {
           "week": 15,
-          "sinba": 4181,
+          "sinba": 4197,
           "eds": 358
         },
         {
           "week": 16,
-          "sinba": 4336,
+          "sinba": 4361,
           "eds": 601
         },
         {
           "week": 17,
-          "sinba": 4623,
+          "sinba": 4664,
           "eds": 672
         },
         {
           "week": 18,
-          "sinba": 4354,
+          "sinba": 4381,
           "eds": 640
         },
         {
           "week": 19,
-          "sinba": 3941,
+          "sinba": 3974,
           "eds": 635
         },
         {
           "week": 20,
-          "sinba": 4296,
+          "sinba": 4329,
           "eds": 694
         },
         {
           "week": 21,
-          "sinba": 4476,
+          "sinba": 4500,
           "eds": 731
         },
         {
           "week": 22,
-          "sinba": 4612,
+          "sinba": 4642,
           "eds": 865
         },
         {
           "week": 23,
-          "sinba": 4824,
+          "sinba": 4862,
           "eds": 1240
         },
         {
           "week": 24,
-          "sinba": 4275,
+          "sinba": 4309,
           "eds": 1145
         },
         {
           "week": 25,
-          "sinba": 4438,
+          "sinba": 4472,
           "eds": 1115
         },
         {
           "week": 26,
-          "sinba": 4463,
+          "sinba": 4766,
           "eds": 1070
         },
         {
           "week": 27,
-          "sinba": 4434,
+          "sinba": 4464,
           "eds": 1278
         },
         {
           "week": 28,
-          "sinba": 4606,
+          "sinba": 4639,
           "eds": 1309
         },
         {
           "week": 29,
-          "sinba": 5204,
+          "sinba": 5230,
           "eds": 1245
         },
         {
           "week": 30,
-          "sinba": 4565,
+          "sinba": 4601,
           "eds": 1328
         },
         {
           "week": 31,
-          "sinba": 4440,
+          "sinba": 4466,
           "eds": 1369
         },
         {
           "week": 32,
-          "sinba": 4628,
+          "sinba": 4663,
           "eds": 1423
         },
         {
           "week": 33,
-          "sinba": 4700,
+          "sinba": 4730,
           "eds": 1426
         },
         {
           "week": 34,
-          "sinba": 4762,
+          "sinba": 4788,
           "eds": 1624
         },
         {
           "week": 35,
-          "sinba": 4674,
+          "sinba": 4699,
           "eds": 1511
         },
         {
           "week": 36,
-          "sinba": 4801,
+          "sinba": 4834,
           "eds": 1839
         },
         {
           "week": 37,
-          "sinba": 5052,
+          "sinba": 5099,
           "eds": 1836
         },
         {
           "week": 38,
-          "sinba": 4003,
+          "sinba": 4031,
           "eds": 1564
         },
         {
           "week": 39,
-          "sinba": 4498,
+          "sinba": 4520,
           "eds": 1633
         },
         {
           "week": 40,
-          "sinba": 4381,
+          "sinba": 4422,
           "eds": 1550
         },
         {
           "week": 41,
-          "sinba": 4508,
+          "sinba": 4536,
           "eds": 1616
         },
         {
           "week": 42,
-          "sinba": 4274,
+          "sinba": 4310,
           "eds": 1508
         },
         {
           "week": 43,
-          "sinba": 4074,
+          "sinba": 4106,
           "eds": 1511
         },
         {
           "week": 44,
-          "sinba": 4446,
+          "sinba": 4494,
           "eds": 1537
         },
         {
           "week": 45,
-          "sinba": 3460,
+          "sinba": 3506,
           "eds": 1499
         },
         {
           "week": 46,
-          "sinba": 4067,
+          "sinba": 4098,
           "eds": 1949
         },
         {
           "week": 47,
-          "sinba": 3260,
+          "sinba": 3294,
           "eds": 1593
         },
         {
           "week": 48,
-          "sinba": 3060,
+          "sinba": 3093,
           "eds": 1656
         },
         {
           "week": 49,
-          "sinba": 2624,
+          "sinba": 2770,
           "eds": 1744
         },
         {
           "week": 50,
-          "sinba": 1796,
+          "sinba": 1820,
           "eds": 1564
+        },
+        {
+          "week": 51,
+          "sinba": 254,
+          "eds": 677
         }
       ],
-      "sinba_total": 211912,
-      "eds_total": 49420
+      "sinba_total": 212647,
+      "eds_total": 50083
     },
     {
       "id": "proc_total_2026",
@@ -1887,262 +1927,267 @@
       "sinba_year": 2026,
       "eds_source": "eds_cir",
       "eds_year": 2026,
-      "clues_compartidas": 143,
-      "clues_universo_eds": 143,
+      "clues_compartidas": 145,
+      "clues_universo_eds": 145,
       "series": [
         {
           "week": 1,
-          "sinba": 3086,
-          "eds": 25
+          "sinba": 1533,
+          "eds": 11
         },
         {
           "week": 2,
-          "sinba": 4261,
+          "sinba": 4298,
           "eds": 79
         },
         {
           "week": 3,
-          "sinba": 4779,
+          "sinba": 4814,
           "eds": 87
         },
         {
           "week": 4,
-          "sinba": 4766,
+          "sinba": 4799,
           "eds": 113
         },
         {
           "week": 5,
-          "sinba": 4979,
+          "sinba": 5003,
           "eds": 140
         },
         {
           "week": 6,
-          "sinba": 4547,
+          "sinba": 4576,
           "eds": 136
         },
         {
           "week": 7,
-          "sinba": 5012,
+          "sinba": 5036,
           "eds": 171
         },
         {
           "week": 8,
-          "sinba": 4849,
+          "sinba": 4884,
           "eds": 186
         },
         {
           "week": 9,
-          "sinba": 4872,
+          "sinba": 4911,
           "eds": 257
         },
         {
           "week": 10,
-          "sinba": 5257,
+          "sinba": 5290,
           "eds": 283
         },
         {
           "week": 11,
-          "sinba": 5236,
+          "sinba": 5257,
           "eds": 273
         },
         {
           "week": 12,
-          "sinba": 4439,
+          "sinba": 4463,
           "eds": 234
         },
         {
           "week": 13,
-          "sinba": 4918,
+          "sinba": 4945,
           "eds": 324
         },
         {
           "week": 14,
-          "sinba": 4081,
+          "sinba": 4092,
           "eds": 234
         },
         {
           "week": 15,
-          "sinba": 4554,
+          "sinba": 4570,
           "eds": 358
         },
         {
           "week": 16,
-          "sinba": 4762,
+          "sinba": 4788,
           "eds": 601
         },
         {
           "week": 17,
-          "sinba": 5108,
+          "sinba": 5154,
           "eds": 672
         },
         {
           "week": 18,
-          "sinba": 4780,
+          "sinba": 4807,
           "eds": 640
         },
         {
           "week": 19,
-          "sinba": 4348,
+          "sinba": 4381,
           "eds": 635
         },
         {
           "week": 20,
-          "sinba": 4763,
+          "sinba": 4797,
           "eds": 694
         },
         {
           "week": 21,
-          "sinba": 5002,
+          "sinba": 5028,
           "eds": 731
         },
         {
           "week": 22,
-          "sinba": 5070,
+          "sinba": 5101,
           "eds": 865
         },
         {
           "week": 23,
-          "sinba": 5411,
+          "sinba": 5450,
           "eds": 1240
         },
         {
           "week": 24,
-          "sinba": 4798,
+          "sinba": 4835,
           "eds": 1145
         },
         {
           "week": 25,
-          "sinba": 4920,
+          "sinba": 4956,
           "eds": 1115
         },
         {
           "week": 26,
-          "sinba": 4951,
+          "sinba": 5255,
           "eds": 1070
         },
         {
           "week": 27,
-          "sinba": 4851,
+          "sinba": 4882,
           "eds": 1278
         },
         {
           "week": 28,
-          "sinba": 5052,
+          "sinba": 5085,
           "eds": 1309
         },
         {
           "week": 29,
-          "sinba": 5736,
+          "sinba": 5766,
           "eds": 1245
         },
         {
           "week": 30,
-          "sinba": 4984,
+          "sinba": 5023,
           "eds": 1328
         },
         {
           "week": 31,
-          "sinba": 4943,
+          "sinba": 4973,
           "eds": 1369
         },
         {
           "week": 32,
-          "sinba": 5070,
+          "sinba": 5108,
           "eds": 1423
         },
         {
           "week": 33,
-          "sinba": 5222,
+          "sinba": 5253,
           "eds": 1426
         },
         {
           "week": 34,
-          "sinba": 5206,
+          "sinba": 5233,
           "eds": 1624
         },
         {
           "week": 35,
-          "sinba": 5146,
+          "sinba": 5174,
           "eds": 1511
         },
         {
           "week": 36,
-          "sinba": 5325,
+          "sinba": 5358,
           "eds": 1839
         },
         {
           "week": 37,
-          "sinba": 5572,
+          "sinba": 5623,
           "eds": 1836
         },
         {
           "week": 38,
-          "sinba": 4436,
+          "sinba": 4464,
           "eds": 1564
         },
         {
           "week": 39,
-          "sinba": 4939,
+          "sinba": 4962,
           "eds": 1633
         },
         {
           "week": 40,
-          "sinba": 4875,
+          "sinba": 4917,
           "eds": 1550
         },
         {
           "week": 41,
-          "sinba": 5015,
+          "sinba": 5044,
           "eds": 1616
         },
         {
           "week": 42,
-          "sinba": 4735,
+          "sinba": 4773,
           "eds": 1508
         },
         {
           "week": 43,
-          "sinba": 4505,
+          "sinba": 4539,
           "eds": 1511
         },
         {
           "week": 44,
-          "sinba": 4819,
+          "sinba": 4870,
           "eds": 1537
         },
         {
           "week": 45,
-          "sinba": 3786,
+          "sinba": 3836,
           "eds": 1499
         },
         {
           "week": 46,
-          "sinba": 4427,
+          "sinba": 4459,
           "eds": 1949
         },
         {
           "week": 47,
-          "sinba": 3533,
+          "sinba": 3571,
           "eds": 1593
         },
         {
           "week": 48,
-          "sinba": 3353,
+          "sinba": 3387,
           "eds": 1656
         },
         {
           "week": 49,
-          "sinba": 2845,
+          "sinba": 2991,
           "eds": 1744
         },
         {
           "week": 50,
-          "sinba": 1972,
+          "sinba": 1996,
           "eds": 1564
+        },
+        {
+          "week": 51,
+          "sinba": 268,
+          "eds": 677
         }
       ],
-      "sinba_total": 233896,
-      "eds_total": 49420
+      "sinba_total": 234578,
+      "eds_total": 50083
     },
     {
       "id": "egr_2025",
@@ -2153,262 +2198,267 @@
       "sinba_year": 2025,
       "eds_source": "eds_hosp",
       "eds_year": 2026,
-      "clues_compartidas": 193,
-      "clues_universo_eds": 193,
+      "clues_compartidas": 196,
+      "clues_universo_eds": 196,
       "series": [
         {
           "week": 1,
-          "sinba": 5113,
-          "eds": 172
+          "sinba": 5118,
+          "eds": 60
         },
         {
           "week": 2,
-          "sinba": 8827,
+          "sinba": 8836,
           "eds": 239
         },
         {
           "week": 3,
-          "sinba": 9370,
+          "sinba": 9386,
           "eds": 261
         },
         {
           "week": 4,
-          "sinba": 9450,
+          "sinba": 9466,
           "eds": 288
         },
         {
           "week": 5,
-          "sinba": 9608,
+          "sinba": 9621,
           "eds": 317
         },
         {
           "week": 6,
-          "sinba": 9125,
+          "sinba": 9140,
           "eds": 270
         },
         {
           "week": 7,
-          "sinba": 9657,
+          "sinba": 9678,
           "eds": 334
         },
         {
           "week": 8,
-          "sinba": 9732,
+          "sinba": 9751,
           "eds": 347
         },
         {
           "week": 9,
-          "sinba": 9535,
+          "sinba": 9542,
           "eds": 518
         },
         {
           "week": 10,
-          "sinba": 9733,
+          "sinba": 9739,
           "eds": 595
         },
         {
           "week": 11,
-          "sinba": 9973,
+          "sinba": 9987,
           "eds": 603
         },
         {
           "week": 12,
-          "sinba": 9562,
+          "sinba": 9571,
           "eds": 567
         },
         {
           "week": 13,
-          "sinba": 9914,
+          "sinba": 9926,
           "eds": 755
         },
         {
           "week": 14,
-          "sinba": 10004,
+          "sinba": 10012,
           "eds": 757
         },
         {
           "week": 15,
-          "sinba": 9946,
+          "sinba": 9963,
           "eds": 1202
         },
         {
           "week": 16,
-          "sinba": 8711,
+          "sinba": 8717,
           "eds": 1605
         },
         {
           "week": 17,
-          "sinba": 9570,
+          "sinba": 9582,
           "eds": 1888
         },
         {
           "week": 18,
-          "sinba": 9378,
+          "sinba": 9388,
           "eds": 1743
         },
         {
           "week": 19,
-          "sinba": 9483,
+          "sinba": 9492,
           "eds": 1857
         },
         {
           "week": 20,
-          "sinba": 9867,
+          "sinba": 9875,
           "eds": 1964
         },
         {
           "week": 21,
-          "sinba": 9986,
+          "sinba": 9995,
           "eds": 1881
         },
         {
           "week": 22,
-          "sinba": 9814,
+          "sinba": 9827,
           "eds": 2163
         },
         {
           "week": 23,
-          "sinba": 9946,
+          "sinba": 9963,
           "eds": 2821
         },
         {
           "week": 24,
-          "sinba": 10052,
+          "sinba": 10070,
           "eds": 2936
         },
         {
           "week": 25,
-          "sinba": 10006,
+          "sinba": 10017,
           "eds": 3206
         },
         {
           "week": 26,
-          "sinba": 9475,
+          "sinba": 9493,
           "eds": 3119
         },
         {
           "week": 27,
-          "sinba": 9633,
+          "sinba": 9648,
           "eds": 3306
         },
         {
           "week": 28,
-          "sinba": 10038,
+          "sinba": 10054,
           "eds": 3344
         },
         {
           "week": 29,
-          "sinba": 9948,
+          "sinba": 9958,
           "eds": 3577
         },
         {
           "week": 30,
-          "sinba": 9845,
+          "sinba": 9853,
           "eds": 3709
         },
         {
           "week": 31,
-          "sinba": 9605,
+          "sinba": 9610,
           "eds": 3857
         },
         {
           "week": 32,
-          "sinba": 9723,
+          "sinba": 9734,
           "eds": 3745
         },
         {
           "week": 33,
-          "sinba": 9703,
+          "sinba": 9721,
           "eds": 3793
         },
         {
           "week": 34,
-          "sinba": 9948,
+          "sinba": 9959,
           "eds": 4125
         },
         {
           "week": 35,
-          "sinba": 9843,
+          "sinba": 9862,
           "eds": 4054
         },
         {
           "week": 36,
-          "sinba": 10140,
+          "sinba": 10155,
           "eds": 4453
         },
         {
           "week": 37,
-          "sinba": 10250,
+          "sinba": 10275,
           "eds": 4757
         },
         {
           "week": 38,
-          "sinba": 9363,
+          "sinba": 9379,
           "eds": 4229
         },
         {
           "week": 39,
-          "sinba": 10377,
+          "sinba": 10399,
           "eds": 4485
         },
         {
           "week": 40,
-          "sinba": 10401,
+          "sinba": 10422,
           "eds": 4685
         },
         {
           "week": 41,
-          "sinba": 9849,
+          "sinba": 9872,
           "eds": 4676
         },
         {
           "week": 42,
-          "sinba": 10057,
+          "sinba": 10078,
           "eds": 4499
         },
         {
           "week": 43,
-          "sinba": 10203,
+          "sinba": 10227,
           "eds": 4710
         },
         {
           "week": 44,
-          "sinba": 9344,
+          "sinba": 9367,
           "eds": 4756
         },
         {
           "week": 45,
-          "sinba": 9950,
+          "sinba": 9979,
           "eds": 4730
         },
         {
           "week": 46,
-          "sinba": 10419,
+          "sinba": 10451,
           "eds": 5232
         },
         {
           "week": 47,
-          "sinba": 9245,
+          "sinba": 9262,
           "eds": 4813
         },
         {
           "week": 48,
-          "sinba": 9793,
+          "sinba": 9827,
           "eds": 5223
         },
         {
           "week": 49,
-          "sinba": 9484,
+          "sinba": 9514,
           "eds": 5678
         },
         {
           "week": 50,
-          "sinba": 8892,
+          "sinba": 8927,
           "eds": 5554
+        },
+        {
+          "week": 51,
+          "sinba": 5617,
+          "eds": 2670
         }
       ],
-      "sinba_total": 481890,
-      "eds_total": 138398
+      "sinba_total": 488305,
+      "eds_total": 140956
     },
     {
       "id": "egr_2026",
@@ -2419,262 +2469,267 @@
       "sinba_year": 2026,
       "eds_source": "eds_hosp",
       "eds_year": 2026,
-      "clues_compartidas": 193,
-      "clues_universo_eds": 193,
+      "clues_compartidas": 196,
+      "clues_universo_eds": 196,
       "series": [
         {
           "week": 1,
-          "sinba": 7164,
-          "eds": 172
+          "sinba": 3750,
+          "eds": 60
         },
         {
           "week": 2,
-          "sinba": 9246,
+          "sinba": 9267,
           "eds": 239
         },
         {
           "week": 3,
-          "sinba": 9815,
+          "sinba": 9847,
           "eds": 261
         },
         {
           "week": 4,
-          "sinba": 10003,
+          "sinba": 10019,
           "eds": 288
         },
         {
           "week": 5,
-          "sinba": 10151,
+          "sinba": 10179,
           "eds": 317
         },
         {
           "week": 6,
-          "sinba": 9486,
+          "sinba": 9511,
           "eds": 270
         },
         {
           "week": 7,
-          "sinba": 10117,
+          "sinba": 10148,
           "eds": 334
         },
         {
           "week": 8,
-          "sinba": 9960,
+          "sinba": 9982,
           "eds": 347
         },
         {
           "week": 9,
-          "sinba": 9864,
+          "sinba": 9878,
           "eds": 518
         },
         {
           "week": 10,
-          "sinba": 10369,
+          "sinba": 10391,
           "eds": 595
         },
         {
           "week": 11,
-          "sinba": 10584,
+          "sinba": 10601,
           "eds": 603
         },
         {
           "week": 12,
-          "sinba": 9346,
+          "sinba": 9370,
           "eds": 567
         },
         {
           "week": 13,
-          "sinba": 9884,
+          "sinba": 9907,
           "eds": 755
         },
         {
           "week": 14,
-          "sinba": 8651,
+          "sinba": 8657,
           "eds": 757
         },
         {
           "week": 15,
-          "sinba": 9175,
+          "sinba": 9191,
           "eds": 1202
         },
         {
           "week": 16,
-          "sinba": 9588,
+          "sinba": 9611,
           "eds": 1605
         },
         {
           "week": 17,
-          "sinba": 9978,
+          "sinba": 10020,
           "eds": 1888
         },
         {
           "week": 18,
-          "sinba": 9467,
+          "sinba": 9479,
           "eds": 1743
         },
         {
           "week": 19,
-          "sinba": 9041,
+          "sinba": 9064,
           "eds": 1857
         },
         {
           "week": 20,
-          "sinba": 9492,
+          "sinba": 9522,
           "eds": 1964
         },
         {
           "week": 21,
-          "sinba": 9656,
+          "sinba": 9675,
           "eds": 1881
         },
         {
           "week": 22,
-          "sinba": 9640,
+          "sinba": 9664,
           "eds": 2163
         },
         {
           "week": 23,
-          "sinba": 10039,
+          "sinba": 10067,
           "eds": 2821
         },
         {
           "week": 24,
-          "sinba": 9558,
+          "sinba": 9584,
           "eds": 2936
         },
         {
           "week": 25,
-          "sinba": 9630,
+          "sinba": 9655,
           "eds": 3206
         },
         {
           "week": 26,
-          "sinba": 9777,
+          "sinba": 9791,
           "eds": 3119
         },
         {
           "week": 27,
-          "sinba": 9606,
+          "sinba": 9613,
           "eds": 3306
         },
         {
           "week": 28,
-          "sinba": 9951,
+          "sinba": 9969,
           "eds": 3344
         },
         {
           "week": 29,
-          "sinba": 10338,
+          "sinba": 10363,
           "eds": 3577
         },
         {
           "week": 30,
-          "sinba": 10000,
+          "sinba": 10024,
           "eds": 3709
         },
         {
           "week": 31,
-          "sinba": 9898,
+          "sinba": 9915,
           "eds": 3857
         },
         {
           "week": 32,
-          "sinba": 9831,
+          "sinba": 9851,
           "eds": 3745
         },
         {
           "week": 33,
-          "sinba": 10005,
+          "sinba": 10021,
           "eds": 3793
         },
         {
           "week": 34,
-          "sinba": 9952,
+          "sinba": 9964,
           "eds": 4125
         },
         {
           "week": 35,
-          "sinba": 9969,
+          "sinba": 9990,
           "eds": 4054
         },
         {
           "week": 36,
-          "sinba": 10175,
+          "sinba": 10197,
           "eds": 4453
         },
         {
           "week": 37,
-          "sinba": 10479,
+          "sinba": 10499,
           "eds": 4757
         },
         {
           "week": 38,
-          "sinba": 9204,
+          "sinba": 9231,
           "eds": 4229
         },
         {
           "week": 39,
-          "sinba": 9814,
+          "sinba": 9840,
           "eds": 4485
         },
         {
           "week": 40,
-          "sinba": 9739,
+          "sinba": 9764,
           "eds": 4685
         },
         {
           "week": 41,
-          "sinba": 9613,
+          "sinba": 9642,
           "eds": 4676
         },
         {
           "week": 42,
-          "sinba": 9276,
+          "sinba": 9301,
           "eds": 4499
         },
         {
           "week": 43,
-          "sinba": 8869,
+          "sinba": 8894,
           "eds": 4710
         },
         {
           "week": 44,
-          "sinba": 9173,
+          "sinba": 9212,
           "eds": 4756
         },
         {
           "week": 45,
-          "sinba": 7673,
+          "sinba": 7714,
           "eds": 4730
         },
         {
           "week": 46,
-          "sinba": 7871,
+          "sinba": 7899,
           "eds": 5232
         },
         {
           "week": 47,
-          "sinba": 6645,
+          "sinba": 6669,
           "eds": 4813
         },
         {
           "week": 48,
-          "sinba": 6817,
+          "sinba": 6842,
           "eds": 5223
         },
         {
           "week": 49,
-          "sinba": 5640,
+          "sinba": 5643,
           "eds": 5678
         },
         {
           "week": 50,
-          "sinba": 3896,
+          "sinba": 3897,
           "eds": 5554
+        },
+        {
+          "week": 51,
+          "sinba": 480,
+          "eds": 2670
         }
       ],
-      "sinba_total": 464115,
-      "eds_total": 138398
+      "sinba_total": 462264,
+      "eds_total": 140956
     },
     {
       "id": "urg_2025",
@@ -2685,262 +2740,267 @@
       "sinba_year": 2025,
       "eds_source": "pheds_urgencias",
       "eds_year": 2026,
-      "clues_compartidas": 225,
-      "clues_universo_eds": 225,
+      "clues_compartidas": 232,
+      "clues_universo_eds": 232,
       "series": [
         {
           "week": 1,
-          "sinba": 25936,
+          "sinba": 26388,
           "eds": 107
         },
         {
           "week": 2,
-          "sinba": 37968,
+          "sinba": 38495,
           "eds": 317
         },
         {
           "week": 3,
-          "sinba": 40451,
+          "sinba": 40965,
           "eds": 274
         },
         {
           "week": 4,
-          "sinba": 38143,
+          "sinba": 38650,
           "eds": 270
         },
         {
           "week": 5,
-          "sinba": 41131,
+          "sinba": 41646,
           "eds": 272
         },
         {
           "week": 6,
-          "sinba": 40424,
+          "sinba": 41105,
           "eds": 286
         },
         {
           "week": 7,
-          "sinba": 40761,
+          "sinba": 41238,
           "eds": 348
         },
         {
           "week": 8,
-          "sinba": 40111,
+          "sinba": 40460,
           "eds": 461
         },
         {
           "week": 9,
-          "sinba": 39563,
+          "sinba": 40073,
           "eds": 659
         },
         {
           "week": 10,
-          "sinba": 41128,
+          "sinba": 41795,
           "eds": 655
         },
         {
           "week": 11,
-          "sinba": 40287,
+          "sinba": 40910,
           "eds": 632
         },
         {
           "week": 12,
-          "sinba": 37214,
+          "sinba": 37894,
           "eds": 609
         },
         {
           "week": 13,
-          "sinba": 37321,
+          "sinba": 38029,
           "eds": 894
         },
         {
           "week": 14,
-          "sinba": 38940,
+          "sinba": 39552,
           "eds": 1532
         },
         {
           "week": 15,
-          "sinba": 38866,
+          "sinba": 39387,
           "eds": 2838
         },
         {
           "week": 16,
-          "sinba": 34992,
+          "sinba": 35395,
           "eds": 3505
         },
         {
           "week": 17,
-          "sinba": 36061,
+          "sinba": 36366,
           "eds": 3823
         },
         {
           "week": 18,
-          "sinba": 36072,
+          "sinba": 36556,
           "eds": 3793
         },
         {
           "week": 19,
-          "sinba": 35753,
+          "sinba": 36329,
           "eds": 3794
         },
         {
           "week": 20,
-          "sinba": 37010,
+          "sinba": 37601,
           "eds": 3988
         },
         {
           "week": 21,
-          "sinba": 37028,
+          "sinba": 37688,
           "eds": 4194
         },
         {
           "week": 22,
-          "sinba": 33912,
+          "sinba": 34433,
           "eds": 4998
         },
         {
           "week": 23,
-          "sinba": 35304,
+          "sinba": 35928,
           "eds": 5746
         },
         {
           "week": 24,
-          "sinba": 34935,
+          "sinba": 35504,
           "eds": 5650
         },
         {
           "week": 25,
-          "sinba": 32073,
+          "sinba": 32658,
           "eds": 5811
         },
         {
           "week": 26,
-          "sinba": 31265,
+          "sinba": 31750,
           "eds": 5502
         },
         {
           "week": 27,
-          "sinba": 33930,
+          "sinba": 34534,
           "eds": 6455
         },
         {
           "week": 28,
-          "sinba": 33173,
+          "sinba": 33747,
           "eds": 5956
         },
         {
           "week": 29,
-          "sinba": 31582,
+          "sinba": 32043,
           "eds": 6276
         },
         {
           "week": 30,
-          "sinba": 31034,
+          "sinba": 31580,
           "eds": 6826
         },
         {
           "week": 31,
-          "sinba": 31273,
+          "sinba": 31781,
           "eds": 6860
         },
         {
           "week": 32,
-          "sinba": 31819,
+          "sinba": 32356,
           "eds": 6615
         },
         {
           "week": 33,
-          "sinba": 30201,
+          "sinba": 30721,
           "eds": 6769
         },
         {
           "week": 34,
-          "sinba": 31236,
+          "sinba": 31739,
           "eds": 6937
         },
         {
           "week": 35,
-          "sinba": 29581,
+          "sinba": 30017,
           "eds": 7111
         },
         {
           "week": 36,
-          "sinba": 31448,
+          "sinba": 31900,
           "eds": 7876
         },
         {
           "week": 37,
-          "sinba": 32450,
+          "sinba": 32906,
           "eds": 8666
         },
         {
           "week": 38,
-          "sinba": 28874,
+          "sinba": 29318,
           "eds": 8172
         },
         {
           "week": 39,
-          "sinba": 28989,
+          "sinba": 29452,
           "eds": 9288
         },
         {
           "week": 40,
-          "sinba": 25856,
+          "sinba": 26258,
           "eds": 8905
         },
         {
           "week": 41,
-          "sinba": 24676,
+          "sinba": 25224,
           "eds": 8960
         },
         {
           "week": 42,
-          "sinba": 22926,
+          "sinba": 23367,
           "eds": 8966
         },
         {
           "week": 43,
-          "sinba": 23087,
+          "sinba": 23298,
           "eds": 9281
         },
         {
           "week": 44,
-          "sinba": 20005,
+          "sinba": 20253,
           "eds": 9050
         },
         {
           "week": 45,
-          "sinba": 23179,
+          "sinba": 23303,
           "eds": 9619
         },
         {
           "week": 46,
-          "sinba": 21719,
+          "sinba": 21904,
           "eds": 9790
         },
         {
           "week": 47,
-          "sinba": 21706,
+          "sinba": 21740,
           "eds": 9776
         },
         {
           "week": 48,
-          "sinba": 17796,
+          "sinba": 18011,
           "eds": 10308
         },
         {
           "week": 49,
-          "sinba": 16643,
+          "sinba": 16681,
           "eds": 10778
         },
         {
           "week": 50,
-          "sinba": 15872,
+          "sinba": 16177,
           "eds": 10622
+        },
+        {
+          "week": 51,
+          "sinba": 9382,
+          "eds": 5139
         }
       ],
-      "sinba_total": 1601704,
-      "eds_total": 260820
+      "sinba_total": 1634487,
+      "eds_total": 265959
     },
     {
       "id": "urg_2026",
@@ -2951,262 +3011,267 @@
       "sinba_year": 2026,
       "eds_source": "pheds_urgencias",
       "eds_year": 2026,
-      "clues_compartidas": 225,
-      "clues_universo_eds": 225,
+      "clues_compartidas": 232,
+      "clues_universo_eds": 232,
       "series": [
         {
           "week": 1,
-          "sinba": 15483,
+          "sinba": 8914,
           "eds": 107
         },
         {
           "week": 2,
-          "sinba": 15535,
+          "sinba": 15856,
           "eds": 317
         },
         {
           "week": 3,
-          "sinba": 16930,
+          "sinba": 17099,
           "eds": 274
         },
         {
           "week": 4,
-          "sinba": 15025,
+          "sinba": 15229,
           "eds": 270
         },
         {
           "week": 5,
-          "sinba": 13593,
+          "sinba": 13800,
           "eds": 272
         },
         {
           "week": 6,
-          "sinba": 15403,
+          "sinba": 15563,
           "eds": 286
         },
         {
           "week": 7,
-          "sinba": 14735,
+          "sinba": 14954,
           "eds": 348
         },
         {
           "week": 8,
-          "sinba": 15039,
+          "sinba": 15427,
           "eds": 461
         },
         {
           "week": 9,
-          "sinba": 15671,
+          "sinba": 15889,
           "eds": 659
         },
         {
           "week": 10,
-          "sinba": 16525,
+          "sinba": 16830,
           "eds": 655
         },
         {
           "week": 11,
-          "sinba": 18427,
+          "sinba": 18758,
           "eds": 632
         },
         {
           "week": 12,
-          "sinba": 18334,
+          "sinba": 18547,
           "eds": 609
         },
         {
           "week": 13,
-          "sinba": 15340,
+          "sinba": 15415,
           "eds": 894
         },
         {
           "week": 14,
-          "sinba": 16176,
+          "sinba": 16495,
           "eds": 1532
         },
         {
           "week": 15,
-          "sinba": 17511,
+          "sinba": 17921,
           "eds": 2838
         },
         {
           "week": 16,
-          "sinba": 19381,
+          "sinba": 19959,
           "eds": 3505
         },
         {
           "week": 17,
-          "sinba": 19450,
+          "sinba": 19830,
           "eds": 3823
         },
         {
           "week": 18,
-          "sinba": 19245,
+          "sinba": 19551,
           "eds": 3793
         },
         {
           "week": 19,
-          "sinba": 20986,
+          "sinba": 21341,
           "eds": 3794
         },
         {
           "week": 20,
-          "sinba": 23079,
+          "sinba": 23489,
           "eds": 3988
         },
         {
           "week": 21,
-          "sinba": 22944,
+          "sinba": 23262,
           "eds": 4194
         },
         {
           "week": 22,
-          "sinba": 22354,
+          "sinba": 22598,
           "eds": 4998
         },
         {
           "week": 23,
-          "sinba": 29528,
+          "sinba": 30122,
           "eds": 5746
         },
         {
           "week": 24,
-          "sinba": 37426,
+          "sinba": 38214,
           "eds": 5650
         },
         {
           "week": 25,
-          "sinba": 40051,
+          "sinba": 40772,
           "eds": 5811
         },
         {
           "week": 26,
-          "sinba": 39749,
+          "sinba": 40273,
           "eds": 5502
         },
         {
           "week": 27,
-          "sinba": 38737,
+          "sinba": 39295,
           "eds": 6455
         },
         {
           "week": 28,
-          "sinba": 39967,
+          "sinba": 40755,
           "eds": 5956
         },
         {
           "week": 29,
-          "sinba": 39865,
+          "sinba": 40795,
           "eds": 6276
         },
         {
           "week": 30,
-          "sinba": 39650,
+          "sinba": 40385,
           "eds": 6826
         },
         {
           "week": 31,
-          "sinba": 39121,
+          "sinba": 39714,
           "eds": 6860
         },
         {
           "week": 32,
-          "sinba": 39034,
+          "sinba": 39822,
           "eds": 6615
         },
         {
           "week": 33,
-          "sinba": 39027,
+          "sinba": 39748,
           "eds": 6769
         },
         {
           "week": 34,
-          "sinba": 39234,
+          "sinba": 39720,
           "eds": 6937
         },
         {
           "week": 35,
-          "sinba": 38796,
+          "sinba": 39368,
           "eds": 7111
         },
         {
           "week": 36,
-          "sinba": 37972,
+          "sinba": 38734,
           "eds": 7876
         },
         {
           "week": 37,
-          "sinba": 39660,
+          "sinba": 40545,
           "eds": 8666
         },
         {
           "week": 38,
-          "sinba": 38214,
+          "sinba": 39169,
           "eds": 8172
         },
         {
           "week": 39,
-          "sinba": 39413,
+          "sinba": 40350,
           "eds": 9288
         },
         {
           "week": 40,
-          "sinba": 38075,
+          "sinba": 38999,
           "eds": 8905
         },
         {
           "week": 41,
-          "sinba": 37575,
+          "sinba": 38601,
           "eds": 8960
         },
         {
           "week": 42,
-          "sinba": 38399,
+          "sinba": 39469,
           "eds": 8966
         },
         {
           "week": 43,
-          "sinba": 36492,
+          "sinba": 37677,
           "eds": 9281
         },
         {
           "week": 44,
-          "sinba": 33406,
+          "sinba": 34445,
           "eds": 9050
         },
         {
           "week": 45,
-          "sinba": 33497,
+          "sinba": 34324,
           "eds": 9619
         },
         {
           "week": 46,
-          "sinba": 32674,
+          "sinba": 33466,
           "eds": 9790
         },
         {
           "week": 47,
-          "sinba": 28196,
+          "sinba": 28956,
           "eds": 9776
         },
         {
           "week": 48,
-          "sinba": 25724,
+          "sinba": 26288,
           "eds": 10308
         },
         {
           "week": 49,
-          "sinba": 21557,
+          "sinba": 22283,
           "eds": 10778
         },
         {
           "week": 50,
-          "sinba": 16496,
+          "sinba": 16973,
           "eds": 10622
+        },
+        {
+          "week": 51,
+          "sinba": 4839,
+          "eds": 5139
         }
       ],
-      "sinba_total": 1384701,
-      "eds_total": 260820
+      "sinba_total": 1410828,
+      "eds_total": 265959
     }
   ]
 }

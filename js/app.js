@@ -78,6 +78,33 @@ const ENTITY_NAMES = {
   YN: "Yucatán",
   ZS: "Zacatecas",
 };
+// Fechas ISO calculadas en UTC; no dependen de la zona horaria del navegador.
+const dateText = iso => iso ? iso.split("-").reverse().join("/") : "—";
+function weekEnd(week, year = 2026) {
+  const meta = data.metadata;
+  if (week === meta.ultima_semana_iso)
+    return year === 2025 ? meta.fecha_corte_2025 : meta.fecha_corte;
+  const jan4 = new Date(Date.UTC(year, 0, 4));
+  jan4.setUTCDate(4 - ((jan4.getUTCDay() + 6) % 7) + (week - 1) * 7 + 6);
+  return jan4.toISOString().slice(0, 10);
+}
+function weekStartDate(week) {
+  if (week === 1) return "2026-01-01";
+  const prev = new Date(weekEnd(week - 1) + "T00:00:00Z");
+  prev.setUTCDate(prev.getUTCDate() + 1);
+  return prev.toISOString().slice(0, 10);
+}
+function weekLabel(week) {
+  const partial = week === data.metadata.ultima_semana_iso && data.metadata.semana_final_parcial;
+  return "S" + String(week).padStart(2, "0") + (partial ? "*" : "");
+}
+function cutLabel(week) {
+  return "al " + dateText(weekEnd(week));
+}
+function cutLabelHistorical(week) { return "al " + dateText(weekEnd(week, 2025)); }
+function periodLabel(start, cut) {
+  return dateText(weekStartDate(start)) + "–" + dateText(weekEnd(cut));
+}
 function matchingClues(area) {
   const all = Object.keys(details.areas[area] || {});
   const entity = $("entity").value,
@@ -202,7 +229,7 @@ const refName = s => s.area === "Urgencias" ? "SEUL" : "SINBA";
 const edsName = s => s.area === "Urgencias" ? "PHEDS" : "EDS";
 function scenarioName(s) {
   if (s.id === "integral_triple")
-    return `${refName(s)} 2025 vs ${refName(s)} 2026 vs EDS ${
+    return `${refName(s)} 2025 vs ${refName(s)} 2026 vs ${edsName(s)} ${
       names[s.eds_source]
     } 2026 (${s.sinba_sources.map((k) => names[k]).join(" + ")})`;
   const left = s.sinba_sources.map((x) => names[x]).join(" + ");
@@ -281,6 +308,10 @@ function graphOption(s, rows, isCumulative, compact = false) {
       if (line) line.data = line.data.map(() => null);
     }
   }
+  if (!monthly) {
+    const line25 = series.find(x => x.name === `${refName(s)} 2025`);
+    if (line25) line25.data = line25.data.map((v, i) => rows[i].week === 53 ? null : v);
+  }
   return {
     animation: true,
     animationDuration: 1300,
@@ -329,7 +360,7 @@ function graphOption(s, rows, isCumulative, compact = false) {
               "Nov",
               "Dic",
             ][r.month - 1]
-          : `S${String(r.week).padStart(2, "0")}`,
+          : weekLabel(r.week),
       ),
       axisLabel: {
         fontSize: compact ? 10 : 12,
@@ -401,7 +432,7 @@ function renderMatrix(cut) {
     const start = Number($("weekStart").value) || 1;
     const rows =
       $("view").value === "monthly"
-        ? monthlyRows(s, cut).filter((r) => r.week >= start)
+        ? monthlyRows(s, cut, start)
         : s.series.filter((r) => r.week >= start && r.week <= cut);
     const instance = echarts.init(plot);
     instance.setOption(
@@ -410,34 +441,34 @@ function renderMatrix(cut) {
     smallCharts.push(instance);
   }
 }
-function monthlyRows(s, cut) {
-  // La semana ISO 1 de 2026 inicia el 29 de diciembre de 2025.
-  const jan4 = new Date(Date.UTC(2026, 0, 4));
-  const monday = new Date(jan4);
-  monday.setUTCDate(
-    jan4.getUTCDate() - ((jan4.getUTCDay() + 6) % 7) + (cut - 1) * 7,
-  );
-  const sunday = new Date(monday);
-  sunday.setUTCDate(monday.getUTCDate() + 6);
-  const maxMonth = sunday.getUTCMonth() + 1;
-  const cohort = matchingClues(s.area),
-    area = monthlyDetails?.areas?.[s.area] || {};
-  return Array.from({ length: maxMonth }, (_, i) => {
-    const m = String(i + 1).padStart(2, "0");
-    let sinba = 0,
-      eds = 0,
-      sinba2026 = 0;
-    for (const c of cohort) {
-      const sources = area[c] || {};
-      for (const k of s.sinba_sources)
-        sinba += (sources[k] || {})[`${s.sinba_year}-${m}`] || 0;
-      for (const k of s.sinba_sources)
-        if (s.id === "integral_triple")
-          sinba2026 += (sources[k] || {})[`2026-${m}`] || 0;
-      eds += (sources[s.eds_source] || {})[`2026-${m}`] || 0;
+function monthlyRows(s, cut, start = 1) {
+  // Cada clave contiene año, mes calendario y semana ISO.
+  // Así, seleccionar semanas no incorpora días de otros intervalos.
+  const area = monthlyDetails?.areas?.[s.area] || {};
+  const cohort = matchingClues(s.area);
+  const monthOf = iso => Number(iso.slice(5, 7));
+  const minMonth = Math.min(monthOf(weekStartDate(start)), start === 1 ? 1 :
+    monthOf(new Date(Date.parse(weekEnd(start - 1, 2025) + "T00:00:00Z") + 86400000).toISOString()));
+  const maxMonth = Math.max(monthOf(weekEnd(cut)), monthOf(weekEnd(cut, 2025)));
+  const rows = Array.from({ length: maxMonth - minMonth + 1 }, (_, i) => ({
+    week: i + minMonth, month: i + minMonth, sinba: 0, eds: 0, sinba2026: 0
+  }));
+  const add = (obj, year, field) => {
+    for (const [key, n] of Object.entries(obj || {})) {
+      const [y, m, w] = key.split("-").map(Number);
+      if (y === year && w >= start && w <= cut && rows[m - minMonth])
+        rows[m - minMonth][field] += n;
     }
-    return { week: i + 1, month: i + 1, sinba, eds, sinba2026 };
-  });
+  };
+  for (const c of cohort) {
+    const src = area[c] || {};
+    for (const k of s.sinba_sources) {
+      add(src[k], s.sinba_year, "sinba");
+      if (s.id === "integral_triple") add(src[k], 2026, "sinba2026");
+    }
+    add(src[s.eds_source], 2026, "eds");
+  }
+  return rows;
 }
 function render() {
   const original = selected();
@@ -453,24 +484,14 @@ function render() {
     monthly = $("view").value === "monthly",
     start = Number($("weekStart").value) || 1,
     rows = monthly
-      ? monthlyRows(s, cut).filter((r) => r.week >= start)
+      ? monthlyRows(s, cut, start)
       : s.series.filter((r) => r.week >= start && r.week <= cut),
     isCumulative = $("view").value === "cumulative";
-  let a = 0,
-    b = 0;
-  const left = [],
-    right = [];
-  for (const r of rows) {
-    a += r.sinba;
-    b += r.eds;
-    left.push(isCumulative ? a : r.sinba);
-    right.push(isCumulative ? b : r.eds);
-  }
-  const sameYear = s.sinba_year === 2026;
-  const sameYearSinba =
-    s.id === "integral_triple"
-      ? rows.reduce((v, r) => v + (r.sinba2026 || 0), 0)
-      : a;
+  $("ref25Cut").textContent = "Desde el 01/01/2025 " + cutLabelHistorical(cut);
+  $("ref26Cut").textContent = "Desde el 01/01/2026 " + cutLabel(cut);
+  $("edsCut").textContent = $("ref26Cut").textContent;
+  $("mapSubtitle").textContent += " · Acumulado " + cutLabel(cut);
+  $("barsSubtitle").textContent += " · Acumulado " + cutLabel(cut);
   $("cohort").textContent = fmt(
     matchingClues(s.area).filter((c) => {
       const z = details.areas[s.area]?.[c]?.[s.eds_source] || {};
@@ -521,48 +542,24 @@ function render() {
         ? "Evolución acumulada"
         : "Evolución semanal") + " · comparación integral";
   $("chartSubtitle").textContent =
-    `Semanas ISO ${start}–${cut} · ${scenarioName(s)} · ${
+    `${weekLabel(start)}–${weekLabel(cut)} · ${periodLabel(start, cut)} · ${scenarioName(s)} · ${
       monthly
-        ? "volumen mensual (mes final no necesariamente comparable: revisar cobertura)"
+        ? "mes calendario, limitado a las semanas seleccionadas"
         : isCumulative
           ? "acumulado"
           : "volumen semanal"
-    }`;
-  const triple = s.id === "integral_triple";
-  const third = [];
-  if (triple) {
-    let running = 0;
-    for (const r of rows) {
-      running += r.sinba2026;
-      third.push(isCumulative ? running : r.sinba2026);
-    }
-  }
-  const edsLabel = `${edsName(s)} ${names[s.eds_source]} 2026`;
-  const chartSeries = triple
-    ? [
-        { name: `${refName(s)} 2025`, data: left, color: "#9F2241" },
-        { name: `${refName(s)} 2026`, data: third, color: "#A57F2C" },
-        { name: edsLabel, data: right, color: "#006657" },
-      ]
-    : [
-        {
-          name: `${refName(s)} ${s.sinba_year}`,
-          data: left,
-          color: s.sinba_year === 2025 ? "#9F2241" : "#A57F2C",
-        },
-        { name: edsLabel, data: right, color: "#006657" },
-      ];
+    } · Referencia 2025 ${cutLabelHistorical(cut)}` + (cut === data.metadata.ultima_semana_iso && data.metadata.semana_final_parcial ? " · * Semana final parcial; el último punto no corresponde a siete días" : "");
   chart.setOption(graphOption(s, rows, isCumulative), true);
   renderTerritory(s, cut);
   renderWeekComparison(s, start, cut);
   const ratio = ref25.ratio;
   const edsModule = names[s.eds_source];
   $("executiveReading").textContent =
-    `En el periodo seleccionado, ${fmt(s.clues_compartidas)} CLUES del universo EDS están incluidas en el tablero. ` +
+    `En la selección, ${fmt(s.clues_compartidas)} CLUES del universo EDS están incluidas en el tablero. ` +
     `${fmt(ref25.withoutHistory)} no cuentan con referencia ${refName(s)} 2025 y ${fmt(ref26.withoutHistory)} no cuentan con referencia ${refName(s)} 2026. ` +
     (ratio === null
       ? `No es posible calcular una relación histórica ${refName(s)} 2025 para esta selección. `
-      : `Entre las ${fmt(ref25.comparable)} CLUES con referencia ${refName(s)} 2025, el volumen ${edsModule} 2026 representa el ${ratio.toFixed(1)}% del volumen ${refName(s)} 2025 en las semanas comparadas. `) +
+      : `Entre las ${fmt(ref25.comparable)} CLUES con referencia ${refName(s)} 2025, el volumen ${edsModule} 2026 representa el ${ratio.toFixed(1)}% del volumen ${refName(s)} 2025 en el acumulado desde el 1 de enero ${cutLabel(cut)} (referencia 2025 ${cutLabelHistorical(cut)}). `) +
     `Las CLUES sin histórico permanecen en los gráficos y conteos EDS. La relación no mide el porcentaje de adopción ni de unidades usuarias; se cuentan filas, no eventos deduplicados.`;
 }
 function rebuild() {
@@ -573,17 +570,18 @@ function download() {
     cut = Number($("week").value);
   const triple = s.id === "integral_triple";
   const start = Number($("weekStart").value) || 1;
+  const view = $("view").value;
+  const rows = window.dashboardExportRows(s, cut);
   const lines = [
-    triple
-      ? `${"semana_iso"},${refName(s).toLowerCase()}_2025,${refName(s).toLowerCase()}_2026,${edsName(s).toLowerCase()}_2026`
-      : `semana_iso,${refName(s).toLowerCase()}_${s.sinba_year},${edsName(s).toLowerCase()}_2026`,
-    ...s.series
-      .filter((r) => r.week >= start && r.week <= cut)
-      .map((r) =>
-        triple
-          ? `${r.week},${r.sinba},${r.sinba2026},${r.eds}`
-          : `${r.week},${r.sinba},${r.eds}`,
-      ),
+    [view === "monthly" ? "mes" : "semana_iso", "fecha_corte_2026", "fecha_corte_2025",
+      `${refName(s).toLowerCase()}_${s.sinba_year}`, ...(triple ? [`${refName(s).toLowerCase()}_2026`] : []),
+      `${edsName(s).toLowerCase()}_2026`].join(","),
+    ...rows.map(r => [
+      view === "monthly" ? r.month : r.week,
+      weekEnd(cut), weekEnd(cut, 2025),
+      view !== "monthly" && r.week === 53 && s.sinba_year === 2025 ? "" : r.sinba,
+      ...(triple ? [r.sinba2026] : []), r.eds
+    ].join(",")),
   ];
   const blob = new Blob(["\ufeff" + lines.join("\r\n")], {
     type: "text/csv;charset=utf-8",
@@ -591,7 +589,7 @@ function download() {
   const url = URL.createObjectURL(blob),
     a = document.createElement("a");
   a.href = url;
-  a.download = `adopcion_${s.area}_${s.id}_semanas_${start}_a_${cut}.csv`;
+  a.download = `adopcion_${s.area}_${view}_S${start}_S${cut}_${weekEnd(cut)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -617,6 +615,12 @@ async function init() {
     details = await d.json();
     auditDetails = await ad.json();
     monthlyDetails = await md.json();
+    if (data.metadata?.version_corte !== 2 ||
+        !data.metadata.id_proceso ||
+        [quality, details, auditDetails, monthlyDetails].some(
+          x => x.metadata?.id_proceso !== data.metadata.id_proceso
+        ))
+      throw new Error("Los JSON están desactualizados o no pertenecen al mismo corte. Regenera los cinco archivos con python scripts/build_data.py.");
     if (!data.metadata?.metodo_cruce?.startsWith("Universo EDS por área"))
       throw new Error("Los JSON todavía corresponden al cruce antiguo SINBA–EDS. Ejecuta python scripts/build_data.py y recarga el tablero.");
 
@@ -637,7 +641,6 @@ async function init() {
     });
     barChart = echarts.init($("entityBars"));
     mapChart = echarts.init($("mexicoMap"));
-    loadMexicoMap();
     const last = data.metadata.ultima_semana_iso;
 
     try {
@@ -699,14 +702,14 @@ async function init() {
       ...Array.from(
         { length: last },
         (_, i) =>
-          new Option("Semana " + String(i + 1).padStart(2, "0"), String(i + 1)),
+          new Option(weekLabel(i + 1) + " · " + dateText(weekEnd(i + 1)), String(i + 1)),
       ),
     );
     $("weekStart").replaceChildren(
       ...Array.from(
         { length: last },
         (_, i) =>
-          new Option("Semana " + String(i + 1).padStart(2, "0"), String(i + 1)),
+          new Option(weekLabel(i + 1) + " · " + dateText(weekStartDate(i + 1)), String(i + 1)),
       ),
     );
     $("weekStart").value = "1";
@@ -747,10 +750,12 @@ async function init() {
       render();
     });
     rebuild();
+    loadMexicoMap();
     if (window.setupReports) window.setupReports();
-    $("updatedAt").textContent = data.metadata.fecha_proceso;
+    $("updatedAt").textContent = dateText(data.metadata.fecha_corte);
     $("status").textContent =
-      `Procesado: ${data.metadata.fecha_proceso} · Última semana completa: ${data.metadata.ultima_semana_completa} · ${data.metadata.metodo_cruce}`;
+      `Corte: ${dateText(data.metadata.fecha_corte)} · Referencia 2025: ${dateText(data.metadata.fecha_corte_2025)} · Procesado: ${dateText(data.metadata.fecha_proceso)} · El corte es el límite de fechas clínicas, no certifica la cobertura de cada fuente.
+      ${data.metadata.semana_final_parcial ? "* La última semana incluye solo los días transcurridos hasta la fecha de corte." : ""}`;
   } catch (e) {
     $("status").textContent = "Error: " + e.message;
     console.error(e);
@@ -770,6 +775,9 @@ window.dashboardState = () => ({
   group: $("group").value,
   start: Number($("weekStart").value),
   cut: Number($("week").value),
+  cutDate: weekEnd(Number($("week").value)),
+  historyCutDate: weekEnd(Number($("week").value), 2025),
+  plotPeriod: periodLabel(Number($("weekStart").value), Number($("week").value)),
   view: $("view").value,
 });
 
@@ -828,7 +836,7 @@ window.dashboardExportRows = (s, cut) => {
   const v = $("view").value,
     start = Number($("weekStart").value) || 1;
   if (v === "monthly")
-    return monthlyRows(s, cut).filter((r) => r.week >= start);
+    return monthlyRows(s, cut, start);
   if (v === "cumulative") {
     let a = 0,
       b = 0,
@@ -1246,9 +1254,9 @@ function renderWeekComparison(s, start, end) {
     const initial = sums(start, key),
       final = sums(end, key),
       delta = final - initial;
-    return `${label}: S${String(start).padStart(2, "0")} ${fmt(
+    return `${label}: ${weekLabel(start)} ${fmt(
       initial,
-    )} → S${String(end).padStart(2, "0")} ${fmt(final)} (incremento +${fmt(
+    )} → ${weekLabel(end)} ${fmt(final)} (incremento +${fmt(
       delta,
     )})`;
   };
@@ -1259,7 +1267,7 @@ function renderWeekComparison(s, start, end) {
       format("sinba", `${refName(s)} 2025`),
       format("sinba2026", `${refName(s)} 2026`),
       format("eds", `${edsName(s)} 2026`),
-    ].join("  |  ");
+    ].join("  |  ") + " · Acumulados desde el 1 de enero";
   }
 
   // La sección de auditoría está oculta actualmente.

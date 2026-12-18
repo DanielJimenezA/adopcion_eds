@@ -1,103 +1,78 @@
-# Tablero de Adopción SINBA–EDS v2
+# Tablero de adopción del EDS — corte por fecha
 
-Tablero estático GitHub Pages con diez comparaciones, universo común de CLUES por área, semanas ISO completas, auditoría y exportación institucional PPTX/PDF desde navegador.
+Tablero estático de seguimiento operativo: Consulta externa (MoCE), Cirugías, Hospitalizaciones y Urgencias (SEUL / PHEDS). Esta versión reemplaza el corte al último domingo por una **fecha de corte clínica explícita e inclusiva**.
 
-## Instalación (Windows / macOS)
+## Actualización de cada corte
 
-```bash
-python -m pip install -r requirements.txt
-```
+1. Conserva los archivos originales de tu proyecto y tu carpeta oculta .git.
+2. Sustituye los archivos de esta versión. No se incluyen agregados de un corte anterior, ni fuentes clínicas.
+3. En `config/sources.json` verifica las rutas y cambia **solo cuando corresponda** la fecha de corte:
 
-## Entradas
+   ```json
+   "fecha_corte": "2026-12-17"
+   ```
 
-Configura `config/sources.json` con rutas a CSV, Excel `.xlsx` / `.xls` o Parquet; se pueden mezclar formatos. El patrón `insumos/sinba_ce_*.*` admite múltiples archivos y años. **No dupliques un mismo archivo en dos patrones.** Para Excel puedes añadir `"sheet": "Hoja1"` (por defecto, primera hoja); para CSV `"separator": ";"`, `"encoding": "cp1252"` si hace falta. Las columnas se buscan sin distinguir mayúsculas, minúsculas ni espacios externos.
+   Las rutas del archivo adjunto se conservaron. En este ejemplo algunos archivos SINBA 2026 tienen nombre con fecha 16/12/2026 y los EDS con corte 17/12/2026. No se extrapolan ni se inventan registros de días que no se recibieron.
 
-Las diez fuentes configurables son `sinba_ce`, `sinba_pf`, `sinba_sm`, `sinba_sb`, `sinba_proc`, `sinba_proc_q`, `sinba_egr`, `eds_moce`, `eds_cir`, `eds_hosp`. Deben estar disponibles; para fuentes sin actividad crea un archivo válido solo con encabezados, no inventes registros.
+4. Desde la raíz del proyecto, en Anaconda Prompt:
 
-## Procesar
+   ```bash
+   python scripts/build_data.py
+   ```
 
-```bash
-python scripts/build_data.py --config config/sources.json --as-of 2026-10-08
-```
+   Si es necesario instalar dependencias: `python -m pip install -r requirements.txt`.
+   El parámetro opcional `--as-of 2026-12-17` prevalece sobre la fecha de configuración; ya no se recorta al domingo. Sin dicho parámetro se utiliza la fecha de configuración, nunca la fecha de ejecución.
 
-Si omites `--as-of`, usa la fecha local del equipo. La última semana completa es la anterior a la semana en curso. Los registros de 2025 se alinean por número de semana ISO con 2026. La cohorte común se fija por área usando CLUES que tienen registros válidos en **ambos sistemas en 2026**. Los registros de 2025 se filtran usando esa misma cohorte. Las semanas sin registros se representan como cero. El intervalo de lectura empieza en 2025-01-01 y termina en el corte de 2026. El corte máximo permitido es 2026-12-27, última semana ISO completa que finaliza dentro de 2026.
+5. Verifica que se generen los cinco archivos JSON de `data/`. Todos pertenecen al mismo identificador de procesamiento. Si hay archivos anteriores o mezclados, el tablero solicita regenerarlos en lugar de mostrar información incorrecta.
+6. Prueba localmente:
 
-Los JSON se generan en `data/`. No publicar archivos originales ni `insumos/`. `resumen_calidad.json` incluye faltantes, fechas inválidas, fuera de periodo y exclusiones por cohorte; las categorías de error pueden solaparse. El procesador cuenta filas y **no deduplica** procedimientos potencialmente presentes en más de un módulo.
+   ```bash
+   python -m http.server 9090
+   ```
 
-## Vista local y GitHub Pages
+   Abre http://localhost:9090, comprueba la fecha, el periodo y las cifras. Para publicar en GitHub Pages, confirma y sube los cambios del código y los cinco JSON actualizados únicamente si tienes autorización institucional.
 
-```bash
-python -m http.server 8000
-```
+## Criterio de conteo
 
-Abre `http://localhost:8000`. Para publicar en GitHub Pages, sube HTML, CSS, JS y JSON agregados; mantén `insumos/` fuera del repositorio. Los botones PowerPoint y PDF generan **10 escenarios semanales** con el corte seleccionado. Los gráficos de PPTX se incrustan como imágenes de alta resolución (no son gráficos nativos editables). Las librerías se cargan por CDN, por lo que el navegador requiere conexión a internet. Para el diseño institucional definitivo, añade el logotipo institucional únicamente si tienes autorización para usarlo.
+- 2026: desde el 1 de enero hasta el día de corte inclusive, incluyendo horas de todo el último día. La fecha clínica de cada módulo determina la inclusión.
+- 2025: desde el 1 de enero hasta el mismo día de la semana ISO equivalente. Para el 17/12/2026 (jueves S51), la referencia histórica es el 18/12/2025 (jueves S51).
+- Si se llega a S53 de 2026, 2025 no tiene S53: el histórico termina el domingo 28/12/2025 y no se representa como cero en la semana 53.
+- El universo incluye todas las CLUES con registros EDS válidos en 2026, dentro del corte, incluso si no tienen histórico. En Urgencias se utiliza PHEDS como universo. Los porcentajes excluyen CLUES sin referencia del año comparado.
+- Las siete HRAES siguen separadas; los filtros por entidad, grupo y CLUES se conservan.
+- Se cuentan filas, no eventos deduplicados. Se descartan fechas nulas/ inválidas, registros fuera del periodo, CLUES faltantes y registros discordantes con el año declarado. Se informan las exclusiones en los JSON de auditoría.
+- El corte no garantiza que cada fuente tenga registros de todos los días. No se imputan datos.
 
-## Pruebas
+## Visualización
 
-`tests/test_build.py` genera fuentes sintéticas y valida la intersección de CLUES, el corte semanal, el lector CSV/Excel y las sumas. Los archivos `ce_test.csv` y `mocerecortado.csv` compartidos por el usuario son muestras y no están incluidos en el paquete ni se publican.
+- La última semana parcial se marca con *; la opción de cierre muestra la fecha real.
+- Las tarjetas, el mapa y las barras comparan acumulados desde el 1 de enero hasta la semana de cierre. El selector de semana inicial permite comparar cortes y limita el tramo visible de la evolución.
+- La vista acumulada comienza en el acumulado correspondiente a la semana inicial, no reinicia en cero.
+- La vista mensual usa meses calendario y únicamente los registros de las semanas seleccionadas (incluyendo la fracción de la semana final).
+- CSV exporta la vista activa y las fechas de referencia. PPTX y PDF conservan la plantilla institucional; reportan la fecha de corte.
+- El GeoJSON local `assets/mexico_estados.geojson` no estaba incluido en el archivo recibido. Si está disponible en tu proyecto, consérvalo. La aplicación conserva su alternativa remota; si no hay conexión o el recurso falla, el mapa no se muestra, pero las barras siguen funcionando.
+- Dependencias web: ECharts, PptxGenJS, jsPDF y fuentes por CDN.
 
+## Fuentes configurables
 
-## Configuración SINBA por año (v2.1)
+Se aceptan CSV, Excel y Parquet. SINBA / SEUL usan `paths` por año; EDS / PHEDS usan `path`. Las rutas pueden usar `/` en Windows. El lector detecta separador y codificación de CSV, con la posibilidad de fijarlos mediante `separator` y `encoding` en una fuente.
 
-Cada módulo SINBA acepta `paths` con las claves `2025` y `2026`, con rutas completas o patrones.
-Reemplaza las rutas que empiezan por `REEMPLAZAR_CON_RUTA_REAL_SINBA_2025` antes de ejecutar.
-Las rutas de EDS conservan `path`. El lector anterior de `path` sigue disponible.
-Se valida que la fecha de cada fila coincida con el año declarado; los registros discordantes
-se excluyen y cuentan en `anio_no_corresponde_archivo`. No se infiere el año por el nombre.
-Las rutas usan `/` para ser compatibles con JSON y Windows.
+| Fuente | Fecha |
+|---|---|
+| SINBA CE, PF, SB, SM | fecha_consulta |
+| SINBA procedimientos y procedimientos dentro de quirófano | fecha_egreso_x (según configuración) |
+| SINBA egresos | fecha_egreso |
+| EDS MoCE | fecha_atencion |
+| EDS Cirugías | Fecha de Realización |
+| EDS Hospitalizaciones | fecha_hora_egreso |
+| SEUL Urgencias | fecha_alta |
+| PHEDS Urgencias | fecha_hora_egreso |
 
+## Validación
 
-## Filtros por entidad y CLUES (v2.2)
+Ejecuta `python tests/test_build.py`: prueba fuentes sintéticas, cierre parcial, fecha de referencia 2025, datos del propio día de corte, exclusión de días posteriores, CLUES sin histórico, auditoría y conciliación semanal/mensual. Se aceptan fechas día/mes/año, ISO, con hora y a. m./p. m.
 
-El procesador genera `data/detalle_clues.json` adicional a los JSON existentes.
-Se obtiene el estado a partir de los dos primeros caracteres de CLUES; comprobar que los prefijos corresponden al catálogo institucional.
-<<<<<<< HEAD
-La cohorte permanece fija por área, definida por coincidencia de CLUES con actividad SINBA 2026 y EDS 2026.
-=======
-El universo permanece fijo por área y está definido por todas las CLUES con actividad EDS 2026. SINBA 2025 y SINBA 2026 son referencias históricas opcionales, no filtros de inclusión. Los porcentajes históricos se calculan únicamente con CLUES que cuentan con referencia SINBA del año correspondiente.
->>>>>>> d12038a2b3a2eb6e85ca0bf40070b0d9cf799ea5
-Los filtros recalculan las series, KPI, CSV y presentaciones. En los informes completos, el filtro de entidad se aplica por área; una CLUES seleccionada sólo filtra el área donde existe, y las demás áreas se muestran completas.
-**Privacidad:** el desglose por CLUES revela actividad a nivel de unidad; no publique `detalle_clues.json` en GitHub Pages público sin autorización y evaluación de divulgación. GitHub Pages es público incluso si el repositorio tiene restricciones.
+## Publicación responsable
 
-## Cambios v3 (revisión ejecutiva)
+No subas CSV, Excel, Parquet, diagnósticos, archivos con datos personales o fuentes clínicas. Los JSON desglosados por CLUES contienen información operativa de establecimientos: publica solo en un entorno autorizado. Si el repositorio es público, verifica la autorización de publicación de los agregados y no publiques las rutas privadas de tus insumos innecesariamente.
 
-- Los escenarios `ce_2025` y `ce_2026` **siguen calculándose** y figuran en `series_semanales.json`, pero se ocultan en la interfaz y en los informes.
-- Nuevo escenario `integral_triple`: SINBA 2025 y 2026 (CE+PF+SM+SB) frente a EDS MoCE 2026. Se deriva de `detalle_clues.json` para mantener filtros geográficos y por unidad.
-- Indicador: para series 2026/2026, proporción de registros EDS en el volumen conjunto. Para 2025/2026, relación de volúmenes EDS 2026 / SINBA 2025, **no** una tasa de adopción.
-- Nuevo `data/auditoria_clues.json` generado por Python. La auditoría visual responde a entidad y CLUES del área seleccionada; **no** muestra como cero los registros sin CLUES, que no son geolocalizables. El resumen global permanece en `resumen_calidad.json`.
-- Las exportaciones PPTX y PDF usan los fondos derivados de `plantilla.pptx` (portada y contenido), ubicados en `assets/plantilla_1.jpg` y `assets/plantilla_2.jpg`. No se incluye página final de auditoría. La auditoría permanece disponible en el tablero y los JSON.
-- Para preservar privacidad, los JSON por CLUES deben publicarse solo con autorización expresa de la institución.
-
-Reprocesar los archivos originales después de actualizar el proyecto:
-
-```bash
-python scripts/build_data.py --config config/sources.json --as-of 2026-10-09
-python -m http.server 8085
-```
-
-La plantilla se integra como imágenes de fondo, por lo que sus elementos institucionales no son editables individualmente en los informes. El texto y los gráficos exportados se superponen sobre esos fondos.
-<<<<<<< HEAD
-=======
-
-## Actualización: universo EDS sin exigir SINBA
-
-Después de sustituir los archivos del proyecto, **es obligatorio reconstruir los cinco JSON** con `python scripts/build_data.py --config config/sources.json`. Los JSON incluidos como ejemplo en el paquete pueden pertenecer a la versión anterior y no reflejan el nuevo universo; el tablero advierte de ello.
-
-- Las CLUES con actividad EDS 2026 aparecen aunque no tengan SINBA 2025, SINBA 2026 o ambos.
-- El volumen EDS mostrado en los gráficos y tarjetas incluye todas esas unidades.
-- El porcentaje EDS/SINBA de cada año utiliza únicamente CLUES con datos SINBA de ese año, para no mezclar universos.
-- El aviso del tablero informa cuántas CLUES carecen de referencia histórica por año.
-- Los conteos por CLUES no deben publicarse en GitHub Pages sin autorización institucional.
-
-## Actualización: Urgencias (SEUL / PHEDS)
-
-Se añade Urgencias como cuarto módulo. Configure `seul_urgencias.paths` (2025 y 2026) y `pheds_urgencias.path` (2026) en `config/sources.json`. Las rutas nuevas son ejemplos relativos a la raíz; sustitúyalas por las reales. Se supone `clues` y `fecha_alta` en ambas fuentes; ajuste los nombres exactos según los encabezados. CSV, Excel y Parquet son compatibles. Se cuentan filas, no folios únicos. La fecha de alta define semana ISO y mes calendario. Todas las CLUES PHEDS con actividad válida se incluyen; la referencia de cada año se evalúa independientemente. Los porcentajes utilizan solo unidades comparables. Los JSON anteriores se conservan; Urgencias permanece deshabilitado hasta regenerarlos.
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/build_data.py --config config/sources.json
-python -m http.server 8000
-```
-
-Abra http://localhost:8000. Verifique Urgencias, CLUES sin histórico y fecha de corte antes de publicar. `python tests/test_build.py` ejecuta pruebas sintéticas. No publique fuentes clínicas; los JSON agregados requieren autorización institucional. El corte automático es la última semana ISO completa respecto a la fecha de ejecución, no una certificación de completitud de las fuentes. Puede fijarlo con `--as-of AAAA-MM-DD` (fecha posterior al domingo de corte). Las vistas mensuales mantienen el comportamiento previo de agregación por mes calendario al corte de generación.
->>>>>>> d12038a2b3a2eb6e85ca0bf40070b0d9cf799ea5
+Los archivos CAMBIOS_V*.md y README_V4.md describen versiones anteriores; para este corte manda el presente README.

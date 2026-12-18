@@ -1,4 +1,5 @@
 {
+  "fecha_corte": "2026-12-17",
   "output_dir": "data",
   "sources": {
     "sinba_ce": {

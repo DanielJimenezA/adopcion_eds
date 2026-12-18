@@ -51,7 +51,11 @@ Las rutas usan `/` para ser compatibles con JSON y Windows.
 
 El procesador genera `data/detalle_clues.json` adicional a los JSON existentes.
 Se obtiene el estado a partir de los dos primeros caracteres de CLUES; comprobar que los prefijos corresponden al catálogo institucional.
+<<<<<<< HEAD
 La cohorte permanece fija por área, definida por coincidencia de CLUES con actividad SINBA 2026 y EDS 2026.
+=======
+El universo permanece fijo por área y está definido por todas las CLUES con actividad EDS 2026. SINBA 2025 y SINBA 2026 son referencias históricas opcionales, no filtros de inclusión. Los porcentajes históricos se calculan únicamente con CLUES que cuentan con referencia SINBA del año correspondiente.
+>>>>>>> d12038a2b3a2eb6e85ca0bf40070b0d9cf799ea5
 Los filtros recalculan las series, KPI, CSV y presentaciones. En los informes completos, el filtro de entidad se aplica por área; una CLUES seleccionada sólo filtra el área donde existe, y las demás áreas se muestran completas.
 **Privacidad:** el desglose por CLUES revela actividad a nivel de unidad; no publique `detalle_clues.json` en GitHub Pages público sin autorización y evaluación de divulgación. GitHub Pages es público incluso si el repositorio tiene restricciones.
 
@@ -72,3 +76,28 @@ python -m http.server 8085
 ```
 
 La plantilla se integra como imágenes de fondo, por lo que sus elementos institucionales no son editables individualmente en los informes. El texto y los gráficos exportados se superponen sobre esos fondos.
+<<<<<<< HEAD
+=======
+
+## Actualización: universo EDS sin exigir SINBA
+
+Después de sustituir los archivos del proyecto, **es obligatorio reconstruir los cinco JSON** con `python scripts/build_data.py --config config/sources.json`. Los JSON incluidos como ejemplo en el paquete pueden pertenecer a la versión anterior y no reflejan el nuevo universo; el tablero advierte de ello.
+
+- Las CLUES con actividad EDS 2026 aparecen aunque no tengan SINBA 2025, SINBA 2026 o ambos.
+- El volumen EDS mostrado en los gráficos y tarjetas incluye todas esas unidades.
+- El porcentaje EDS/SINBA de cada año utiliza únicamente CLUES con datos SINBA de ese año, para no mezclar universos.
+- El aviso del tablero informa cuántas CLUES carecen de referencia histórica por año.
+- Los conteos por CLUES no deben publicarse en GitHub Pages sin autorización institucional.
+
+## Actualización: Urgencias (SEUL / PHEDS)
+
+Se añade Urgencias como cuarto módulo. Configure `seul_urgencias.paths` (2025 y 2026) y `pheds_urgencias.path` (2026) en `config/sources.json`. Las rutas nuevas son ejemplos relativos a la raíz; sustitúyalas por las reales. Se supone `clues` y `fecha_alta` en ambas fuentes; ajuste los nombres exactos según los encabezados. CSV, Excel y Parquet son compatibles. Se cuentan filas, no folios únicos. La fecha de alta define semana ISO y mes calendario. Todas las CLUES PHEDS con actividad válida se incluyen; la referencia de cada año se evalúa independientemente. Los porcentajes utilizan solo unidades comparables. Los JSON anteriores se conservan; Urgencias permanece deshabilitado hasta regenerarlos.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/build_data.py --config config/sources.json
+python -m http.server 8000
+```
+
+Abra http://localhost:8000. Verifique Urgencias, CLUES sin histórico y fecha de corte antes de publicar. `python tests/test_build.py` ejecuta pruebas sintéticas. No publique fuentes clínicas; los JSON agregados requieren autorización institucional. El corte automático es la última semana ISO completa respecto a la fecha de ejecución, no una certificación de completitud de las fuentes. Puede fijarlo con `--as-of AAAA-MM-DD` (fecha posterior al domingo de corte). Las vistas mensuales mantienen el comportamiento previo de agregación por mes calendario al corte de generación.
+>>>>>>> d12038a2b3a2eb6e85ca0bf40070b0d9cf799ea5

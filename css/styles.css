@@ -797,3 +797,31 @@ main .controls .filter-actions {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Comparación de dos cortes: conservar el valor final como cifra principal. */
+.cards .cut-initial {
+  border-top: 1px solid #dce8e2;
+  padding-top: 7px;
+  margin-top: 2px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.cards .cut-delta {
+  font-weight: 700;
+  color: #235b4e;
+  font-variant-numeric: tabular-nums;
+}
+.territory-cut-control {
+  display: flex;
+  gap: 18px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.territory-cut-control label {
+  min-width: min(100%, 235px);
+  font-size: 12px;
+  font-weight: 600;
+}
+.territory-cut-control p { margin: 0 0 5px; }

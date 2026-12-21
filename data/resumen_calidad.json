@@ -1,9 +1,12 @@
 {
   "metadata": {
-    "version_corte": 2,
-    "id_proceso": "78570d8219514878b6ca7737981bfb6f",
+    "version_corte": 3,
+    "id_proceso": "a31bebae59f04332a3d16d83c229d7f5",
     "fecha_corte": "2026-12-17",
     "fecha_corte_2025": "2025-12-18",
+    "fecha_fin_historico_2025": "2025-12-31",
+    "ultima_semana_iso_2025": 52,
+    "cierre_anual_2025": 53,
     "ultima_semana_iso": 51,
     "semana_final_parcial": true
   },
@@ -57,8 +60,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 70250,
-      "registros_fecha_valida_clues_valida_periodo": 7577756,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 7648006,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -68,8 +71,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 668094,
-      "registros_fecha_valida_clues_valida_periodo": 86022383,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 86690477,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -79,8 +82,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 41589,
-      "registros_fecha_valida_clues_valida_periodo": 3122373,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 3163962,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -90,8 +93,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 26887,
-      "registros_fecha_valida_clues_valida_periodo": 4139818,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 4166705,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -101,8 +104,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 18978,
-      "registros_fecha_valida_clues_valida_periodo": 1534954,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 1553932,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -112,8 +115,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 1515,
-      "registros_fecha_valida_clues_valida_periodo": 139803,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 141318,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -123,8 +126,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 36957,
-      "registros_fecha_valida_clues_valida_periodo": 7587515,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 7624472,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -134,8 +137,8 @@
       "clues_faltante": 0,
       "fecha_invalida": 0,
       "ambas_faltantes": 0,
-      "fuera_periodo": 26457,
-      "registros_fecha_valida_clues_valida_periodo": 5209228,
+      "fuera_periodo": 0,
+      "registros_fecha_valida_clues_valida_periodo": 5235685,
       "anio_no_corresponde_archivo": 0,
       "fecha_nula": 0,
       "fecha_formato_invalido": 0
@@ -143,37 +146,37 @@
   },
   "exclusiones_cruce": {
     "sinba_ce": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 78625650
+      "registros_excluidos_por_no_pertenecer_al_cruce": 79235681
     },
     "sinba_pf": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 3977867
+      "registros_excluidos_por_no_pertenecer_al_cruce": 4003395
     },
     "sinba_sm": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 4206520
+      "registros_excluidos_por_no_pertenecer_al_cruce": 4225878
     },
     "sinba_sb": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 7115580
+      "registros_excluidos_por_no_pertenecer_al_cruce": 7149741
     },
     "eds_moce": {
       "registros_excluidos_por_no_pertenecer_al_cruce": 0
     },
     "sinba_proc": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 1098282
+      "registros_excluidos_por_no_pertenecer_al_cruce": 1111565
     },
     "sinba_proc_q": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 98893
+      "registros_excluidos_por_no_pertenecer_al_cruce": 99861
     },
     "eds_cir": {
       "registros_excluidos_por_no_pertenecer_al_cruce": 0
     },
     "sinba_egr": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 2171804
+      "registros_excluidos_por_no_pertenecer_al_cruce": 2199940
     },
     "eds_hosp": {
       "registros_excluidos_por_no_pertenecer_al_cruce": 0
     },
     "seul_urgencias": {
-      "registros_excluidos_por_no_pertenecer_al_cruce": 4532441
+      "registros_excluidos_por_no_pertenecer_al_cruce": 4572318
     },
     "pheds_urgencias": {
       "registros_excluidos_por_no_pertenecer_al_cruce": 0
@@ -12143,6 +12146,7 @@
         "CSIMB004100",
         "CSIMB004112",
         "CSIMB004124",
+        "CSIMB004136",
         "CSIMB004141",
         "CSIMB004153",
         "CSIMB004165",
@@ -32919,6 +32923,7 @@
         "MCIMB012271",
         "MCIMB012283",
         "MCIMB012295",
+        "MCIMB012476",
         "MNIMB000230",
         "MNIMB000650",
         "MNIMB001292",
@@ -37802,6 +37807,7 @@
         "GRIMB010285",
         "GRIMB010290",
         "GRIMB010401",
+        "GRIMB010454",
         "GRIMB010495",
         "GRIMB010512",
         "GRIMB010524",
@@ -38933,8 +38939,8 @@
       "clues_universo_eds": 145,
       "clues_solo_sinba": 432,
       "clues_solo_eds": 3,
-      "eds_con_sinba_2025": 138,
-      "eds_sin_sinba_2025": 7
+      "eds_con_sinba_2025": 139,
+      "eds_sin_sinba_2025": 6
     },
     "Hospitalizaciones": {
       "clues_sinba": 630,

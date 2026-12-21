@@ -1,0 +1,3212 @@
+{
+  "metadata": {
+    "fecha_proceso": "2026-12-18",
+    "ultima_semana_completa": "2026-12-13",
+    "ultima_semana_iso": 50,
+    "semana_iso_anio": 2026,
+    "metodo_cruce": "Universo EDS por área: todas las CLUES con actividad EDS 2026, sin exigir histórico SINBA",
+    "nota": "Se cuentan filas, no eventos clínicos deduplicados; escenarios CE simples conservados para auditoría"
+  },
+  "escenarios": [
+    {
+      "id": "ce_2025",
+      "area": "Consulta externa",
+      "sinba_sources": [
+        "sinba_ce"
+      ],
+      "sinba_year": 2025,
+      "eds_source": "eds_moce",
+      "eds_year": 2026,
+      "clues_compartidas": 271,
+      "clues_universo_eds": 271,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 15514,
+          "eds": 39
+        },
+        {
+          "week": 2,
+          "sinba": 54621,
+          "eds": 611
+        },
+        {
+          "week": 3,
+          "sinba": 70213,
+          "eds": 1536
+        },
+        {
+          "week": 4,
+          "sinba": 68478,
+          "eds": 2081
+        },
+        {
+          "week": 5,
+          "sinba": 67872,
+          "eds": 2605
+        },
+        {
+          "week": 6,
+          "sinba": 61819,
+          "eds": 1911
+        },
+        {
+          "week": 7,
+          "sinba": 72613,
+          "eds": 2657
+        },
+        {
+          "week": 8,
+          "sinba": 73141,
+          "eds": 2589
+        },
+        {
+          "week": 9,
+          "sinba": 71380,
+          "eds": 2989
+        },
+        {
+          "week": 10,
+          "sinba": 71626,
+          "eds": 3194
+        },
+        {
+          "week": 11,
+          "sinba": 75604,
+          "eds": 3598
+        },
+        {
+          "week": 12,
+          "sinba": 64829,
+          "eds": 3259
+        },
+        {
+          "week": 13,
+          "sinba": 74868,
+          "eds": 4928
+        },
+        {
+          "week": 14,
+          "sinba": 71544,
+          "eds": 2819
+        },
+        {
+          "week": 15,
+          "sinba": 76071,
+          "eds": 5557
+        },
+        {
+          "week": 16,
+          "sinba": 48841,
+          "eds": 7143
+        },
+        {
+          "week": 17,
+          "sinba": 64938,
+          "eds": 7890
+        },
+        {
+          "week": 18,
+          "sinba": 54632,
+          "eds": 6699
+        },
+        {
+          "week": 19,
+          "sinba": 62712,
+          "eds": 6785
+        },
+        {
+          "week": 20,
+          "sinba": 72369,
+          "eds": 8822
+        },
+        {
+          "week": 21,
+          "sinba": 72491,
+          "eds": 9253
+        },
+        {
+          "week": 22,
+          "sinba": 71628,
+          "eds": 11778
+        },
+        {
+          "week": 23,
+          "sinba": 73472,
+          "eds": 12031
+        },
+        {
+          "week": 24,
+          "sinba": 75235,
+          "eds": 13014
+        },
+        {
+          "week": 25,
+          "sinba": 73217,
+          "eds": 14145
+        },
+        {
+          "week": 26,
+          "sinba": 72824,
+          "eds": 11722
+        },
+        {
+          "week": 27,
+          "sinba": 73292,
+          "eds": 14817
+        },
+        {
+          "week": 28,
+          "sinba": 76222,
+          "eds": 15184
+        },
+        {
+          "week": 29,
+          "sinba": 74102,
+          "eds": 14957
+        },
+        {
+          "week": 30,
+          "sinba": 70916,
+          "eds": 15604
+        },
+        {
+          "week": 31,
+          "sinba": 68053,
+          "eds": 15454
+        },
+        {
+          "week": 32,
+          "sinba": 72905,
+          "eds": 16245
+        },
+        {
+          "week": 33,
+          "sinba": 76093,
+          "eds": 17254
+        },
+        {
+          "week": 34,
+          "sinba": 77665,
+          "eds": 18961
+        },
+        {
+          "week": 35,
+          "sinba": 74393,
+          "eds": 20199
+        },
+        {
+          "week": 36,
+          "sinba": 80012,
+          "eds": 20703
+        },
+        {
+          "week": 37,
+          "sinba": 83448,
+          "eds": 23110
+        },
+        {
+          "week": 38,
+          "sinba": 67070,
+          "eds": 18797
+        },
+        {
+          "week": 39,
+          "sinba": 81299,
+          "eds": 27203
+        },
+        {
+          "week": 40,
+          "sinba": 83265,
+          "eds": 30181
+        },
+        {
+          "week": 41,
+          "sinba": 81528,
+          "eds": 28097
+        },
+        {
+          "week": 42,
+          "sinba": 79577,
+          "eds": 30739
+        },
+        {
+          "week": 43,
+          "sinba": 79232,
+          "eds": 29505
+        },
+        {
+          "week": 44,
+          "sinba": 71432,
+          "eds": 28287
+        },
+        {
+          "week": 45,
+          "sinba": 81806,
+          "eds": 27451
+        },
+        {
+          "week": 46,
+          "sinba": 82872,
+          "eds": 34665
+        },
+        {
+          "week": 47,
+          "sinba": 67803,
+          "eds": 29238
+        },
+        {
+          "week": 48,
+          "sinba": 79662,
+          "eds": 35701
+        },
+        {
+          "week": 49,
+          "sinba": 77393,
+          "eds": 37048
+        },
+        {
+          "week": 50,
+          "sinba": 70517,
+          "eds": 39122
+        }
+      ],
+      "sinba_total": 3563109,
+      "eds_total": 738177
+    },
+    {
+      "id": "integral_2025",
+      "area": "Consulta externa",
+      "sinba_sources": [
+        "sinba_ce",
+        "sinba_pf",
+        "sinba_sm",
+        "sinba_sb"
+      ],
+      "sinba_year": 2025,
+      "eds_source": "eds_moce",
+      "eds_year": 2026,
+      "clues_compartidas": 271,
+      "clues_universo_eds": 271,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 19436,
+          "eds": 39
+        },
+        {
+          "week": 2,
+          "sinba": 66584,
+          "eds": 611
+        },
+        {
+          "week": 3,
+          "sinba": 85974,
+          "eds": 1536
+        },
+        {
+          "week": 4,
+          "sinba": 84273,
+          "eds": 2081
+        },
+        {
+          "week": 5,
+          "sinba": 83778,
+          "eds": 2605
+        },
+        {
+          "week": 6,
+          "sinba": 77502,
+          "eds": 1911
+        },
+        {
+          "week": 7,
+          "sinba": 89989,
+          "eds": 2657
+        },
+        {
+          "week": 8,
+          "sinba": 90824,
+          "eds": 2589
+        },
+        {
+          "week": 9,
+          "sinba": 88023,
+          "eds": 2989
+        },
+        {
+          "week": 10,
+          "sinba": 89454,
+          "eds": 3194
+        },
+        {
+          "week": 11,
+          "sinba": 93219,
+          "eds": 3598
+        },
+        {
+          "week": 12,
+          "sinba": 79777,
+          "eds": 3259
+        },
+        {
+          "week": 13,
+          "sinba": 91585,
+          "eds": 4928
+        },
+        {
+          "week": 14,
+          "sinba": 88182,
+          "eds": 2819
+        },
+        {
+          "week": 15,
+          "sinba": 92962,
+          "eds": 5557
+        },
+        {
+          "week": 16,
+          "sinba": 59335,
+          "eds": 7143
+        },
+        {
+          "week": 17,
+          "sinba": 78628,
+          "eds": 7890
+        },
+        {
+          "week": 18,
+          "sinba": 66787,
+          "eds": 6699
+        },
+        {
+          "week": 19,
+          "sinba": 76510,
+          "eds": 6785
+        },
+        {
+          "week": 20,
+          "sinba": 89290,
+          "eds": 8822
+        },
+        {
+          "week": 21,
+          "sinba": 88598,
+          "eds": 9253
+        },
+        {
+          "week": 22,
+          "sinba": 87830,
+          "eds": 11778
+        },
+        {
+          "week": 23,
+          "sinba": 90795,
+          "eds": 12031
+        },
+        {
+          "week": 24,
+          "sinba": 92258,
+          "eds": 13014
+        },
+        {
+          "week": 25,
+          "sinba": 89914,
+          "eds": 14145
+        },
+        {
+          "week": 26,
+          "sinba": 88649,
+          "eds": 11722
+        },
+        {
+          "week": 27,
+          "sinba": 90291,
+          "eds": 14817
+        },
+        {
+          "week": 28,
+          "sinba": 93620,
+          "eds": 15184
+        },
+        {
+          "week": 29,
+          "sinba": 90386,
+          "eds": 14957
+        },
+        {
+          "week": 30,
+          "sinba": 86967,
+          "eds": 15604
+        },
+        {
+          "week": 31,
+          "sinba": 83655,
+          "eds": 15454
+        },
+        {
+          "week": 32,
+          "sinba": 89097,
+          "eds": 16245
+        },
+        {
+          "week": 33,
+          "sinba": 93114,
+          "eds": 17254
+        },
+        {
+          "week": 34,
+          "sinba": 94444,
+          "eds": 18961
+        },
+        {
+          "week": 35,
+          "sinba": 90861,
+          "eds": 20199
+        },
+        {
+          "week": 36,
+          "sinba": 97697,
+          "eds": 20703
+        },
+        {
+          "week": 37,
+          "sinba": 101410,
+          "eds": 23110
+        },
+        {
+          "week": 38,
+          "sinba": 81984,
+          "eds": 18797
+        },
+        {
+          "week": 39,
+          "sinba": 98753,
+          "eds": 27203
+        },
+        {
+          "week": 40,
+          "sinba": 101450,
+          "eds": 30181
+        },
+        {
+          "week": 41,
+          "sinba": 100264,
+          "eds": 28097
+        },
+        {
+          "week": 42,
+          "sinba": 97623,
+          "eds": 30739
+        },
+        {
+          "week": 43,
+          "sinba": 97258,
+          "eds": 29505
+        },
+        {
+          "week": 44,
+          "sinba": 87986,
+          "eds": 28287
+        },
+        {
+          "week": 45,
+          "sinba": 101052,
+          "eds": 27451
+        },
+        {
+          "week": 46,
+          "sinba": 101820,
+          "eds": 34665
+        },
+        {
+          "week": 47,
+          "sinba": 83207,
+          "eds": 29238
+        },
+        {
+          "week": 48,
+          "sinba": 98016,
+          "eds": 35701
+        },
+        {
+          "week": 49,
+          "sinba": 95675,
+          "eds": 37048
+        },
+        {
+          "week": 50,
+          "sinba": 86116,
+          "eds": 39122
+        }
+      ],
+      "sinba_total": 4372902,
+      "eds_total": 738177
+    },
+    {
+      "id": "ce_2026",
+      "area": "Consulta externa",
+      "sinba_sources": [
+        "sinba_ce"
+      ],
+      "sinba_year": 2026,
+      "eds_source": "eds_moce",
+      "eds_year": 2026,
+      "clues_compartidas": 271,
+      "clues_universo_eds": 271,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 26559,
+          "eds": 39
+        },
+        {
+          "week": 2,
+          "sinba": 65353,
+          "eds": 611
+        },
+        {
+          "week": 3,
+          "sinba": 83465,
+          "eds": 1536
+        },
+        {
+          "week": 4,
+          "sinba": 86493,
+          "eds": 2081
+        },
+        {
+          "week": 5,
+          "sinba": 82234,
+          "eds": 2605
+        },
+        {
+          "week": 6,
+          "sinba": 75783,
+          "eds": 1911
+        },
+        {
+          "week": 7,
+          "sinba": 87391,
+          "eds": 2657
+        },
+        {
+          "week": 8,
+          "sinba": 87390,
+          "eds": 2589
+        },
+        {
+          "week": 9,
+          "sinba": 83010,
+          "eds": 2989
+        },
+        {
+          "week": 10,
+          "sinba": 86835,
+          "eds": 3194
+        },
+        {
+          "week": 11,
+          "sinba": 90876,
+          "eds": 3598
+        },
+        {
+          "week": 12,
+          "sinba": 78266,
+          "eds": 3259
+        },
+        {
+          "week": 13,
+          "sinba": 89444,
+          "eds": 4928
+        },
+        {
+          "week": 14,
+          "sinba": 53856,
+          "eds": 2819
+        },
+        {
+          "week": 15,
+          "sinba": 79952,
+          "eds": 5557
+        },
+        {
+          "week": 16,
+          "sinba": 82522,
+          "eds": 7143
+        },
+        {
+          "week": 17,
+          "sinba": 84762,
+          "eds": 7890
+        },
+        {
+          "week": 18,
+          "sinba": 69077,
+          "eds": 6699
+        },
+        {
+          "week": 19,
+          "sinba": 69294,
+          "eds": 6785
+        },
+        {
+          "week": 20,
+          "sinba": 82034,
+          "eds": 8822
+        },
+        {
+          "week": 21,
+          "sinba": 80059,
+          "eds": 9253
+        },
+        {
+          "week": 22,
+          "sinba": 80293,
+          "eds": 11778
+        },
+        {
+          "week": 23,
+          "sinba": 78185,
+          "eds": 12031
+        },
+        {
+          "week": 24,
+          "sinba": 79942,
+          "eds": 13014
+        },
+        {
+          "week": 25,
+          "sinba": 78192,
+          "eds": 14145
+        },
+        {
+          "week": 26,
+          "sinba": 74862,
+          "eds": 11722
+        },
+        {
+          "week": 27,
+          "sinba": 73607,
+          "eds": 14817
+        },
+        {
+          "week": 28,
+          "sinba": 79328,
+          "eds": 15184
+        },
+        {
+          "week": 29,
+          "sinba": 77775,
+          "eds": 14957
+        },
+        {
+          "week": 30,
+          "sinba": 76008,
+          "eds": 15604
+        },
+        {
+          "week": 31,
+          "sinba": 73665,
+          "eds": 15454
+        },
+        {
+          "week": 32,
+          "sinba": 75095,
+          "eds": 16245
+        },
+        {
+          "week": 33,
+          "sinba": 78042,
+          "eds": 17254
+        },
+        {
+          "week": 34,
+          "sinba": 81550,
+          "eds": 18961
+        },
+        {
+          "week": 35,
+          "sinba": 78488,
+          "eds": 20199
+        },
+        {
+          "week": 36,
+          "sinba": 77502,
+          "eds": 20703
+        },
+        {
+          "week": 37,
+          "sinba": 81532,
+          "eds": 23110
+        },
+        {
+          "week": 38,
+          "sinba": 65725,
+          "eds": 18797
+        },
+        {
+          "week": 39,
+          "sinba": 78889,
+          "eds": 27203
+        },
+        {
+          "week": 40,
+          "sinba": 77279,
+          "eds": 30181
+        },
+        {
+          "week": 41,
+          "sinba": 79576,
+          "eds": 28097
+        },
+        {
+          "week": 42,
+          "sinba": 76786,
+          "eds": 30739
+        },
+        {
+          "week": 43,
+          "sinba": 74118,
+          "eds": 29505
+        },
+        {
+          "week": 44,
+          "sinba": 66290,
+          "eds": 28287
+        },
+        {
+          "week": 45,
+          "sinba": 55992,
+          "eds": 27451
+        },
+        {
+          "week": 46,
+          "sinba": 64129,
+          "eds": 34665
+        },
+        {
+          "week": 47,
+          "sinba": 52773,
+          "eds": 29238
+        },
+        {
+          "week": 48,
+          "sinba": 59112,
+          "eds": 35701
+        },
+        {
+          "week": 49,
+          "sinba": 48267,
+          "eds": 37048
+        },
+        {
+          "week": 50,
+          "sinba": 39462,
+          "eds": 39122
+        }
+      ],
+      "sinba_total": 3707119,
+      "eds_total": 738177
+    },
+    {
+      "id": "integral_2026",
+      "area": "Consulta externa",
+      "sinba_sources": [
+        "sinba_ce",
+        "sinba_pf",
+        "sinba_sm",
+        "sinba_sb"
+      ],
+      "sinba_year": 2026,
+      "eds_source": "eds_moce",
+      "eds_year": 2026,
+      "clues_compartidas": 271,
+      "clues_universo_eds": 271,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 31585,
+          "eds": 39
+        },
+        {
+          "week": 2,
+          "sinba": 79566,
+          "eds": 611
+        },
+        {
+          "week": 3,
+          "sinba": 102126,
+          "eds": 1536
+        },
+        {
+          "week": 4,
+          "sinba": 105902,
+          "eds": 2081
+        },
+        {
+          "week": 5,
+          "sinba": 100640,
+          "eds": 2605
+        },
+        {
+          "week": 6,
+          "sinba": 92034,
+          "eds": 1911
+        },
+        {
+          "week": 7,
+          "sinba": 106178,
+          "eds": 2657
+        },
+        {
+          "week": 8,
+          "sinba": 106029,
+          "eds": 2589
+        },
+        {
+          "week": 9,
+          "sinba": 100957,
+          "eds": 2989
+        },
+        {
+          "week": 10,
+          "sinba": 105639,
+          "eds": 3194
+        },
+        {
+          "week": 11,
+          "sinba": 110413,
+          "eds": 3598
+        },
+        {
+          "week": 12,
+          "sinba": 94611,
+          "eds": 3259
+        },
+        {
+          "week": 13,
+          "sinba": 108031,
+          "eds": 4928
+        },
+        {
+          "week": 14,
+          "sinba": 65579,
+          "eds": 2819
+        },
+        {
+          "week": 15,
+          "sinba": 97342,
+          "eds": 5557
+        },
+        {
+          "week": 16,
+          "sinba": 100723,
+          "eds": 7143
+        },
+        {
+          "week": 17,
+          "sinba": 103253,
+          "eds": 7890
+        },
+        {
+          "week": 18,
+          "sinba": 83866,
+          "eds": 6699
+        },
+        {
+          "week": 19,
+          "sinba": 84631,
+          "eds": 6785
+        },
+        {
+          "week": 20,
+          "sinba": 100057,
+          "eds": 8822
+        },
+        {
+          "week": 21,
+          "sinba": 97619,
+          "eds": 9253
+        },
+        {
+          "week": 22,
+          "sinba": 98112,
+          "eds": 11778
+        },
+        {
+          "week": 23,
+          "sinba": 96563,
+          "eds": 12031
+        },
+        {
+          "week": 24,
+          "sinba": 97865,
+          "eds": 13014
+        },
+        {
+          "week": 25,
+          "sinba": 95903,
+          "eds": 14145
+        },
+        {
+          "week": 26,
+          "sinba": 91279,
+          "eds": 11722
+        },
+        {
+          "week": 27,
+          "sinba": 89940,
+          "eds": 14817
+        },
+        {
+          "week": 28,
+          "sinba": 97088,
+          "eds": 15184
+        },
+        {
+          "week": 29,
+          "sinba": 94658,
+          "eds": 14957
+        },
+        {
+          "week": 30,
+          "sinba": 92640,
+          "eds": 15604
+        },
+        {
+          "week": 31,
+          "sinba": 88955,
+          "eds": 15454
+        },
+        {
+          "week": 32,
+          "sinba": 92120,
+          "eds": 16245
+        },
+        {
+          "week": 33,
+          "sinba": 94744,
+          "eds": 17254
+        },
+        {
+          "week": 34,
+          "sinba": 97804,
+          "eds": 18961
+        },
+        {
+          "week": 35,
+          "sinba": 94813,
+          "eds": 20199
+        },
+        {
+          "week": 36,
+          "sinba": 94107,
+          "eds": 20703
+        },
+        {
+          "week": 37,
+          "sinba": 98706,
+          "eds": 23110
+        },
+        {
+          "week": 38,
+          "sinba": 79938,
+          "eds": 18797
+        },
+        {
+          "week": 39,
+          "sinba": 95797,
+          "eds": 27203
+        },
+        {
+          "week": 40,
+          "sinba": 93219,
+          "eds": 30181
+        },
+        {
+          "week": 41,
+          "sinba": 96180,
+          "eds": 28097
+        },
+        {
+          "week": 42,
+          "sinba": 92989,
+          "eds": 30739
+        },
+        {
+          "week": 43,
+          "sinba": 89752,
+          "eds": 29505
+        },
+        {
+          "week": 44,
+          "sinba": 80139,
+          "eds": 28287
+        },
+        {
+          "week": 45,
+          "sinba": 68681,
+          "eds": 27451
+        },
+        {
+          "week": 46,
+          "sinba": 78713,
+          "eds": 34665
+        },
+        {
+          "week": 47,
+          "sinba": 64473,
+          "eds": 29238
+        },
+        {
+          "week": 48,
+          "sinba": 71294,
+          "eds": 35701
+        },
+        {
+          "week": 49,
+          "sinba": 59423,
+          "eds": 37048
+        },
+        {
+          "week": 50,
+          "sinba": 48608,
+          "eds": 39122
+        }
+      ],
+      "sinba_total": 4511284,
+      "eds_total": 738177
+    },
+    {
+      "id": "proc_2025",
+      "area": "Cirugías",
+      "sinba_sources": [
+        "sinba_proc"
+      ],
+      "sinba_year": 2025,
+      "eds_source": "eds_cir",
+      "eds_year": 2026,
+      "clues_compartidas": 143,
+      "clues_universo_eds": 143,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 2117,
+          "eds": 25
+        },
+        {
+          "week": 2,
+          "sinba": 3834,
+          "eds": 79
+        },
+        {
+          "week": 3,
+          "sinba": 4113,
+          "eds": 87
+        },
+        {
+          "week": 4,
+          "sinba": 4167,
+          "eds": 113
+        },
+        {
+          "week": 5,
+          "sinba": 4205,
+          "eds": 140
+        },
+        {
+          "week": 6,
+          "sinba": 4014,
+          "eds": 136
+        },
+        {
+          "week": 7,
+          "sinba": 4211,
+          "eds": 171
+        },
+        {
+          "week": 8,
+          "sinba": 4252,
+          "eds": 186
+        },
+        {
+          "week": 9,
+          "sinba": 4209,
+          "eds": 257
+        },
+        {
+          "week": 10,
+          "sinba": 4391,
+          "eds": 283
+        },
+        {
+          "week": 11,
+          "sinba": 4518,
+          "eds": 273
+        },
+        {
+          "week": 12,
+          "sinba": 4298,
+          "eds": 234
+        },
+        {
+          "week": 13,
+          "sinba": 4651,
+          "eds": 324
+        },
+        {
+          "week": 14,
+          "sinba": 4677,
+          "eds": 234
+        },
+        {
+          "week": 15,
+          "sinba": 4493,
+          "eds": 358
+        },
+        {
+          "week": 16,
+          "sinba": 3810,
+          "eds": 601
+        },
+        {
+          "week": 17,
+          "sinba": 4148,
+          "eds": 672
+        },
+        {
+          "week": 18,
+          "sinba": 4011,
+          "eds": 640
+        },
+        {
+          "week": 19,
+          "sinba": 3947,
+          "eds": 635
+        },
+        {
+          "week": 20,
+          "sinba": 4282,
+          "eds": 694
+        },
+        {
+          "week": 21,
+          "sinba": 4320,
+          "eds": 731
+        },
+        {
+          "week": 22,
+          "sinba": 4454,
+          "eds": 865
+        },
+        {
+          "week": 23,
+          "sinba": 4551,
+          "eds": 1240
+        },
+        {
+          "week": 24,
+          "sinba": 4401,
+          "eds": 1145
+        },
+        {
+          "week": 25,
+          "sinba": 4392,
+          "eds": 1115
+        },
+        {
+          "week": 26,
+          "sinba": 4521,
+          "eds": 1070
+        },
+        {
+          "week": 27,
+          "sinba": 4386,
+          "eds": 1278
+        },
+        {
+          "week": 28,
+          "sinba": 4709,
+          "eds": 1309
+        },
+        {
+          "week": 29,
+          "sinba": 4591,
+          "eds": 1245
+        },
+        {
+          "week": 30,
+          "sinba": 4594,
+          "eds": 1328
+        },
+        {
+          "week": 31,
+          "sinba": 4484,
+          "eds": 1369
+        },
+        {
+          "week": 32,
+          "sinba": 4551,
+          "eds": 1423
+        },
+        {
+          "week": 33,
+          "sinba": 4668,
+          "eds": 1426
+        },
+        {
+          "week": 34,
+          "sinba": 4552,
+          "eds": 1624
+        },
+        {
+          "week": 35,
+          "sinba": 4600,
+          "eds": 1511
+        },
+        {
+          "week": 36,
+          "sinba": 4752,
+          "eds": 1839
+        },
+        {
+          "week": 37,
+          "sinba": 4712,
+          "eds": 1836
+        },
+        {
+          "week": 38,
+          "sinba": 4151,
+          "eds": 1564
+        },
+        {
+          "week": 39,
+          "sinba": 4839,
+          "eds": 1633
+        },
+        {
+          "week": 40,
+          "sinba": 4829,
+          "eds": 1550
+        },
+        {
+          "week": 41,
+          "sinba": 4498,
+          "eds": 1616
+        },
+        {
+          "week": 42,
+          "sinba": 4720,
+          "eds": 1508
+        },
+        {
+          "week": 43,
+          "sinba": 4857,
+          "eds": 1511
+        },
+        {
+          "week": 44,
+          "sinba": 4196,
+          "eds": 1537
+        },
+        {
+          "week": 45,
+          "sinba": 4586,
+          "eds": 1499
+        },
+        {
+          "week": 46,
+          "sinba": 5436,
+          "eds": 1949
+        },
+        {
+          "week": 47,
+          "sinba": 4329,
+          "eds": 1593
+        },
+        {
+          "week": 48,
+          "sinba": 4784,
+          "eds": 1656
+        },
+        {
+          "week": 49,
+          "sinba": 4895,
+          "eds": 1744
+        },
+        {
+          "week": 50,
+          "sinba": 4342,
+          "eds": 1564
+        }
+      ],
+      "sinba_total": 220048,
+      "eds_total": 49420
+    },
+    {
+      "id": "proc_total_2025",
+      "area": "Cirugías",
+      "sinba_sources": [
+        "sinba_proc",
+        "sinba_proc_q"
+      ],
+      "sinba_year": 2025,
+      "eds_source": "eds_cir",
+      "eds_year": 2026,
+      "clues_compartidas": 143,
+      "clues_universo_eds": 143,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 2232,
+          "eds": 25
+        },
+        {
+          "week": 2,
+          "sinba": 4090,
+          "eds": 79
+        },
+        {
+          "week": 3,
+          "sinba": 4433,
+          "eds": 87
+        },
+        {
+          "week": 4,
+          "sinba": 4482,
+          "eds": 113
+        },
+        {
+          "week": 5,
+          "sinba": 4593,
+          "eds": 140
+        },
+        {
+          "week": 6,
+          "sinba": 4327,
+          "eds": 136
+        },
+        {
+          "week": 7,
+          "sinba": 4555,
+          "eds": 171
+        },
+        {
+          "week": 8,
+          "sinba": 4689,
+          "eds": 186
+        },
+        {
+          "week": 9,
+          "sinba": 4553,
+          "eds": 257
+        },
+        {
+          "week": 10,
+          "sinba": 4752,
+          "eds": 283
+        },
+        {
+          "week": 11,
+          "sinba": 4960,
+          "eds": 273
+        },
+        {
+          "week": 12,
+          "sinba": 4657,
+          "eds": 234
+        },
+        {
+          "week": 13,
+          "sinba": 5053,
+          "eds": 324
+        },
+        {
+          "week": 14,
+          "sinba": 5115,
+          "eds": 234
+        },
+        {
+          "week": 15,
+          "sinba": 4921,
+          "eds": 358
+        },
+        {
+          "week": 16,
+          "sinba": 4185,
+          "eds": 601
+        },
+        {
+          "week": 17,
+          "sinba": 4512,
+          "eds": 672
+        },
+        {
+          "week": 18,
+          "sinba": 4345,
+          "eds": 640
+        },
+        {
+          "week": 19,
+          "sinba": 4250,
+          "eds": 635
+        },
+        {
+          "week": 20,
+          "sinba": 4612,
+          "eds": 694
+        },
+        {
+          "week": 21,
+          "sinba": 4679,
+          "eds": 731
+        },
+        {
+          "week": 22,
+          "sinba": 4833,
+          "eds": 865
+        },
+        {
+          "week": 23,
+          "sinba": 4907,
+          "eds": 1240
+        },
+        {
+          "week": 24,
+          "sinba": 4747,
+          "eds": 1145
+        },
+        {
+          "week": 25,
+          "sinba": 4742,
+          "eds": 1115
+        },
+        {
+          "week": 26,
+          "sinba": 4875,
+          "eds": 1070
+        },
+        {
+          "week": 27,
+          "sinba": 4756,
+          "eds": 1278
+        },
+        {
+          "week": 28,
+          "sinba": 5128,
+          "eds": 1309
+        },
+        {
+          "week": 29,
+          "sinba": 4958,
+          "eds": 1245
+        },
+        {
+          "week": 30,
+          "sinba": 4985,
+          "eds": 1328
+        },
+        {
+          "week": 31,
+          "sinba": 4834,
+          "eds": 1369
+        },
+        {
+          "week": 32,
+          "sinba": 4948,
+          "eds": 1423
+        },
+        {
+          "week": 33,
+          "sinba": 5033,
+          "eds": 1426
+        },
+        {
+          "week": 34,
+          "sinba": 4943,
+          "eds": 1624
+        },
+        {
+          "week": 35,
+          "sinba": 4924,
+          "eds": 1511
+        },
+        {
+          "week": 36,
+          "sinba": 5241,
+          "eds": 1839
+        },
+        {
+          "week": 37,
+          "sinba": 5136,
+          "eds": 1836
+        },
+        {
+          "week": 38,
+          "sinba": 4489,
+          "eds": 1564
+        },
+        {
+          "week": 39,
+          "sinba": 5234,
+          "eds": 1633
+        },
+        {
+          "week": 40,
+          "sinba": 5251,
+          "eds": 1550
+        },
+        {
+          "week": 41,
+          "sinba": 4918,
+          "eds": 1616
+        },
+        {
+          "week": 42,
+          "sinba": 5124,
+          "eds": 1508
+        },
+        {
+          "week": 43,
+          "sinba": 5253,
+          "eds": 1511
+        },
+        {
+          "week": 44,
+          "sinba": 4561,
+          "eds": 1537
+        },
+        {
+          "week": 45,
+          "sinba": 4993,
+          "eds": 1499
+        },
+        {
+          "week": 46,
+          "sinba": 5902,
+          "eds": 1949
+        },
+        {
+          "week": 47,
+          "sinba": 4721,
+          "eds": 1593
+        },
+        {
+          "week": 48,
+          "sinba": 5201,
+          "eds": 1656
+        },
+        {
+          "week": 49,
+          "sinba": 5317,
+          "eds": 1744
+        },
+        {
+          "week": 50,
+          "sinba": 4757,
+          "eds": 1564
+        }
+      ],
+      "sinba_total": 238706,
+      "eds_total": 49420
+    },
+    {
+      "id": "proc_2026",
+      "area": "Cirugías",
+      "sinba_sources": [
+        "sinba_proc"
+      ],
+      "sinba_year": 2026,
+      "eds_source": "eds_cir",
+      "eds_year": 2026,
+      "clues_compartidas": 143,
+      "clues_universo_eds": 143,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 2795,
+          "eds": 25
+        },
+        {
+          "week": 2,
+          "sinba": 3799,
+          "eds": 79
+        },
+        {
+          "week": 3,
+          "sinba": 4252,
+          "eds": 87
+        },
+        {
+          "week": 4,
+          "sinba": 4263,
+          "eds": 113
+        },
+        {
+          "week": 5,
+          "sinba": 4459,
+          "eds": 140
+        },
+        {
+          "week": 6,
+          "sinba": 4074,
+          "eds": 136
+        },
+        {
+          "week": 7,
+          "sinba": 4513,
+          "eds": 171
+        },
+        {
+          "week": 8,
+          "sinba": 4400,
+          "eds": 186
+        },
+        {
+          "week": 9,
+          "sinba": 4446,
+          "eds": 257
+        },
+        {
+          "week": 10,
+          "sinba": 4793,
+          "eds": 283
+        },
+        {
+          "week": 11,
+          "sinba": 4789,
+          "eds": 273
+        },
+        {
+          "week": 12,
+          "sinba": 4035,
+          "eds": 234
+        },
+        {
+          "week": 13,
+          "sinba": 4424,
+          "eds": 324
+        },
+        {
+          "week": 14,
+          "sinba": 3734,
+          "eds": 234
+        },
+        {
+          "week": 15,
+          "sinba": 4181,
+          "eds": 358
+        },
+        {
+          "week": 16,
+          "sinba": 4336,
+          "eds": 601
+        },
+        {
+          "week": 17,
+          "sinba": 4623,
+          "eds": 672
+        },
+        {
+          "week": 18,
+          "sinba": 4354,
+          "eds": 640
+        },
+        {
+          "week": 19,
+          "sinba": 3941,
+          "eds": 635
+        },
+        {
+          "week": 20,
+          "sinba": 4296,
+          "eds": 694
+        },
+        {
+          "week": 21,
+          "sinba": 4476,
+          "eds": 731
+        },
+        {
+          "week": 22,
+          "sinba": 4612,
+          "eds": 865
+        },
+        {
+          "week": 23,
+          "sinba": 4824,
+          "eds": 1240
+        },
+        {
+          "week": 24,
+          "sinba": 4275,
+          "eds": 1145
+        },
+        {
+          "week": 25,
+          "sinba": 4438,
+          "eds": 1115
+        },
+        {
+          "week": 26,
+          "sinba": 4463,
+          "eds": 1070
+        },
+        {
+          "week": 27,
+          "sinba": 4434,
+          "eds": 1278
+        },
+        {
+          "week": 28,
+          "sinba": 4606,
+          "eds": 1309
+        },
+        {
+          "week": 29,
+          "sinba": 5204,
+          "eds": 1245
+        },
+        {
+          "week": 30,
+          "sinba": 4565,
+          "eds": 1328
+        },
+        {
+          "week": 31,
+          "sinba": 4440,
+          "eds": 1369
+        },
+        {
+          "week": 32,
+          "sinba": 4628,
+          "eds": 1423
+        },
+        {
+          "week": 33,
+          "sinba": 4700,
+          "eds": 1426
+        },
+        {
+          "week": 34,
+          "sinba": 4762,
+          "eds": 1624
+        },
+        {
+          "week": 35,
+          "sinba": 4674,
+          "eds": 1511
+        },
+        {
+          "week": 36,
+          "sinba": 4801,
+          "eds": 1839
+        },
+        {
+          "week": 37,
+          "sinba": 5052,
+          "eds": 1836
+        },
+        {
+          "week": 38,
+          "sinba": 4003,
+          "eds": 1564
+        },
+        {
+          "week": 39,
+          "sinba": 4498,
+          "eds": 1633
+        },
+        {
+          "week": 40,
+          "sinba": 4381,
+          "eds": 1550
+        },
+        {
+          "week": 41,
+          "sinba": 4508,
+          "eds": 1616
+        },
+        {
+          "week": 42,
+          "sinba": 4274,
+          "eds": 1508
+        },
+        {
+          "week": 43,
+          "sinba": 4074,
+          "eds": 1511
+        },
+        {
+          "week": 44,
+          "sinba": 4446,
+          "eds": 1537
+        },
+        {
+          "week": 45,
+          "sinba": 3460,
+          "eds": 1499
+        },
+        {
+          "week": 46,
+          "sinba": 4067,
+          "eds": 1949
+        },
+        {
+          "week": 47,
+          "sinba": 3260,
+          "eds": 1593
+        },
+        {
+          "week": 48,
+          "sinba": 3060,
+          "eds": 1656
+        },
+        {
+          "week": 49,
+          "sinba": 2624,
+          "eds": 1744
+        },
+        {
+          "week": 50,
+          "sinba": 1796,
+          "eds": 1564
+        }
+      ],
+      "sinba_total": 211912,
+      "eds_total": 49420
+    },
+    {
+      "id": "proc_total_2026",
+      "area": "Cirugías",
+      "sinba_sources": [
+        "sinba_proc",
+        "sinba_proc_q"
+      ],
+      "sinba_year": 2026,
+      "eds_source": "eds_cir",
+      "eds_year": 2026,
+      "clues_compartidas": 143,
+      "clues_universo_eds": 143,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 3086,
+          "eds": 25
+        },
+        {
+          "week": 2,
+          "sinba": 4261,
+          "eds": 79
+        },
+        {
+          "week": 3,
+          "sinba": 4779,
+          "eds": 87
+        },
+        {
+          "week": 4,
+          "sinba": 4766,
+          "eds": 113
+        },
+        {
+          "week": 5,
+          "sinba": 4979,
+          "eds": 140
+        },
+        {
+          "week": 6,
+          "sinba": 4547,
+          "eds": 136
+        },
+        {
+          "week": 7,
+          "sinba": 5012,
+          "eds": 171
+        },
+        {
+          "week": 8,
+          "sinba": 4849,
+          "eds": 186
+        },
+        {
+          "week": 9,
+          "sinba": 4872,
+          "eds": 257
+        },
+        {
+          "week": 10,
+          "sinba": 5257,
+          "eds": 283
+        },
+        {
+          "week": 11,
+          "sinba": 5236,
+          "eds": 273
+        },
+        {
+          "week": 12,
+          "sinba": 4439,
+          "eds": 234
+        },
+        {
+          "week": 13,
+          "sinba": 4918,
+          "eds": 324
+        },
+        {
+          "week": 14,
+          "sinba": 4081,
+          "eds": 234
+        },
+        {
+          "week": 15,
+          "sinba": 4554,
+          "eds": 358
+        },
+        {
+          "week": 16,
+          "sinba": 4762,
+          "eds": 601
+        },
+        {
+          "week": 17,
+          "sinba": 5108,
+          "eds": 672
+        },
+        {
+          "week": 18,
+          "sinba": 4780,
+          "eds": 640
+        },
+        {
+          "week": 19,
+          "sinba": 4348,
+          "eds": 635
+        },
+        {
+          "week": 20,
+          "sinba": 4763,
+          "eds": 694
+        },
+        {
+          "week": 21,
+          "sinba": 5002,
+          "eds": 731
+        },
+        {
+          "week": 22,
+          "sinba": 5070,
+          "eds": 865
+        },
+        {
+          "week": 23,
+          "sinba": 5411,
+          "eds": 1240
+        },
+        {
+          "week": 24,
+          "sinba": 4798,
+          "eds": 1145
+        },
+        {
+          "week": 25,
+          "sinba": 4920,
+          "eds": 1115
+        },
+        {
+          "week": 26,
+          "sinba": 4951,
+          "eds": 1070
+        },
+        {
+          "week": 27,
+          "sinba": 4851,
+          "eds": 1278
+        },
+        {
+          "week": 28,
+          "sinba": 5052,
+          "eds": 1309
+        },
+        {
+          "week": 29,
+          "sinba": 5736,
+          "eds": 1245
+        },
+        {
+          "week": 30,
+          "sinba": 4984,
+          "eds": 1328
+        },
+        {
+          "week": 31,
+          "sinba": 4943,
+          "eds": 1369
+        },
+        {
+          "week": 32,
+          "sinba": 5070,
+          "eds": 1423
+        },
+        {
+          "week": 33,
+          "sinba": 5222,
+          "eds": 1426
+        },
+        {
+          "week": 34,
+          "sinba": 5206,
+          "eds": 1624
+        },
+        {
+          "week": 35,
+          "sinba": 5146,
+          "eds": 1511
+        },
+        {
+          "week": 36,
+          "sinba": 5325,
+          "eds": 1839
+        },
+        {
+          "week": 37,
+          "sinba": 5572,
+          "eds": 1836
+        },
+        {
+          "week": 38,
+          "sinba": 4436,
+          "eds": 1564
+        },
+        {
+          "week": 39,
+          "sinba": 4939,
+          "eds": 1633
+        },
+        {
+          "week": 40,
+          "sinba": 4875,
+          "eds": 1550
+        },
+        {
+          "week": 41,
+          "sinba": 5015,
+          "eds": 1616
+        },
+        {
+          "week": 42,
+          "sinba": 4735,
+          "eds": 1508
+        },
+        {
+          "week": 43,
+          "sinba": 4505,
+          "eds": 1511
+        },
+        {
+          "week": 44,
+          "sinba": 4819,
+          "eds": 1537
+        },
+        {
+          "week": 45,
+          "sinba": 3786,
+          "eds": 1499
+        },
+        {
+          "week": 46,
+          "sinba": 4427,
+          "eds": 1949
+        },
+        {
+          "week": 47,
+          "sinba": 3533,
+          "eds": 1593
+        },
+        {
+          "week": 48,
+          "sinba": 3353,
+          "eds": 1656
+        },
+        {
+          "week": 49,
+          "sinba": 2845,
+          "eds": 1744
+        },
+        {
+          "week": 50,
+          "sinba": 1972,
+          "eds": 1564
+        }
+      ],
+      "sinba_total": 233896,
+      "eds_total": 49420
+    },
+    {
+      "id": "egr_2025",
+      "area": "Hospitalizaciones",
+      "sinba_sources": [
+        "sinba_egr"
+      ],
+      "sinba_year": 2025,
+      "eds_source": "eds_hosp",
+      "eds_year": 2026,
+      "clues_compartidas": 193,
+      "clues_universo_eds": 193,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 5113,
+          "eds": 172
+        },
+        {
+          "week": 2,
+          "sinba": 8827,
+          "eds": 239
+        },
+        {
+          "week": 3,
+          "sinba": 9370,
+          "eds": 261
+        },
+        {
+          "week": 4,
+          "sinba": 9450,
+          "eds": 288
+        },
+        {
+          "week": 5,
+          "sinba": 9608,
+          "eds": 317
+        },
+        {
+          "week": 6,
+          "sinba": 9125,
+          "eds": 270
+        },
+        {
+          "week": 7,
+          "sinba": 9657,
+          "eds": 334
+        },
+        {
+          "week": 8,
+          "sinba": 9732,
+          "eds": 347
+        },
+        {
+          "week": 9,
+          "sinba": 9535,
+          "eds": 518
+        },
+        {
+          "week": 10,
+          "sinba": 9733,
+          "eds": 595
+        },
+        {
+          "week": 11,
+          "sinba": 9973,
+          "eds": 603
+        },
+        {
+          "week": 12,
+          "sinba": 9562,
+          "eds": 567
+        },
+        {
+          "week": 13,
+          "sinba": 9914,
+          "eds": 755
+        },
+        {
+          "week": 14,
+          "sinba": 10004,
+          "eds": 757
+        },
+        {
+          "week": 15,
+          "sinba": 9946,
+          "eds": 1202
+        },
+        {
+          "week": 16,
+          "sinba": 8711,
+          "eds": 1605
+        },
+        {
+          "week": 17,
+          "sinba": 9570,
+          "eds": 1888
+        },
+        {
+          "week": 18,
+          "sinba": 9378,
+          "eds": 1743
+        },
+        {
+          "week": 19,
+          "sinba": 9483,
+          "eds": 1857
+        },
+        {
+          "week": 20,
+          "sinba": 9867,
+          "eds": 1964
+        },
+        {
+          "week": 21,
+          "sinba": 9986,
+          "eds": 1881
+        },
+        {
+          "week": 22,
+          "sinba": 9814,
+          "eds": 2163
+        },
+        {
+          "week": 23,
+          "sinba": 9946,
+          "eds": 2821
+        },
+        {
+          "week": 24,
+          "sinba": 10052,
+          "eds": 2936
+        },
+        {
+          "week": 25,
+          "sinba": 10006,
+          "eds": 3206
+        },
+        {
+          "week": 26,
+          "sinba": 9475,
+          "eds": 3119
+        },
+        {
+          "week": 27,
+          "sinba": 9633,
+          "eds": 3306
+        },
+        {
+          "week": 28,
+          "sinba": 10038,
+          "eds": 3344
+        },
+        {
+          "week": 29,
+          "sinba": 9948,
+          "eds": 3577
+        },
+        {
+          "week": 30,
+          "sinba": 9845,
+          "eds": 3709
+        },
+        {
+          "week": 31,
+          "sinba": 9605,
+          "eds": 3857
+        },
+        {
+          "week": 32,
+          "sinba": 9723,
+          "eds": 3745
+        },
+        {
+          "week": 33,
+          "sinba": 9703,
+          "eds": 3793
+        },
+        {
+          "week": 34,
+          "sinba": 9948,
+          "eds": 4125
+        },
+        {
+          "week": 35,
+          "sinba": 9843,
+          "eds": 4054
+        },
+        {
+          "week": 36,
+          "sinba": 10140,
+          "eds": 4453
+        },
+        {
+          "week": 37,
+          "sinba": 10250,
+          "eds": 4757
+        },
+        {
+          "week": 38,
+          "sinba": 9363,
+          "eds": 4229
+        },
+        {
+          "week": 39,
+          "sinba": 10377,
+          "eds": 4485
+        },
+        {
+          "week": 40,
+          "sinba": 10401,
+          "eds": 4685
+        },
+        {
+          "week": 41,
+          "sinba": 9849,
+          "eds": 4676
+        },
+        {
+          "week": 42,
+          "sinba": 10057,
+          "eds": 4499
+        },
+        {
+          "week": 43,
+          "sinba": 10203,
+          "eds": 4710
+        },
+        {
+          "week": 44,
+          "sinba": 9344,
+          "eds": 4756
+        },
+        {
+          "week": 45,
+          "sinba": 9950,
+          "eds": 4730
+        },
+        {
+          "week": 46,
+          "sinba": 10419,
+          "eds": 5232
+        },
+        {
+          "week": 47,
+          "sinba": 9245,
+          "eds": 4813
+        },
+        {
+          "week": 48,
+          "sinba": 9793,
+          "eds": 5223
+        },
+        {
+          "week": 49,
+          "sinba": 9484,
+          "eds": 5678
+        },
+        {
+          "week": 50,
+          "sinba": 8892,
+          "eds": 5554
+        }
+      ],
+      "sinba_total": 481890,
+      "eds_total": 138398
+    },
+    {
+      "id": "egr_2026",
+      "area": "Hospitalizaciones",
+      "sinba_sources": [
+        "sinba_egr"
+      ],
+      "sinba_year": 2026,
+      "eds_source": "eds_hosp",
+      "eds_year": 2026,
+      "clues_compartidas": 193,
+      "clues_universo_eds": 193,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 7164,
+          "eds": 172
+        },
+        {
+          "week": 2,
+          "sinba": 9246,
+          "eds": 239
+        },
+        {
+          "week": 3,
+          "sinba": 9815,
+          "eds": 261
+        },
+        {
+          "week": 4,
+          "sinba": 10003,
+          "eds": 288
+        },
+        {
+          "week": 5,
+          "sinba": 10151,
+          "eds": 317
+        },
+        {
+          "week": 6,
+          "sinba": 9486,
+          "eds": 270
+        },
+        {
+          "week": 7,
+          "sinba": 10117,
+          "eds": 334
+        },
+        {
+          "week": 8,
+          "sinba": 9960,
+          "eds": 347
+        },
+        {
+          "week": 9,
+          "sinba": 9864,
+          "eds": 518
+        },
+        {
+          "week": 10,
+          "sinba": 10369,
+          "eds": 595
+        },
+        {
+          "week": 11,
+          "sinba": 10584,
+          "eds": 603
+        },
+        {
+          "week": 12,
+          "sinba": 9346,
+          "eds": 567
+        },
+        {
+          "week": 13,
+          "sinba": 9884,
+          "eds": 755
+        },
+        {
+          "week": 14,
+          "sinba": 8651,
+          "eds": 757
+        },
+        {
+          "week": 15,
+          "sinba": 9175,
+          "eds": 1202
+        },
+        {
+          "week": 16,
+          "sinba": 9588,
+          "eds": 1605
+        },
+        {
+          "week": 17,
+          "sinba": 9978,
+          "eds": 1888
+        },
+        {
+          "week": 18,
+          "sinba": 9467,
+          "eds": 1743
+        },
+        {
+          "week": 19,
+          "sinba": 9041,
+          "eds": 1857
+        },
+        {
+          "week": 20,
+          "sinba": 9492,
+          "eds": 1964
+        },
+        {
+          "week": 21,
+          "sinba": 9656,
+          "eds": 1881
+        },
+        {
+          "week": 22,
+          "sinba": 9640,
+          "eds": 2163
+        },
+        {
+          "week": 23,
+          "sinba": 10039,
+          "eds": 2821
+        },
+        {
+          "week": 24,
+          "sinba": 9558,
+          "eds": 2936
+        },
+        {
+          "week": 25,
+          "sinba": 9630,
+          "eds": 3206
+        },
+        {
+          "week": 26,
+          "sinba": 9777,
+          "eds": 3119
+        },
+        {
+          "week": 27,
+          "sinba": 9606,
+          "eds": 3306
+        },
+        {
+          "week": 28,
+          "sinba": 9951,
+          "eds": 3344
+        },
+        {
+          "week": 29,
+          "sinba": 10338,
+          "eds": 3577
+        },
+        {
+          "week": 30,
+          "sinba": 10000,
+          "eds": 3709
+        },
+        {
+          "week": 31,
+          "sinba": 9898,
+          "eds": 3857
+        },
+        {
+          "week": 32,
+          "sinba": 9831,
+          "eds": 3745
+        },
+        {
+          "week": 33,
+          "sinba": 10005,
+          "eds": 3793
+        },
+        {
+          "week": 34,
+          "sinba": 9952,
+          "eds": 4125
+        },
+        {
+          "week": 35,
+          "sinba": 9969,
+          "eds": 4054
+        },
+        {
+          "week": 36,
+          "sinba": 10175,
+          "eds": 4453
+        },
+        {
+          "week": 37,
+          "sinba": 10479,
+          "eds": 4757
+        },
+        {
+          "week": 38,
+          "sinba": 9204,
+          "eds": 4229
+        },
+        {
+          "week": 39,
+          "sinba": 9814,
+          "eds": 4485
+        },
+        {
+          "week": 40,
+          "sinba": 9739,
+          "eds": 4685
+        },
+        {
+          "week": 41,
+          "sinba": 9613,
+          "eds": 4676
+        },
+        {
+          "week": 42,
+          "sinba": 9276,
+          "eds": 4499
+        },
+        {
+          "week": 43,
+          "sinba": 8869,
+          "eds": 4710
+        },
+        {
+          "week": 44,
+          "sinba": 9173,
+          "eds": 4756
+        },
+        {
+          "week": 45,
+          "sinba": 7673,
+          "eds": 4730
+        },
+        {
+          "week": 46,
+          "sinba": 7871,
+          "eds": 5232
+        },
+        {
+          "week": 47,
+          "sinba": 6645,
+          "eds": 4813
+        },
+        {
+          "week": 48,
+          "sinba": 6817,
+          "eds": 5223
+        },
+        {
+          "week": 49,
+          "sinba": 5640,
+          "eds": 5678
+        },
+        {
+          "week": 50,
+          "sinba": 3896,
+          "eds": 5554
+        }
+      ],
+      "sinba_total": 464115,
+      "eds_total": 138398
+    },
+    {
+      "id": "urg_2025",
+      "area": "Urgencias",
+      "sinba_sources": [
+        "seul_urgencias"
+      ],
+      "sinba_year": 2025,
+      "eds_source": "pheds_urgencias",
+      "eds_year": 2026,
+      "clues_compartidas": 225,
+      "clues_universo_eds": 225,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 25936,
+          "eds": 107
+        },
+        {
+          "week": 2,
+          "sinba": 37968,
+          "eds": 317
+        },
+        {
+          "week": 3,
+          "sinba": 40451,
+          "eds": 274
+        },
+        {
+          "week": 4,
+          "sinba": 38143,
+          "eds": 270
+        },
+        {
+          "week": 5,
+          "sinba": 41131,
+          "eds": 272
+        },
+        {
+          "week": 6,
+          "sinba": 40424,
+          "eds": 286
+        },
+        {
+          "week": 7,
+          "sinba": 40761,
+          "eds": 348
+        },
+        {
+          "week": 8,
+          "sinba": 40111,
+          "eds": 461
+        },
+        {
+          "week": 9,
+          "sinba": 39563,
+          "eds": 659
+        },
+        {
+          "week": 10,
+          "sinba": 41128,
+          "eds": 655
+        },
+        {
+          "week": 11,
+          "sinba": 40287,
+          "eds": 632
+        },
+        {
+          "week": 12,
+          "sinba": 37214,
+          "eds": 609
+        },
+        {
+          "week": 13,
+          "sinba": 37321,
+          "eds": 894
+        },
+        {
+          "week": 14,
+          "sinba": 38940,
+          "eds": 1532
+        },
+        {
+          "week": 15,
+          "sinba": 38866,
+          "eds": 2838
+        },
+        {
+          "week": 16,
+          "sinba": 34992,
+          "eds": 3505
+        },
+        {
+          "week": 17,
+          "sinba": 36061,
+          "eds": 3823
+        },
+        {
+          "week": 18,
+          "sinba": 36072,
+          "eds": 3793
+        },
+        {
+          "week": 19,
+          "sinba": 35753,
+          "eds": 3794
+        },
+        {
+          "week": 20,
+          "sinba": 37010,
+          "eds": 3988
+        },
+        {
+          "week": 21,
+          "sinba": 37028,
+          "eds": 4194
+        },
+        {
+          "week": 22,
+          "sinba": 33912,
+          "eds": 4998
+        },
+        {
+          "week": 23,
+          "sinba": 35304,
+          "eds": 5746
+        },
+        {
+          "week": 24,
+          "sinba": 34935,
+          "eds": 5650
+        },
+        {
+          "week": 25,
+          "sinba": 32073,
+          "eds": 5811
+        },
+        {
+          "week": 26,
+          "sinba": 31265,
+          "eds": 5502
+        },
+        {
+          "week": 27,
+          "sinba": 33930,
+          "eds": 6455
+        },
+        {
+          "week": 28,
+          "sinba": 33173,
+          "eds": 5956
+        },
+        {
+          "week": 29,
+          "sinba": 31582,
+          "eds": 6276
+        },
+        {
+          "week": 30,
+          "sinba": 31034,
+          "eds": 6826
+        },
+        {
+          "week": 31,
+          "sinba": 31273,
+          "eds": 6860
+        },
+        {
+          "week": 32,
+          "sinba": 31819,
+          "eds": 6615
+        },
+        {
+          "week": 33,
+          "sinba": 30201,
+          "eds": 6769
+        },
+        {
+          "week": 34,
+          "sinba": 31236,
+          "eds": 6937
+        },
+        {
+          "week": 35,
+          "sinba": 29581,
+          "eds": 7111
+        },
+        {
+          "week": 36,
+          "sinba": 31448,
+          "eds": 7876
+        },
+        {
+          "week": 37,
+          "sinba": 32450,
+          "eds": 8666
+        },
+        {
+          "week": 38,
+          "sinba": 28874,
+          "eds": 8172
+        },
+        {
+          "week": 39,
+          "sinba": 28989,
+          "eds": 9288
+        },
+        {
+          "week": 40,
+          "sinba": 25856,
+          "eds": 8905
+        },
+        {
+          "week": 41,
+          "sinba": 24676,
+          "eds": 8960
+        },
+        {
+          "week": 42,
+          "sinba": 22926,
+          "eds": 8966
+        },
+        {
+          "week": 43,
+          "sinba": 23087,
+          "eds": 9281
+        },
+        {
+          "week": 44,
+          "sinba": 20005,
+          "eds": 9050
+        },
+        {
+          "week": 45,
+          "sinba": 23179,
+          "eds": 9619
+        },
+        {
+          "week": 46,
+          "sinba": 21719,
+          "eds": 9790
+        },
+        {
+          "week": 47,
+          "sinba": 21706,
+          "eds": 9776
+        },
+        {
+          "week": 48,
+          "sinba": 17796,
+          "eds": 10308
+        },
+        {
+          "week": 49,
+          "sinba": 16643,
+          "eds": 10778
+        },
+        {
+          "week": 50,
+          "sinba": 15872,
+          "eds": 10622
+        }
+      ],
+      "sinba_total": 1601704,
+      "eds_total": 260820
+    },
+    {
+      "id": "urg_2026",
+      "area": "Urgencias",
+      "sinba_sources": [
+        "seul_urgencias"
+      ],
+      "sinba_year": 2026,
+      "eds_source": "pheds_urgencias",
+      "eds_year": 2026,
+      "clues_compartidas": 225,
+      "clues_universo_eds": 225,
+      "series": [
+        {
+          "week": 1,
+          "sinba": 15483,
+          "eds": 107
+        },
+        {
+          "week": 2,
+          "sinba": 15535,
+          "eds": 317
+        },
+        {
+          "week": 3,
+          "sinba": 16930,
+          "eds": 274
+        },
+        {
+          "week": 4,
+          "sinba": 15025,
+          "eds": 270
+        },
+        {
+          "week": 5,
+          "sinba": 13593,
+          "eds": 272
+        },
+        {
+          "week": 6,
+          "sinba": 15403,
+          "eds": 286
+        },
+        {
+          "week": 7,
+          "sinba": 14735,
+          "eds": 348
+        },
+        {
+          "week": 8,
+          "sinba": 15039,
+          "eds": 461
+        },
+        {
+          "week": 9,
+          "sinba": 15671,
+          "eds": 659
+        },
+        {
+          "week": 10,
+          "sinba": 16525,
+          "eds": 655
+        },
+        {
+          "week": 11,
+          "sinba": 18427,
+          "eds": 632
+        },
+        {
+          "week": 12,
+          "sinba": 18334,
+          "eds": 609
+        },
+        {
+          "week": 13,
+          "sinba": 15340,
+          "eds": 894
+        },
+        {
+          "week": 14,
+          "sinba": 16176,
+          "eds": 1532
+        },
+        {
+          "week": 15,
+          "sinba": 17511,
+          "eds": 2838
+        },
+        {
+          "week": 16,
+          "sinba": 19381,
+          "eds": 3505
+        },
+        {
+          "week": 17,
+          "sinba": 19450,
+          "eds": 3823
+        },
+        {
+          "week": 18,
+          "sinba": 19245,
+          "eds": 3793
+        },
+        {
+          "week": 19,
+          "sinba": 20986,
+          "eds": 3794
+        },
+        {
+          "week": 20,
+          "sinba": 23079,
+          "eds": 3988
+        },
+        {
+          "week": 21,
+          "sinba": 22944,
+          "eds": 4194
+        },
+        {
+          "week": 22,
+          "sinba": 22354,
+          "eds": 4998
+        },
+        {
+          "week": 23,
+          "sinba": 29528,
+          "eds": 5746
+        },
+        {
+          "week": 24,
+          "sinba": 37426,
+          "eds": 5650
+        },
+        {
+          "week": 25,
+          "sinba": 40051,
+          "eds": 5811
+        },
+        {
+          "week": 26,
+          "sinba": 39749,
+          "eds": 5502
+        },
+        {
+          "week": 27,
+          "sinba": 38737,
+          "eds": 6455
+        },
+        {
+          "week": 28,
+          "sinba": 39967,
+          "eds": 5956
+        },
+        {
+          "week": 29,
+          "sinba": 39865,
+          "eds": 6276
+        },
+        {
+          "week": 30,
+          "sinba": 39650,
+          "eds": 6826
+        },
+        {
+          "week": 31,
+          "sinba": 39121,
+          "eds": 6860
+        },
+        {
+          "week": 32,
+          "sinba": 39034,
+          "eds": 6615
+        },
+        {
+          "week": 33,
+          "sinba": 39027,
+          "eds": 6769
+        },
+        {
+          "week": 34,
+          "sinba": 39234,
+          "eds": 6937
+        },
+        {
+          "week": 35,
+          "sinba": 38796,
+          "eds": 7111
+        },
+        {
+          "week": 36,
+          "sinba": 37972,
+          "eds": 7876
+        },
+        {
+          "week": 37,
+          "sinba": 39660,
+          "eds": 8666
+        },
+        {
+          "week": 38,
+          "sinba": 38214,
+          "eds": 8172
+        },
+        {
+          "week": 39,
+          "sinba": 39413,
+          "eds": 9288
+        },
+        {
+          "week": 40,
+          "sinba": 38075,
+          "eds": 8905
+        },
+        {
+          "week": 41,
+          "sinba": 37575,
+          "eds": 8960
+        },
+        {
+          "week": 42,
+          "sinba": 38399,
+          "eds": 8966
+        },
+        {
+          "week": 43,
+          "sinba": 36492,
+          "eds": 9281
+        },
+        {
+          "week": 44,
+          "sinba": 33406,
+          "eds": 9050
+        },
+        {
+          "week": 45,
+          "sinba": 33497,
+          "eds": 9619
+        },
+        {
+          "week": 46,
+          "sinba": 32674,
+          "eds": 9790
+        },
+        {
+          "week": 47,
+          "sinba": 28196,
+          "eds": 9776
+        },
+        {
+          "week": 48,
+          "sinba": 25724,
+          "eds": 10308
+        },
+        {
+          "week": 49,
+          "sinba": 21557,
+          "eds": 10778
+        },
+        {
+          "week": 50,
+          "sinba": 16496,
+          "eds": 10622
+        }
+      ],
+      "sinba_total": 1384701,
+      "eds_total": 260820
+    }
+  ]
+}

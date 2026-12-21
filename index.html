@@ -9,7 +9,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=anios4" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"
@@ -22,8 +22,8 @@
       defer
       src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"
     ></script>
-    <script defer src="js/app.js?v=corte2"></script>
-    <script defer src="js/export.js?v=corte2"></script>
+    <script defer src="js/app.js?v=anios4"></script>
+    <script defer src="js/export.js?v=anios4"></script>
   </head>
   <body>
     <header>
@@ -96,12 +96,12 @@
         </label>
 
         <label class="filter-week-start">
-          Desde la semana ISO
+          Año y semana inicial
           <select id="weekStart"></select>
         </label>
 
         <label class="filter-week-end">
-          Hasta la semana ISO
+          Año y semana final
           <select id="week"></select>
         </label>
 
@@ -121,26 +121,26 @@
       <section class="cards">
         <article>
           <span>CLUES con EDS</span><strong id="cohort">—</strong
-          ><small>Unidades EDS con registros desde el 1 de enero hasta el corte seleccionado</small>
+          ><small>Unidades con registros EDS al corte final</small><small id="cohortInitial" class="cut-initial"></small>
         </article>
         <article>
           <span id="ref25Title">SINBA 2025 · acumulado</span><strong id="sinba2025">—</strong
-          ><small id="ref25Cut">Hasta la fecha equivalente de 2025</small>
+          ><small id="ref25Cut">Hasta la fecha equivalente de 2025</small><small id="ref25CutInitial" class="cut-initial"></small><small id="ref25CutDelta" class="cut-delta"></small>
         </article>
         <article>
           <span id="ref26Title">SINBA 2026 · acumulado</span><strong id="sinba2026">—</strong
-          ><small id="ref26Cut">Hasta la fecha de corte</small>
+          ><small id="ref26Cut">Hasta la fecha de corte</small><small id="ref26CutInitial" class="cut-initial"></small><small id="ref26CutDelta" class="cut-delta"></small>
         </article>
         <article>
           <span id="edsTitle">EDS 2026 · acumulado</span><strong id="eds">—</strong
-          ><small id="edsCut">Hasta la fecha de corte</small>
+          ><small id="edsCut">Hasta la fecha de corte</small><small id="edsCutInitial" class="cut-initial"></small><small id="edsCutDelta" class="cut-delta"></small>
         </article>
         <article>
           <span id="shareTitle">Relación EDS 2026 / SINBA 2025</span
           ><strong id="share">—</strong
           ><small id="shareExplanation"
             >Referencia histórica; no mide adopción</small
-          >
+          ><small id="shareInitial" class="cut-initial"></small>
         </article>
       </section>
       <section class="panel">
@@ -173,6 +173,15 @@
         </div>
       </section>
       <section class="panel">
+        <div class="territory-cut-control">
+          <label>Corte mostrado en mapa y barras
+            <select id="territoryCut">
+              <option value="final">Semana final</option>
+              <option value="initial">Semana inicial</option>
+            </select>
+          </label>
+          <p class="note">Consulta el detalle de una entidad para comparar ambos acumulados y su variación.</p>
+        </div>
         <div class="territory-layout">
           <div class="territory-map">
             <div class="panel-head">

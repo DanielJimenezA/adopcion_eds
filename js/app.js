@@ -78,94 +78,141 @@ const ENTITY_NAMES = {
   YN: "Yucatán",
   ZS: "Zacatecas",
 };
-// Fechas ISO calculadas en UTC; no dependen de la zona horaria del navegador.
+// Un selector identifica un año calendario Y una semana ISO, no solo su número.
 const dateText = iso => iso ? iso.split("-").reverse().join("/") : "—";
+const padWeek = week => String(week).padStart(2, "0");
 function weekEnd(week, year = 2026) {
-  const meta = data.metadata;
-  if (week === meta.ultima_semana_iso)
-    return year === 2025 ? meta.fecha_corte_2025 : meta.fecha_corte;
-  const jan4 = new Date(Date.UTC(year, 0, 4));
-  jan4.setUTCDate(4 - ((jan4.getUTCDay() + 6) % 7) + (week - 1) * 7 + 6);
-  return jan4.toISOString().slice(0, 10);
+  if (year === 2025 && week === 53) return "2025-12-31";
+  if (year === 2026 && week === data.metadata.ultima_semana_iso)
+    return data.metadata.fecha_corte;
+  const d = new Date(Date.UTC(year, 0, 4));
+  d.setUTCDate(4 - ((d.getUTCDay() + 6) % 7) + (week - 1) * 7 + 6);
+  return d.toISOString().slice(0, 10);
 }
-function weekStartDate(week) {
-  if (week === 1) return "2026-01-01";
-  const prev = new Date(weekEnd(week - 1) + "T00:00:00Z");
+function weekStartDate(week, year) {
+  if (week === 1) return year + "-01-01";
+  const prev = new Date(weekEnd(week - 1, year) + "T00:00:00Z");
   prev.setUTCDate(prev.getUTCDate() + 1);
   return prev.toISOString().slice(0, 10);
 }
-function weekLabel(week) {
-  const partial = week === data.metadata.ultima_semana_iso && data.metadata.semana_final_parcial;
-  return "S" + String(week).padStart(2, "0") + (partial ? "*" : "");
+function period(year, week, equivalent = false) {
+  const date = equivalent && week === data.metadata.ultima_semana_iso &&
+      week <= 52 ? data.metadata.fecha_corte_2025 : weekEnd(week, year);
+  return {year, week, date, equivalent: equivalent && date !== weekEnd(week, year)};
 }
-function cutLabel(week) {
-  return "al " + dateText(weekEnd(week));
+function periodLabel(p, date = false) {
+  if (!p) return "No aplica";
+  const label = p.year === 2025 && p.week === 53 ? "2025 · cierre anual (29–31 dic)" :
+    p.year + " · S" + padWeek(p.week) + (p.equivalent ||
+      (p.year === 2026 && p.week === data.metadata.ultima_semana_iso && data.metadata.semana_final_parcial) ? "*" : "");
+  return date ? label + " (" + dateText(p.date) + ")" : label;
 }
-function cutLabelHistorical(week) { return "al " + dateText(weekEnd(week, 2025)); }
-function periodLabel(start, cut) {
-  return dateText(weekStartDate(start)) + "–" + dateText(weekEnd(cut));
+function parsePeriod(value) {
+  const [year, week] = String(value).split("-").map(Number);
+  if (![2025, 2026].includes(year) || !Number.isInteger(week) || week < 1 || week > (year === 2025 ? 53 : data.metadata.ultima_semana_iso))
+    throw Error("Selecciona un año y una semana válidos.");
+  return period(year, week);
+}
+function availablePeriods() {
+  return [2025, 2026].flatMap(year => Array.from(
+    {length: year === 2025 ? 53 : data.metadata.ultima_semana_iso},
+    (_,i) => period(year,i+1)));
+}
+const equivalent25 = p => period(2025, Math.min(p.week, 52), p.week <= 52);
+function comparisonContext(initial = $("weekStart").value, final = $("week").value) {
+  const start = parsePeriod(initial), end = parsePeriod(final);
+  if (start.date > end.date) throw Error("La semana inicial no puede ser posterior a la final.");
+  if (start.year !== end.year) return {
+    mode: "cross", start, end,
+    first: {historical:start,current:null},
+    last: {historical:start,current:end},
+    fromWeek: 1
+  };
+  if (start.year === 2025) return {
+    mode:"history", start,end,
+    first:{historical:start,current:null},last:{historical:end,current:null},fromWeek:start.week
+  };
+  return {mode:"aligned",start,end,
+    first:{historical:equivalent25(start),current:start},
+    last:{historical:equivalent25(end),current:end},fromWeek:start.week};
+}
+function pairCaption(pair) {
+  return "Referencia "+periodLabel(pair.historical,true)+" · Actual "+periodLabel(pair.current,true);
+}
+function territoryCutCaption(ctx) {
+  const initial = $("territoryCut")?.value === "initial";
+  return "Corte " + (initial ? "inicial" : "final") + " · " + pairCaption(initial ? ctx.first : ctx.last);
 }
 function matchingClues(area) {
-  const all = Object.keys(details.areas[area] || {});
-  const entity = $("entity").value,
-    clue = $("clues").value;
-  return all.filter(
-    (c) =>
-      (entity === "ALL" || c.startsWith(entity)) &&
-      (clue === "ALL" || c === clue) &&
-      inGroup(c),
-  );
+  const entity = $("entity").value, clue = $("clues").value;
+  return Object.keys(details.areas[area] || {}).filter(c =>
+    (entity === "ALL" || c.startsWith(entity)) &&
+    (clue === "ALL" || c === clue) && inGroup(c));
 }
-function filteredScenario(s) {
-  const clues = matchingClues(s.area),
-    area = details.areas[s.area] || {};
-  const series = s.series.map((r) => {
-    let sinba = 0,
-      eds = 0;
-    for (const c of clues) {
-      const sources = area[c] || {};
-      for (const k of s.sinba_sources)
-        sinba += (sources[k] || {})[`${s.sinba_year}-${r.week}`] || 0;
-      eds += (sources[s.eds_source] || {})[`2026-${r.week}`] || 0;
-    }
-    return { week: r.week, sinba, eds };
-  });
-  if (s.id === "integral_triple") {
-    for (const r of series) {
-      r.sinba2026 = 0;
-      for (const c of clues) {
-        const src = area[c] || {};
-        for (const k of s.sinba_sources)
-          r.sinba2026 += (src[k] || {})[`2026-${r.week}`] || 0;
-      }
-    }
-  }
-  return { ...s, series, clues_compartidas: clues.length };
-}
-// EDS define el universo; SINBA aporta referencias históricas opcionales.
 function availableClues(area) {
-  return { values: Object.keys(details.areas[area] || {}).filter(inGroup), diagnostic: false };
+  return {values:Object.keys(details.areas[area] || {}).filter(inGroup),diagnostic:false};
 }
-// Compara solo CLUES con registros SINBA en el año solicitado.
-// La ausencia histórica no equivale a cero y no afecta la serie EDS completa.
-function historicalComparison(s, year, cut, entityCode = null) {
-  const area = details.areas[s.area] || {};
-  let sinba = 0, eds = 0, comparable = 0, withoutHistory = 0;
-  const weeks = s.series.filter(r => r.week <= cut).map(r => r.week);
+// Referencia equivalente parcial: leer solo los días comparables, conservando
+// la semana completa en el histórico cuando se selecciona explícitamente 2025.
+function sourceWeek(s, clue, key, p, week) {
+  if (!p || week > p.week) return null;
+  if (p.equivalent && week === p.week) {
+    const partial = monthlyDetails.equivalente_2025?.[s.area]?.[clue]?.[key] || {};
+    return Object.values(partial).reduce((x,y)=>x+y,0);
+  }
+  return details.areas[s.area]?.[clue]?.[key]?.[`${p.year}-${week}`] || 0;
+}
+function sourceTotal(s, clue, keys, p) {
+  if (!p) return null;
+  let total=0;
+  for (const k of keys) for(let w=1;w<=p.week;w++) total+=sourceWeek(s,clue,k,p,w)||0;
+  return total;
+}
+function hasReference(s, c, year) {
+  const src=details.areas[s.area]?.[c] || {};
+  return s.sinba_sources.some(k => Object.entries(src[k]||{}).some(
+    ([key,n])=>key.startsWith(year+"-") && n>0));
+}
+const countText = (v, available = true) => !available ? "No aplica" : v==null ? "Sin histórico" : fmt(v);
+const deltaText = v => v == null ? "—" : (v>0?"+":"")+fmt(v);
+function snapshots(s,pair) {
+  const empty=(code,name)=>({code,name,s25:0,s26:0,eds:0,clues:0,withEds:0,
+    comparable25:0,comparable26:0,withoutHistory25:0,withoutHistory26:0,
+    denominator25:0,denominator26:0,numerator25:0,numerator26:0,hist25InCut:0});
+  const all=empty("ALL","Total"), byEntity={};
   for (const c of matchingClues(s.area)) {
-    if (entityCode && !c.startsWith(entityCode)) continue;
-    const src = area[c] || {};
-    const hasHistory = s.sinba_sources.some(k =>
-      Object.keys(src[k] || {}).some(key => key.startsWith(`${year}-`) && (src[k][key] || 0) > 0)
-    );
-    if (!hasHistory) { withoutHistory++; continue; }
-    comparable++;
-    for (const w of weeks) {
-      for (const k of s.sinba_sources) sinba += (src[k] || {})[`${year}-${w}`] || 0;
-      eds += (src[s.eds_source] || {})[`2026-${w}`] || 0;
+    const prefix=c.slice(0,2), o=byEntity[prefix] ||= empty(prefix,ENTITY_NAMES[prefix]||prefix);
+    const h25=hasReference(s,c,2025),h26=hasReference(s,c,2026);
+    const s25=sourceTotal(s,c,s.sinba_sources,pair.historical),s26=sourceTotal(s,c,s.sinba_sources,pair.current);
+    const eds=sourceTotal(s,c,[s.eds_source],pair.current);
+    for(const item of [all,o]) {
+      item.clues++; item.s25+=s25||0; item.s26+=s26||0; item.eds+=eds||0;
+      if(eds>0)item.withEds++;
+      if(h25)item.comparable25++;else item.withoutHistory25++;
+      if(h26)item.comparable26++;else item.withoutHistory26++;
+      // Para un porcentaje, el numerador y denominador utilizan las mismas
+      // unidades con volumen SINBA válido en el corte elegido.
+      if(s25>0){item.denominator25+=s25;item.numerator25+=eds||0;item.hist25InCut++;}
+      if(s26>0){item.denominator26+=s26;item.numerator26+=eds||0;}
     }
   }
-  return { sinba, eds, comparable, withoutHistory, ratio: sinba > 0 ? 100 * eds / sinba : null };
+  const finish=o=>({...o,
+    s25:pair.historical && o.comparable25 ? o.s25:null,
+    s26:pair.current && o.comparable26 ? o.s26:null,
+    eds:pair.current?o.eds:null,
+    withEds:pair.current?o.withEds:null,
+    p25:pair.current&&o.denominator25>0?100*o.numerator25/o.denominator25:null,
+    p26:pair.current&&o.denominator26>0?100*o.numerator26/o.denominator26:null});
+  return {total:finish(all),entities:Object.values(byEntity).map(finish)};
+}
+function comparisonText(s,ctx,a,b) {
+  if(ctx.mode==="cross") {
+    const delta=v=>v==null||a.s25==null?"No calculable":deltaText(v-a.s25);
+    return `${refName(s)} 2025 (${periodLabel(ctx.start)}): ${countText(a.s25)} | ${refName(s)} 2026 (${periodLabel(ctx.end)}): ${countText(b.s26)} (dif. vs 2025: ${delta(b.s26)}) | ${edsName(s)} 2026: ${countText(b.eds)} (dif. vs 2025: ${delta(b.eds)})`;
+  }
+  return [["s25",refName(s)+" 2025"],["s26",refName(s)+" 2026"],["eds",edsName(s)+" 2026"]]
+    .filter(([key])=>ctx.mode!=="history"||key==="s25")
+    .map(([key,label])=>`${label}: ${countText(a[key])} → ${countText(b[key])} (Δ ${deltaText(a[key]==null||b[key]==null?null:b[key]-a[key])})`).join(" | ");
 }
 function updateEntities() {
   const area = $("area").value,
@@ -257,341 +304,139 @@ function mainScenario(area) {
 function selected() {
   return mainScenario($("area").value);
 }
-function seriesFor(s, rows, isCumulative) {
-  const start = Number($("weekStart")?.value) || 1;
-  const prior = isCumulative ? s.series.filter((r) => r.week < start) : [];
-  let a = prior.reduce((n, r) => n + r.sinba, 0),
-    b = prior.reduce((n, r) => n + r.eds, 0),
-    c = prior.reduce((n, r) => n + (r.sinba2026 || 0), 0);
-  const triple = s.id === "integral_triple";
-  return triple
-    ? [
-        {
-          name: `${refName(s)} 2025`,
-          data: rows.map((r) => (isCumulative ? (a += r.sinba) : r.sinba)),
-          color: "#9F2241",
-        },
-        {
-          name: `${refName(s)} 2026`,
-          data: rows.map((r) =>
-            isCumulative ? (c += r.sinba2026 || 0) : r.sinba2026 || 0,
-          ),
-          color: "#A57F2C",
-        },
-        {
-          name: `${edsName(s)} ${names[s.eds_source]} 2026`,
-          data: rows.map((r) => (isCumulative ? (b += r.eds) : r.eds)),
-          color: "#006657",
-        },
-      ]
-    : [
-        {
-          name: `${refName(s)} ${s.sinba_year}`,
-          data: rows.map((r) => (isCumulative ? (a += r.sinba) : r.sinba)),
-          color: s.sinba_year === 2025 ? "#9F2241" : "#A57F2C",
-        },
-        {
-          name: `${edsName(s)} ${names[s.eds_source]} 2026`,
-          data: rows.map((r) => (isCumulative ? (b += r.eds) : r.eds)),
-          color: "#006657",
-        },
-      ];
-}
-function graphOption(s, rows, isCumulative, compact = false) {
-  const monthly = $("view").value === "monthly",
-    series = seriesFor(s, rows, isCumulative);
-  const cut = Number($("week").value);
-  // No dibujar una línea de cero cuando no existe referencia histórica.
-  for (const year of [2025, 2026]) {
-    if (!historicalComparison(s, year, cut).comparable) {
-      const line = series.find(x => x.name === `${refName(s)} ${year}`);
-      if (line) line.data = line.data.map(() => null);
-    }
-  }
-  if (!monthly) {
-    const line25 = series.find(x => x.name === `${refName(s)} 2025`);
-    if (line25) line25.data = line25.data.map((v, i) => rows[i].week === 53 ? null : v);
-  }
-  return {
-    animation: true,
-    animationDuration: 1300,
-    animationDurationUpdate: 600,
-    animationEasing: "cubicOut",
-    color: series.map((x) => x.color),
-    tooltip: {
-      trigger: "axis",
-      formatter: (params) =>
-        `<strong>${params[0]?.axisValueLabel || ""}</strong><br>` +
-        params
-          .map(
-            (x) =>
-              `${x.marker} ${x.seriesName}: <strong>${x.value == null ? "Sin histórico" : fmt(x.value)}</strong>`,
-          )
-          .join("<br>"),
-    },
-    legend: {
-      top: 4,
-      type: "scroll",
-      textStyle: { fontSize: compact ? 10 : 12, color: "#264c42" },
-    },
-    grid: {
-      top: compact ? 76 : 75,
-      left: compact ? 48 : 75,
-      right: compact ? 24 : 95,
-      bottom: compact ? 43 : 55,
-      containLabel: true,
-    },
-    xAxis: {
-      type: "category",
-      boundaryGap: false,
-      data: rows.map((r) =>
-        monthly
-          ? [
-              "Ene",
-              "Feb",
-              "Mar",
-              "Abr",
-              "May",
-              "Jun",
-              "Jul",
-              "Ago",
-              "Sep",
-              "Oct",
-              "Nov",
-              "Dic",
-            ][r.month - 1]
-          : weekLabel(r.week),
-      ),
-      axisLabel: {
-        fontSize: compact ? 10 : 12,
-        interval: compact ? "auto" : 0,
-      },
-    },
-    yAxis: {
-      type: "value",
-      min: 0,
-      name: compact ? "" : "Registros",
-      axisLabel: {
-        formatter: (v) =>
-          v >= 1000000
-            ? (v / 1000000).toFixed(1) + "M"
-            : v >= 1000
-              ? Math.round(v / 1000) + "k"
-              : v,
-      },
-    },
-    series: series.map((x) => ({
-      name: x.name,
-      type: "line",
-      data: x.data,
-      itemStyle: { color: x.color },
-      lineStyle: { color: x.color, width: compact ? 2.2 : 3 },
-      showSymbol: false,
-      emphasis: { focus: "series" },
-      ...(compact
-        ? {}
-        : {
-            endLabel: {
-              show: true,
-              formatter: ({ seriesName }) => seriesName,
-              color: x.color,
-              fontSize: 10,
-            },
-            labelLayout: { moveOverlap: "shiftY" },
-          }),
-    })),
-  };
-}
-function renderMatrix(cut) {
-  smallCharts.splice(0).forEach((c) => c.dispose());
-  const host = $("scenarioMatrix");
-  host.replaceChildren();
-  for (const original of visibleScenarios($("area").value)) {
-    const s = filteredScenario(original),
-      card = document.createElement("article");
-    card.className = "scenario-card";
-    const head = document.createElement("div");
-    head.className = "scenario-card-head";
-    const title = document.createElement("h3");
-    title.textContent = `${refName(s)} ${s.sinba_year} vs ${names[s.eds_source]} 2026`;
-    const subtitle = document.createElement("p");
-    subtitle.textContent = `${refName(s)}: ${s.sinba_sources
-      .map((k) => names[k])
-      .join(" + ")} · ${fmt(s.clues_compartidas)} CLUES EDS`;
-    head.append(title, subtitle);
-    const plot = document.createElement("div");
-    plot.className = "small-chart";
-    const note = document.createElement("p");
-    note.className = "scenario-note";
-    note.textContent =
-      s.sinba_year === 2025
-        ? "Referencia histórica: comparación de volúmenes entre años, no participación de EDS."
-        : "Comparación 2026: permite evaluar la distribución del volumen registrado entre sistemas.";
-    card.append(head, plot, note);
-    host.append(card);
-    const start = Number($("weekStart").value) || 1;
-    const rows =
-      $("view").value === "monthly"
-        ? monthlyRows(s, cut, start)
-        : s.series.filter((r) => r.week >= start && r.week <= cut);
-    const instance = echarts.init(plot);
-    instance.setOption(
-      graphOption(s, rows, $("view").value === "cumulative", true),
-    );
-    smallCharts.push(instance);
-  }
-}
-function monthlyRows(s, cut, start = 1) {
-  // Cada clave contiene año, mes calendario y semana ISO.
-  // Así, seleccionar semanas no incorpora días de otros intervalos.
-  const area = monthlyDetails?.areas?.[s.area] || {};
-  const cohort = matchingClues(s.area);
-  const monthOf = iso => Number(iso.slice(5, 7));
-  const minMonth = Math.min(monthOf(weekStartDate(start)), start === 1 ? 1 :
-    monthOf(new Date(Date.parse(weekEnd(start - 1, 2025) + "T00:00:00Z") + 86400000).toISOString()));
-  const maxMonth = Math.max(monthOf(weekEnd(cut)), monthOf(weekEnd(cut, 2025)));
-  const rows = Array.from({ length: maxMonth - minMonth + 1 }, (_, i) => ({
-    week: i + minMonth, month: i + minMonth, sinba: 0, eds: 0, sinba2026: 0
-  }));
-  const add = (obj, year, field) => {
-    for (const [key, n] of Object.entries(obj || {})) {
-      const [y, m, w] = key.split("-").map(Number);
-      if (y === year && w >= start && w <= cut && rows[m - minMonth])
-        rows[m - minMonth][field] += n;
-    }
-  };
-  for (const c of cohort) {
-    const src = area[c] || {};
-    for (const k of s.sinba_sources) {
-      add(src[k], s.sinba_year, "sinba");
-      if (s.id === "integral_triple") add(src[k], 2026, "sinba2026");
-    }
-    add(src[s.eds_source], 2026, "eds");
-  }
-  return rows;
-}
-function render() {
-  const original = selected();
-  const s = original ? filteredScenario(original) : null;
-  if (!s) return;
-  $("ref25Title").textContent = `${refName(s)} 2025 · acumulado`;
-  $("ref26Title").textContent = `${refName(s)} 2026 · acumulado`;
-  $("edsTitle").textContent = `${edsName(s)} 2026 · acumulado`;
-  $("mapSubtitle").textContent = `${edsName(s)} 2026 / ${refName(s)} 2025 · El 100% representa igualdad de volúmenes`;
-  $("barsSubtitle").textContent = `${refName(s)} 2025: referencia · ${edsName(s)} 2026: barra verde · ${refName(s)} 2026: marca dorada`;
-  $("barsNote").textContent = `Las barras se superponen desde cero; no se suman registros de años diferentes. El porcentaje es ${edsName(s)} 2026 / ${refName(s)} 2025, solo CLUES comparables.`;
-  const cut = Number($("week").value),
-    monthly = $("view").value === "monthly",
-    start = Number($("weekStart").value) || 1,
-    rows = monthly
-      ? monthlyRows(s, cut, start)
-      : s.series.filter((r) => r.week >= start && r.week <= cut),
-    isCumulative = $("view").value === "cumulative";
-  $("ref25Cut").textContent = "Desde el 01/01/2025 " + cutLabelHistorical(cut);
-  $("ref26Cut").textContent = "Desde el 01/01/2026 " + cutLabel(cut);
-  $("edsCut").textContent = $("ref26Cut").textContent;
-  $("mapSubtitle").textContent += " · Acumulado " + cutLabel(cut);
-  $("barsSubtitle").textContent += " · Acumulado " + cutLabel(cut);
-  $("cohort").textContent = fmt(
-    matchingClues(s.area).filter((c) => {
-      const z = details.areas[s.area]?.[c]?.[s.eds_source] || {};
-      return s.series.some(
-        (r) => r.week <= cut && (z[`2026-${r.week}`] || 0) > 0,
-      );
-    }).length,
-  );
-  const yearTotal = (year) => {
-    const sourceSet = s.sinba_sources;
-    let total = 0;
-    for (const c of matchingClues(s.area)) {
-      const src = (details.areas[s.area] || {})[c] || {};
-      for (const k of sourceSet) {
-        for (const r of s.series.filter((r) => r.week <= cut))
-          total += (src[k] || {})[`${year}-${r.week}`] || 0;
+const MONTH_NAMES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+function plotRows(s,ctx,view) {
+  const p25=ctx.last.historical,p26=ctx.last.current,cohort=matchingClues(s.area);
+  const fields=[["sinba",p25,s.sinba_sources],["sinba2026",p26,s.sinba_sources],["eds",p26,[s.eds_source]]];
+  const lo=ctx.fromWeek,hi=Math.max(p25?.week||0,p26?.week||0);
+  if(view==="monthly"){
+    const month=p=>p?Number(p.date.slice(5,7)):0;
+    const lower=p=>p?Number(weekStartDate(Math.min(lo,p.week),p.year).slice(5,7)):12;
+    const first=Math.min(lower(p25),lower(p26)),last=Math.max(month(p25),month(p26));
+    const rows=Array.from({length:last-first+1},(_,i)=>({month:first+i,label:MONTH_NAMES[first+i-1],sinba:null,sinba2026:null,eds:null}));
+    for(const [field,p,keys] of fields){
+      if(!p||p.week<lo||(field!=="eds"&&!cohort.some(c=>hasReference(s,c,p.year))))continue;
+      for(const row of rows) if(row.month>=lower(p)&&row.month<=month(p))row[field]=0;
+      for(const c of cohort)for(const k of keys){
+        const src=monthlyDetails.areas[s.area]?.[c]?.[k]||{};
+        for(const [key,n] of Object.entries(src)){
+          const [y,m,w]=key.split("-").map(Number);
+          if(y!==p.year||w<lo||w>p.week||p.equivalent&&w===p.week)continue;
+          if(rows[m-first]?.[field]!=null)rows[m-first][field]+=n;
+        }
+        if(p.equivalent){
+          const eq=monthlyDetails.equivalente_2025?.[s.area]?.[c]?.[k]||{};
+          for(const [key,n] of Object.entries(eq)){
+            const [y,m,w]=key.split("-").map(Number);
+            if(y===p.year&&w===p.week&&w>=lo&&rows[m-first]?.[field]!=null)rows[m-first][field]+=n;
+          }
+        }
       }
     }
-    return total;
-  };
-  $("sinba2025").textContent = fmt(yearTotal(2025));
-  $("sinba2026").textContent = fmt(yearTotal(2026));
-  const edsCorte = s.series
-    .filter((r) => r.week <= cut)
-    .reduce((v, r) => v + r.eds, 0);
-  $("eds").textContent = fmt(edsCorte);
-  const ref25 = historicalComparison(s, 2025, cut);
-  const ref26 = historicalComparison(s, 2026, cut);
-  if (!ref25.comparable) $("sinba2025").textContent = "Sin histórico";
-  if (!ref26.comparable) $("sinba2026").textContent = "Sin histórico";
-  $("shareTitle").textContent = `Relación ${edsName(s)} 2026 / ${refName(s)} 2025`;
-  $("shareExplanation").textContent = `Solo CLUES con referencia histórica ${refName(s)} 2025`;
-  $("share").textContent = ref25.ratio === null ? "No calculable" : pct(ref25.ratio / 100);
-  $("emptyNotice").hidden = s.clues_compartidas !== 0;
-  const warning = $("cohortWarning");
-  warning.hidden = ref25.withoutHistory === 0 && ref26.withoutHistory === 0;
-  if (!warning.hidden)
-    warning.textContent = `Referencia histórica no disponible: ${fmt(ref25.withoutHistory)} CLUES sin ${refName(s)} 2025 y ${fmt(ref26.withoutHistory)} sin ${refName(s)} 2026. Sus registros EDS sí se incluyen en los gráficos, indicadores y avance; no se consideran en los porcentajes del año sin referencia. Las categorías pueden solaparse.`;
-  $("filterNotice").textContent = `Grupo: ${
-    $("group").value === "hraes" ? "HRAES" : "Unidades generales"
-  } · Universo EDS: ${fmt(s.clues_compartidas)} CLUES · Con referencia ${refName(s)} 2025: ${fmt(ref25.comparable)} · Con referencia ${refName(s)} 2026: ${fmt(ref26.comparable)} · ${$("entity").selectedOptions[0].text} · ${
-    $("clues").value === "ALL" ? "todas las CLUES" : $("clues").value
-  }. Todas las CLUES EDS se incluyen en los volúmenes; las relaciones históricas utilizan solo unidades comparables.`;
-  $("chartTitle").textContent =
-    (monthly
-      ? "Evolución mensual"
-      : isCumulative
-        ? "Evolución acumulada"
-        : "Evolución semanal") + " · comparación integral";
-  $("chartSubtitle").textContent =
-    `${weekLabel(start)}–${weekLabel(cut)} · ${periodLabel(start, cut)} · ${scenarioName(s)} · ${
-      monthly
-        ? "mes calendario, limitado a las semanas seleccionadas"
-        : isCumulative
-          ? "acumulado"
-          : "volumen semanal"
-    } · Referencia 2025 ${cutLabelHistorical(cut)}` + (cut === data.metadata.ultima_semana_iso && data.metadata.semana_final_parcial ? " · * Semana final parcial; el último punto no corresponde a siete días" : "");
-  chart.setOption(graphOption(s, rows, isCumulative), true);
-  renderTerritory(s, cut);
-  renderWeekComparison(s, start, cut);
-  const ratio = ref25.ratio;
-  const edsModule = names[s.eds_source];
-  $("executiveReading").textContent =
-    `En la selección, ${fmt(s.clues_compartidas)} CLUES del universo EDS están incluidas en el tablero. ` +
-    `${fmt(ref25.withoutHistory)} no cuentan con referencia ${refName(s)} 2025 y ${fmt(ref26.withoutHistory)} no cuentan con referencia ${refName(s)} 2026. ` +
-    (ratio === null
-      ? `No es posible calcular una relación histórica ${refName(s)} 2025 para esta selección. `
-      : `Entre las ${fmt(ref25.comparable)} CLUES con referencia ${refName(s)} 2025, el volumen ${edsModule} 2026 representa el ${ratio.toFixed(1)}% del volumen ${refName(s)} 2025 en el acumulado desde el 1 de enero ${cutLabel(cut)} (referencia 2025 ${cutLabelHistorical(cut)}). `) +
-    `Las CLUES sin histórico permanecen en los gráficos y conteos EDS. La relación no mide el porcentaje de adopción ni de unidades usuarias; se cuentan filas, no eventos deduplicados.`;
-}
-function rebuild() {
-  updateEntities();
-}
-function download() {
-  const s = filteredScenario(selected()),
-    cut = Number($("week").value);
-  const triple = s.id === "integral_triple";
-  const start = Number($("weekStart").value) || 1;
-  const view = $("view").value;
-  const rows = window.dashboardExportRows(s, cut);
-  const lines = [
-    [view === "monthly" ? "mes" : "semana_iso", "fecha_corte_2026", "fecha_corte_2025",
-      `${refName(s).toLowerCase()}_${s.sinba_year}`, ...(triple ? [`${refName(s).toLowerCase()}_2026`] : []),
-      `${edsName(s).toLowerCase()}_2026`].join(","),
-    ...rows.map(r => [
-      view === "monthly" ? r.month : r.week,
-      weekEnd(cut), weekEnd(cut, 2025),
-      view !== "monthly" && r.week === 53 && s.sinba_year === 2025 ? "" : r.sinba,
-      ...(triple ? [r.sinba2026] : []), r.eds
-    ].join(",")),
-  ];
-  const blob = new Blob(["\ufeff" + lines.join("\r\n")], {
-    type: "text/csv;charset=utf-8",
+    return rows;
+  }
+  const rows=Array.from({length:hi},(_,i)=>{
+    const w=i+1;
+    return {week:w,label:w===53&&p25?.week===53 ? (p26?.week===53?"Cierre25 / S53":"Cierre 25") :
+      "S"+padWeek(w)+(p26?.week===w&&p26.date===data.metadata.fecha_corte&&data.metadata.semana_final_parcial?"*":""),sinba:null,sinba2026:null,eds:null};
   });
-  const url = URL.createObjectURL(blob),
-    a = document.createElement("a");
-  a.href = url;
-  a.download = `adopcion_${s.area}_${view}_S${start}_S${cut}_${weekEnd(cut)}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
+  for(const [field,p,keys] of fields){
+    if(!p||(field!=="eds"&&!cohort.some(c=>hasReference(s,c,p.year))))continue;
+    let running=0;
+    for(let w=1;w<=p.week;w++){
+      let n=0;
+      for(const c of cohort)for(const k of keys)n+=sourceWeek(s,c,k,p,w)||0;
+      running+=n;
+      rows[w-1][field]=view==="cumulative"?running:n;
+    }
+  }
+  return rows.filter(r=>r.week>=lo);
+}
+function graphOption(s,rows) {
+  const series=[
+    {name:refName(s)+" 2025",key:"sinba",color:"#9F2241"},
+    {name:refName(s)+" 2026",key:"sinba2026",color:"#A57F2C"},
+    {name:edsName(s)+" "+names[s.eds_source]+" 2026",key:"eds",color:"#006657"}
+  ];
+  return {
+    animation:true,animationDuration:1000,animationDurationUpdate:500,
+    color:series.map(x=>x.color),
+    tooltip:{trigger:"axis",formatter:params=>"<strong>"+(params[0]?.axisValueLabel||"")+"</strong><br>"+
+      params.map(x=>x.marker+" "+x.seriesName+": <strong>"+(x.value==null?"No disponible":fmt(x.value))+"</strong>").join("<br>")},
+    legend:{top:4,type:"scroll",textStyle:{fontSize:12,color:"#264c42"}},
+    grid:{top:75,left:65,right:95,bottom:55,containLabel:true},
+    xAxis:{type:"category",boundaryGap:false,data:rows.map(r=>r.label),axisLabel:{fontSize:12,interval:rows.length>26?"auto":0}},
+    yAxis:{type:"value",min:0,name:"Registros",axisLabel:{formatter:v=>v>=1000000?(v/1000000).toFixed(1)+"M":v>=1000?Math.round(v/1000)+"k":v}},
+    series:series.map(x=>({name:x.name,type:"line",data:rows.map(r=>r[x.key]),
+      itemStyle:{color:x.color},lineStyle:{color:x.color,width:3},showSymbol:rows.filter(r=>r[x.key]!=null).length===1,
+      emphasis:{focus:"series"},endLabel:{show:true,formatter:({seriesName})=>seriesName,color:x.color,fontSize:10},
+      labelLayout:{moveOverlap:"shiftY"}}))
+  };
+}
+function render() {
+  const s=selected();
+  if(!s)return;
+  const ctx=comparisonContext(),view=$("view").value;
+  const first=snapshots(s,ctx.first),last=snapshots(s,ctx.last),a=first.total,b=last.total;
+  const specs=[["s25","sinba2025","ref25Cut",refName(s)+" 2025","historical"],
+    ["s26","sinba2026","ref26Cut",refName(s)+" 2026","current"],["eds","eds","edsCut",edsName(s)+" 2026","current"]];
+  $("ref25Title").textContent=refName(s)+" 2025 · acumulado";
+  $("ref26Title").textContent=refName(s)+" 2026 · acumulado";
+  $("edsTitle").textContent=edsName(s)+" 2026 · acumulado";
+  for(const [key,id,note,label,periodKey] of specs){
+    const p0=ctx.first[periodKey],p1=ctx.last[periodKey];
+    $(id).textContent=countText(b[key],!!p1);
+    $(note).textContent=p1?periodLabel(p1,true):"Fuera del año seleccionado";
+    if(ctx.mode==="cross"){
+      $(note+"Initial").textContent=key==="s25"?"Referencia seleccionada en 2025":
+        "Corte inicial: "+periodLabel(ctx.start);
+      $(note+"Delta").textContent=key==="s25"?"Base de comparación":
+        a.s25==null||b[key]==null?"Sin referencia comparable":"Dif. vs "+refName(s)+" 2025: "+deltaText(b[key]-a.s25);
+    }else{
+      $(note+"Initial").textContent=p0?periodLabel(p0)+": "+countText(a[key]):"Sin corte para este año";
+      $(note+"Delta").textContent=a[key]==null||b[key]==null?"—":"Variación: "+deltaText(b[key]-a[key]);
+    }
+  }
+  $("cohort").textContent=b.withEds==null?"No aplica":fmt(b.withEds);
+  $("cohortInitial").textContent=a.withEds==null?"Sin registros EDS 2025 en este tablero":
+    periodLabel(ctx.start)+": "+fmt(a.withEds)+" · Variación: "+deltaText(b.withEds-a.withEds);
+  $("shareTitle").textContent="Relación "+edsName(s)+" 2026 / "+refName(s)+" 2025";
+  $("share").textContent=b.p25==null?"No calculable":pct(b.p25/100);
+  $("shareExplanation").textContent=ctx.last.current?"Solo CLUES con volumen histórico en el corte elegido":"No se dispone de EDS 2025";
+  $("shareInitial").textContent=a.p25==null?"Corte inicial: no calculable":
+    "Inicial: "+pct(a.p25/100)+(b.p25!=null?" · Variación: "+(b.p25-a.p25).toFixed(1)+" p.p.":"");
+  $("mapSubtitle").textContent=edsName(s)+" 2026 / "+refName(s)+" 2025 · "+territoryCutCaption(ctx);
+  $("barsSubtitle").textContent=territoryCutCaption(ctx);
+  $("barsNote").textContent="Las barras comparten escala desde cero. No se suman sistemas ni años. El porcentaje usa las unidades con volumen histórico en el corte seleccionado.";
+  $("emptyNotice").hidden=b.clues!==0;
+  $("cohortWarning").hidden=b.withoutHistory25===0&&b.withoutHistory26===0;
+  $("cohortWarning").textContent=`${fmt(b.withoutHistory25)} CLUES sin histórico 2025 y ${fmt(b.withoutHistory26)} sin registros SINBA/SEUL 2026. Los registros EDS se conservan; el porcentaje histórico usa únicamente unidades con referencia válida en el corte.`;
+  $("filterNotice").textContent=`Universo EDS: ${fmt(b.clues)} CLUES en la selección · ${$("entity").selectedOptions[0].text} · ${$("clues").value==="ALL"?"todas las CLUES":$("clues").value}.`;
+  $("chartTitle").textContent=(view==="monthly"?"Evolución mensual":view==="cumulative"?"Evolución acumulada":"Evolución semanal")+" · "+s.area;
+  $("chartSubtitle").textContent=ctx.mode==="cross"?"Series alineadas por semana del año; 2025 y 2026 concluyen en sus cortes respectivos. "+pairCaption(ctx.last):
+    ctx.mode==="history"?"Histórico 2025 · "+periodLabel(ctx.start,true)+" → "+periodLabel(ctx.end,true):
+    "Semanas equivalentes · "+periodLabel(ctx.start,true)+" → "+periodLabel(ctx.end,true)+" · Referencia "+periodLabel(ctx.last.historical,true);
+  $("weekComparison").textContent="Inicial: "+periodLabel(ctx.start,true)+" · Final: "+periodLabel(ctx.end,true)+". "+
+    (ctx.mode==="cross"?"Comparación de acumulados desde el 1 de enero de cada año; no mide crecimiento entre duraciones iguales. El corte 2025 seleccionado es la referencia fija.":
+     "Cada corte acumula desde el 1 de enero. Variación = final menos inicial.")+
+    (ctx.end.year===2026&&ctx.end.date===data.metadata.fecha_corte&&data.metadata.semana_final_parcial?" * Semana 2026 parcial.":"");
+  const rows=plotRows(s,ctx,view);
+  chart.setOption(graphOption(s,rows),true);
+  renderTerritory(s,ctx,first,last);
+  $("executiveReading").textContent=comparisonText(s,ctx,a,b)+". "+
+    (b.p25==null?"No hay una relación histórica calculable en la selección.":
+     `El volumen ${edsName(s)} 2026 representa ${pct(b.p25/100)} de ${refName(s)} 2025 en ${fmt(b.hist25InCut)} CLUES con volumen histórico en el corte seleccionado. `)+
+    " Los conteos son filas, no eventos deduplicados. La relación no es una tasa de adopción de unidades.";
+}
+function rebuild(){updateEntities();}
+function download(){
+  const s=selected(),ctx=comparisonContext(),view=$("view").value,rows=plotRows(s,ctx,view);
+  const lines=[["periodo","corte_inicial","corte_final","referencia_2025","corte_2026",
+    refName(s).toLowerCase()+"_2025",refName(s).toLowerCase()+"_2026",edsName(s).toLowerCase()+"_2026"].join(","),
+    ...rows.map(r=>[r.label,ctx.start.date,ctx.end.date,ctx.last.historical?.date||"",ctx.last.current?.date||"",
+      r.sinba??"",r.sinba2026??"",r.eds??""].join(","))];
+  const url=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=`adopcion_${s.area}_${view}_${ctx.start.date}_${ctx.end.date}.csv`;a.click();URL.revokeObjectURL(url);
 }
 async function init() {
   try {
@@ -615,7 +460,7 @@ async function init() {
     details = await d.json();
     auditDetails = await ad.json();
     monthlyDetails = await md.json();
-    if (data.metadata?.version_corte !== 2 ||
+    if (data.metadata?.version_corte !== 3 ||
         !data.metadata.id_proceso ||
         [quality, details, auditDetails, monthlyDetails].some(
           x => x.metadata?.id_proceso !== data.metadata.id_proceso
@@ -698,22 +543,11 @@ async function init() {
     } catch (error) {
       console.warn("No se pudo cargar el catálogo de unidades:", error);
     }
-    $("week").replaceChildren(
-      ...Array.from(
-        { length: last },
-        (_, i) =>
-          new Option(weekLabel(i + 1) + " · " + dateText(weekEnd(i + 1)), String(i + 1)),
-      ),
-    );
-    $("weekStart").replaceChildren(
-      ...Array.from(
-        { length: last },
-        (_, i) =>
-          new Option(weekLabel(i + 1) + " · " + dateText(weekStartDate(i + 1)), String(i + 1)),
-      ),
-    );
-    $("weekStart").value = "1";
-    $("week").value = String(last);
+    const opts = () => availablePeriods().map(p=>new Option(periodLabel(p,true),p.year+"-"+padWeek(p.week)));
+    $("week").replaceChildren(...opts());
+    $("weekStart").replaceChildren(...opts());
+    $("weekStart").value="2026-01";
+    $("week").value="2026-"+padWeek(last);
     $("group").addEventListener("change", () => {
       $("entity").value = "ALL";
       $("clues").value = "ALL";
@@ -723,11 +557,10 @@ async function init() {
       $(id).addEventListener("change", id === "area" ? rebuild : render);
     for (const id of ["weekStart", "week"])
       $(id).addEventListener("change", () => {
-        const first = Number($("weekStart").value),
-          lastWeek = Number($("week").value);
-        if (first > lastWeek) {
-          if (id === "weekStart") $("week").value = String(first);
-          else $("weekStart").value = String(lastWeek);
+        const first = parsePeriod($("weekStart").value), lastWeek = parsePeriod($("week").value);
+        if (first.date > lastWeek.date) {
+          if (id === "weekStart") $("week").value = $("weekStart").value;
+          else $("weekStart").value = $("week").value;
         }
         render();
       });
@@ -736,6 +569,7 @@ async function init() {
     $("clues").addEventListener("change", render);
     $("csv").addEventListener("click", download);
     $("barSort").addEventListener("change", render);
+    $("territoryCut").addEventListener("change", render);
     $("resetFilters").addEventListener("click", () => {
       $("group").value = "general";
       $("area").value = "Consulta externa";
@@ -745,8 +579,9 @@ async function init() {
       $("clues").value = "ALL";
       $("cluesSearch").value = "";
       $("view").value = "weekly";
-      $("weekStart").value = "1";
-      $("week").value = String(last);
+      $("territoryCut").value = "final";
+      $("weekStart").value = "2026-01";
+      $("week").value = "2026-"+padWeek(last);
       render();
     });
     rebuild();
@@ -754,7 +589,7 @@ async function init() {
     if (window.setupReports) window.setupReports();
     $("updatedAt").textContent = dateText(data.metadata.fecha_corte);
     $("status").textContent =
-      `Corte: ${dateText(data.metadata.fecha_corte)} · Referencia 2025: ${dateText(data.metadata.fecha_corte_2025)} · Procesado: ${dateText(data.metadata.fecha_proceso)} · El corte es el límite de fechas clínicas, no certifica la cobertura de cada fuente.
+      `Corte: ${dateText(data.metadata.fecha_corte)} · Histórico 2025: 01/01–31/12 · Procesado: ${dateText(data.metadata.fecha_proceso)} · El corte es el límite de fechas clínicas, no certifica la cobertura de cada fuente.
       ${data.metadata.semana_final_parcial ? "* La última semana incluye solo los días transcurridos hasta la fecha de corte." : ""}`;
   } catch (e) {
     $("status").textContent = "Error: " + e.message;
@@ -763,24 +598,17 @@ async function init() {
 }
 document.addEventListener("DOMContentLoaded", init);
 
-window.dashboardState = () => ({
-  data,
-  quality,
-  territory: territoryValues(selected(), Number($("week").value)),
-  selected: filteredScenario(selected()),
-  filteredScenarios: [selected(), ...visibleScenarios($("area").value)]
-    .filter(Boolean)
-    .map(filteredScenario),
-  selectedClues: matchingClues($("area").value),
-  group: $("group").value,
-  start: Number($("weekStart").value),
-  cut: Number($("week").value),
-  cutDate: weekEnd(Number($("week").value)),
-  historyCutDate: weekEnd(Number($("week").value), 2025),
-  plotPeriod: periodLabel(Number($("weekStart").value), Number($("week").value)),
-  view: $("view").value,
-});
-
+window.dashboardState = () => {
+  const s=selected(),ctx=comparisonContext();
+  const first=snapshots(s,ctx.first),last=snapshots(s,ctx.last);
+  return {data,quality,group:$("group").value,selected:s,selectedClues:matchingClues(s.area),
+    territory:($("territoryCut").value==="initial"?first:last).entities,
+    territoryCaption:territoryCutCaption(ctx),
+    comparisonText:comparisonText(s,ctx,first.total,last.total),
+    start:periodLabel(ctx.start),cut:periodLabel(ctx.end),
+    initialDate:ctx.start.date,cutDate:ctx.end.date,historyCutDate:ctx.last.historical?.date||"—",
+    plotPeriod:"Inicial "+ctx.start.date+" · Final "+ctx.end.date,view:$("view").value};
+};
 function renderAudit() {
   if (!auditDetails || !details) return;
   const areaName = $("area").value,
@@ -832,27 +660,7 @@ function renderAudit() {
   }. Las filas sin CLUES no pueden asignarse a una entidad y se documentan en el resumen global.`;
 }
 
-window.dashboardExportRows = (s, cut) => {
-  const v = $("view").value,
-    start = Number($("weekStart").value) || 1;
-  if (v === "monthly")
-    return monthlyRows(s, cut, start);
-  if (v === "cumulative") {
-    let a = 0,
-      b = 0,
-      c = 0;
-    return s.series
-      .filter((r) => r.week <= cut)
-      .map((r) => ({
-        week: r.week,
-        sinba: (a += r.sinba),
-        eds: (b += r.eds),
-        sinba2026: (c += r.sinba2026 || 0),
-      }))
-      .filter((r) => r.week >= start);
-  }
-  return s.series.filter((r) => r.week >= start && r.week <= cut);
-};
+window.dashboardExportRows = s => plotRows(s,comparisonContext(),$("view").value);
 
 // El mapa utiliza GeoJSON estatal; se conserva un estado informativo si la red no permite obtenerlo.
 const MAP_NAMES = {
@@ -928,7 +736,7 @@ async function loadMexicoMap() {
       echarts.registerMap("mexico_eds", geo);
       mapReady = true;
       $("mapStatus").textContent =
-        "Seleccione una entidad en el mapa para filtrar los resultados. El 100% indica igualdad de volúmenes, no adopción completa.";
+        "Seleccione una entidad en el mapa para filtrar los resultados. El 100% indica igualdad de volúmenes, no adopción completa. Gris: sin relación calculable.";
       mapChart.on("click", (p) => {
         const c = geoCode(p.name);
         if (c) {
@@ -945,57 +753,12 @@ async function loadMexicoMap() {
   $("mapStatus").textContent =
     "Mapa no disponible: coloque el GeoJSON de las 32 entidades en assets/mexico_estados.geojson (ver README). El gráfico de barras continúa funcionando.";
 }
-function territoryValues(s, cut) {
-  const area = details.areas[s.area] || {},
-    entity = $("entity").value,
-    clue = $("clues").value,
-    weekIds = s.series.filter((r) => r.week <= cut).map((r) => r.week);
-  const out = {};
-  for (const c of Object.keys(area)) {
-    if (
-      !inGroup(c) ||
-      (entity !== "ALL" && !c.startsWith(entity)) ||
-      (clue !== "ALL" && clue !== c)
-    )
-      continue;
-    const prefix = c.slice(0, 2),
-      o =
-        out[prefix] ||
-        (out[prefix] = {
-          code: prefix,
-          name: ENTITY_NAMES[prefix] || prefix,
-          s25: 0,
-          s26: 0,
-          eds: 0,
-          clues: 0,
-          withEds: 0,
-        });
-    o.clues++;
-    const src = area[c],
-      e = src[s.eds_source] || {};
-    let ec = 0;
-    for (const w of weekIds) {
-      for (const k of s.sinba_sources) {
-        o.s25 += (src[k] || {})[`2025-${w}`] || 0;
-        o.s26 += (src[k] || {})[`2026-${w}`] || 0;
-      }
-      ec += e[`2026-${w}`] || 0;
-    }
-    o.eds += ec;
-    if (ec > 0) o.withEds++;
-  }
-  return Object.values(out).map((o) => {
-    const h25 = historicalComparison(s, 2025, cut, o.code);
-    const h26 = historicalComparison(s, 2026, cut, o.code);
-    return { ...o, comparable25: h25.comparable, comparable26: h26.comparable,
-      withoutHistory25: h25.withoutHistory, withoutHistory26: h26.withoutHistory,
-      p25: h25.ratio, p26: h26.ratio };
-  });
-}
-function renderTerritory(s, cut) {
-  if (!barChart) return;
-  const values = territoryValues(s, cut),
-    sort = $("barSort").value;
+function renderTerritory(s,ctx,initial,final) {
+  if(!barChart)return;
+  const first=initial.entities,last=final.entities;
+  const byInitial=Object.fromEntries(first.map(v=>[v.code,v]));
+  const byFinal=Object.fromEntries(last.map(v=>[v.code,v]));
+  const values=($("territoryCut").value==="initial"?first:last).slice(),sort=$("barSort").value;
   values.sort((a, b) =>
     sort === "alpha"
       ? a.name.localeCompare(b.name, "es")
@@ -1007,8 +770,19 @@ function renderTerritory(s, cut) {
     const porcentaje = (v) =>
       v === null || v === undefined ? "No calculable" : `${v.toFixed(1)}%`;
 
+    const first = byInitial[o.code], last = byFinal[o.code];
+    const compareVolume = key => {
+      if(ctx.mode==="cross"){
+        if(key==="s25")return countText(last.s25)+" (referencia inicial)";
+        if(last[key]==null)return "No disponible";
+        return countText(last[key])+(last.s25==null?"":" (dif. vs 2025: "+deltaText(last[key]-last.s25)+")");
+      }
+      const isAvailable=key==="s25"||ctx.mode!=="history";
+      return countText(first[key],isAvailable)+" → "+countText(last[key],isAvailable)+
+        (first[key]!=null&&last[key]!=null?" (Δ "+deltaText(last[key]-first[key])+")":"");
+    };
     return `
-      <div style="max-width:340px;line-height:1.5;white-space:normal;">
+      <div style="max-width:370px;line-height:1.5;white-space:normal;">
         <strong style="font-size:14px;">${o.name}</strong>
   
         <div style="margin-top:8px;font-weight:600;">
@@ -1020,7 +794,7 @@ function renderTerritory(s, cut) {
           CLUES EDS incluidas, con o sin histórico ${refName(s)}.
         </div>
   
-        <div>CLUES con EDS: <b>${fmt(o.withEds)}</b></div>
+        <div>CLUES con EDS: <b>${countText(o.withEds,o.withEds!=null)}</b></div>
         <div>Sin histórico 2025: <b>${fmt(o.withoutHistory25)}</b></div>
         <div>Sin histórico 2026: <b>${fmt(o.withoutHistory26)}</b></div>
         <div style="font-size:11px;color:#66736d;">
@@ -1029,27 +803,27 @@ function renderTerritory(s, cut) {
   
         <hr style="border:0;border-top:1px solid #e5e9e6;">
   
-        <div style="font-weight:600;">Volumen de registros</div>
-        <div>${refName(s)} 2025: <b>${o.comparable25 ? fmt(o.s25) : "Sin histórico"}</b></div>
-        <div>${refName(s)} 2026: <b>${o.comparable26 ? fmt(o.s26) : "Sin histórico"}</b></div>
-        <div>${edsName(s)} 2026: <b>${fmt(o.eds)}</b></div>
+        <div style="font-weight:600;">Acumulado ${periodLabel(ctx.start)} → ${periodLabel(ctx.end)}</div>
+        <div>${refName(s)} 2025: <b>${compareVolume("s25")}</b></div>
+        <div>${refName(s)} 2026: <b>${compareVolume("s26")}</b></div>
+        <div>${edsName(s)} 2026: <b>${compareVolume("eds")}</b></div>
   
         <hr style="border:0;border-top:1px solid #e5e9e6;">
   
         <div style="font-weight:600;">Relación de volúmenes</div>
-        <div>EDS / ${refName(s)} 2025: <b>${porcentaje(o.p25)}</b></div>
-        <div>EDS / ${refName(s)} 2026: <b>${porcentaje(o.p26)}</b></div>
+        <div>${edsName(s)} / ${refName(s)} 2025: <b>${porcentaje(first.p25)} → ${porcentaje(last.p25)}</b></div>
+        <div>${edsName(s)} / ${refName(s)} 2026: <b>${porcentaje(first.p26)} → ${porcentaje(last.p26)}</b></div>
   
         <div style="margin-top:8px;font-size:11px;color:#66736d;">
           Los porcentajes se calculan únicamente con CLUES que tienen referencia ${refName(s)} del año correspondiente; no miden adopción EDS.
-          Los valores corresponden al corte temporal aplicado al mapa.
+          El color y las barras representan el corte territorial mostrado; las flechas comparan ambos cortes.
         </div>
       </div>
     `;
   };
   // Una sola escala absoluta: SINBA 2025 como referencia, ${edsName(s)} 2026 desde cero,
   // y SINBA 2026 como marca horizontal. Nunca apilar volúmenes entre años.
-  const maxValue = Math.max(1, ...values.flatMap((v) => [v.s25, v.s26, v.eds]));
+  const maxValue = Math.max(1, ...last.flatMap((v) => [v.s25, v.s26, v.eds]));
   const columnWidth = 76,
     step = 112;
   const plot = $("entityBars");
@@ -1059,14 +833,14 @@ function renderTerritory(s, cut) {
   plot.style.height = "440px";
   barChart.resize();
   const barData = values.map((v) => ({
-    value: v.comparable25 ? v.s25 : null,
+    value: v.s25,
     itemStyle: { color: "#f1c7d7", borderRadius: [5, 5, 0, 0] },
   }));
   const edsData = values.map((v) => ({
     value: v.eds,
     itemStyle: { color: "#9bd1bd", borderRadius: [4, 4, 0, 0] },
   }));
-  const markData = values.flatMap((v, i) => v.comparable26 ? [[i, v.s26]] : []);
+  const markData = values.flatMap((v, i) => v.s26 != null ? [[i, v.s26]] : []);
   const legendNames = [`${refName(s)} 2025`, `${edsName(s)} 2026`, `${refName(s)} 2026`];
   barChart.setOption(
     {
@@ -1093,7 +867,7 @@ function renderTerritory(s, cut) {
         trigger: "axis",
         axisPointer: { type: "shadow" },
         formatter: (params) => {
-          const i = params.find((p) => p.dataIndex !== undefined)?.dataIndex;
+          const i = params.find(p=>p.seriesType==="bar")?.dataIndex ?? params.find(p=>p.seriesType==="custom")?.value?.[0];
           return i === undefined ? "" : tooltip(values[i]);
         },
       },
@@ -1244,41 +1018,3 @@ function renderTerritory(s, cut) {
   }
 }
 
-// Comparación de cortes acumulados (el primer corte incluye su propia semana).
-function renderWeekComparison(s, start, end) {
-  const series = s.series.filter((r) => r.week <= end);
-  const sums = (cut, key) =>
-    series.filter((r) => r.week <= cut).reduce((v, r) => v + (r[key] || 0), 0);
-  const format = (key, label) => {
-    if (key !== "eds" && !historicalComparison(s, key === "sinba" ? 2025 : 2026, end).comparable) return `${label}: Sin histórico`;
-    const initial = sums(start, key),
-      final = sums(end, key),
-      delta = final - initial;
-    return `${label}: ${weekLabel(start)} ${fmt(
-      initial,
-    )} → ${weekLabel(end)} ${fmt(final)} (incremento +${fmt(
-      delta,
-    )})`;
-  };
-  const weekComparisonElement = $("weekComparison");
-
-  if (weekComparisonElement) {
-    $("weekComparison").textContent = [
-      format("sinba", `${refName(s)} 2025`),
-      format("sinba2026", `${refName(s)} 2026`),
-      format("eds", `${edsName(s)} 2026`),
-    ].join("  |  ") + " · Acumulados desde el 1 de enero";
-  }
-
-  // La sección de auditoría está oculta actualmente.
-  // Solo actualizar su nota si el elemento existe.
-  const auditWeekNoteElement = $("auditWeekNote");
-
-  if (auditWeekNoteElement) {
-    auditWeekNoteElement.textContent =
-      `Semanas seleccionadas: S${String(start).padStart(2, "0")}–` +
-      `S${String(end).padStart(2, "0")}. ` +
-      `La auditoría por CLUES se actualiza con los filtros de unidad, grupo y entidad, ` +
-      `pero sus cifras corresponden al procesamiento completo, no al intervalo seleccionado.`;
-  }
-}

@@ -202,7 +202,7 @@ def period_mask(dates, end, eds_only=False):
     if eds_only:
         return current
     historical = dates.ge(pd.Timestamp("2025-01-01")) & dates.lt(
-        pd.Timestamp(historical_end(end)) + pd.Timedelta(days=1)
+        pd.Timestamp("2026-01-01")
     )
     return current | historical
 
@@ -234,6 +234,7 @@ def read_source(key, cfg, root, end):
         raise ValueError(f"{key}: un mismo archivo está declarado más de una vez")
     counts = {}
     monthly_counts = {}
+    equivalent_monthly = {}
     eds_only = key.startswith("eds_") or key == "pheds_urgencias"
     stats = {
         "total": 0,
@@ -324,6 +325,9 @@ def read_source(key, cfg, root, end):
                 iso = d["fecha"].dt.isocalendar()
                 d["year"] = d["fecha"].dt.year.astype(int)
                 d["week"] = iso.week.astype(int)
+                # 29–31 diciembre 2025 son ISO 2026-S01. Mantenerlos en 2025
+                # en un cierre anual separado; NO presentarlos como S53 ISO.
+                d.loc[(d["year"] == 2025) & (iso.year != 2025), "week"] = 53
                 for (c, y, w), n in (
                     d.groupby(["clues", "year", "week"], sort=False).size().items()
                 ):
@@ -340,12 +344,24 @@ def read_source(key, cfg, root, end):
                     monthly_counts[(str(c), int(y), int(m), int(w))] = monthly_counts.get(
                         (str(c), int(y), int(m), int(w)), 0
                     ) + int(n)
+                # Para la vista de semanas equivalentes de 2026 conservamos
+                # únicamente el detalle del tramo de la semana 2025 parcial.
+                ref_end = historical_end(end)
+                if end.isoweekday() != 7 and end.isocalendar().week <= 52:
+                    ref_week = ref_end.isocalendar().week
+                    partial = d.loc[(d["year"] == 2025) & (d["week"] == ref_week) &
+                                    (d["fecha"] < pd.Timestamp(ref_end) + pd.Timedelta(days=1))]
+                    for (c, y, m, w), n in partial.groupby(
+                        ["clues", "calendar_year", "month", "week"], sort=False
+                    ).size().items():
+                        k = (str(c), int(y), int(m), int(w))
+                        equivalent_monthly[k] = equivalent_monthly.get(k, 0) + int(n)
         print(f"{key}: {path.name} leído")
     if stats["total"] > stats["fecha_nula"] and stats["fecha_invalida"] == stats["total"]:
         raise ValueError(
             f"{key}: ninguna fecha no nula pudo interpretarse; no se actualizarán los JSON"
         )
-    return counts, stats, audit_by_clues, monthly_counts
+    return counts, stats, audit_by_clues, monthly_counts, equivalent_monthly
 
 
 def last_full_sunday(today):
@@ -369,10 +385,13 @@ def build(config_path, as_of=None):
     maxweek = end.isocalendar().week
     end25 = historical_end(end)
     cut_meta = {
-        "version_corte": 2,
+        "version_corte": 3,
         "id_proceso": uuid.uuid4().hex,
         "fecha_corte": end.isoformat(),
         "fecha_corte_2025": end25.isoformat(),
+        "fecha_fin_historico_2025": "2025-12-31",
+        "ultima_semana_iso_2025": 52,
+        "cierre_anual_2025": 53,
         "ultima_semana_iso": maxweek,
         "semana_final_parcial": end.isoweekday() != 7,
     }
@@ -385,6 +404,7 @@ def build(config_path, as_of=None):
     quality = {}
     audit_clues = {}
     monthly_grouped = {}
+    equivalent_grouped = {}
     # Validar todas las rutas antes de leer registros.
     errors = []
     for k in sorted(DATES):
@@ -399,7 +419,7 @@ def build(config_path, as_of=None):
     if errors:
         raise FileNotFoundError("Fuentes faltantes:\n" + "\n".join(errors))
     for k in sorted(DATES):
-        grouped[k], quality[k], audit_clues[k], monthly_grouped[k] = read_source(
+        grouped[k], quality[k], audit_clues[k], monthly_grouped[k], equivalent_grouped[k] = read_source(
             k, sources[k], root, end
         )
     cohorts = {}
@@ -463,7 +483,7 @@ def build(config_path, as_of=None):
             for key in left + [right]:
                 values = {}
                 for (c, y, w), n in grouped[key].items():
-                    if c == clues and y in (2025, 2026) and 1 <= w <= maxweek:
+                    if c == clues and y in (2025, 2026) and 1 <= w <= (53 if y == 2025 else maxweek):
                         values[f"{y}-{w}"] = n
                 if values:
                     detalle_clues[area][clues][key] = values
@@ -472,10 +492,13 @@ def build(config_path, as_of=None):
     out.mkdir(parents=True, exist_ok=True)
     # Meses calendario exactos; no se infieren a partir de semanas ISO.
     detalle_mensual = {}
+    equivalente_2025 = {}
     for area, (left, right) in AREA.items():
         detalle_mensual[area] = {}
+        equivalente_2025[area] = {}
         for clue in sorted(cohorts[area]):
             detalle_mensual[area][clue] = {}
+            equivalente_2025[area][clue] = {}
             for key in left + [right]:
                 values = {}
                 for (c, y, m, w), n in monthly_grouped[key].items():
@@ -483,12 +506,20 @@ def build(config_path, as_of=None):
                         values[f"{y}-{m:02d}-{w:02d}"] = n
                 if values:
                     detalle_mensual[area][clue][key] = values
+                equiv = {
+                    f"{y}-{m:02d}-{w:02d}": n
+                    for (c, y, m, w), n in equivalent_grouped[key].items()
+                    if c == clue
+                }
+                if equiv:
+                    equivalente_2025[area][clue][key] = equiv
     (out / "detalle_mensual.json").write_text(
         json.dumps(
             {
                 "metadata": cut_meta,
                 "areas": detalle_mensual,
-                "nota": "Conteos por mes calendario y semana ISO (AAAA-MM-SS), con corte exacto por año.",
+                "equivalente_2025": equivalente_2025,
+                "nota": "Conteos por mes calendario y semana ISO (AAAA-MM-SS). En 2025, 53 representa exclusivamente el cierre anual 29–31 diciembre, no una semana ISO. equivalente_2025 guarda el tramo parcial de la semana de referencia.",
             },
             ensure_ascii=False,
             separators=(",", ":"),
@@ -501,9 +532,9 @@ def build(config_path, as_of=None):
             {
                 "week": w,
                 "sinba": sum(weekly[k].get((year, w), 0) for k in left),
-                "eds": weekly[right].get((2026, w), 0),
+                "eds": weekly[right].get((2026, w), 0) if w <= maxweek else None,
             }
-            for w in range(1, maxweek + 1)
+            for w in range(1, (53 if year == 2025 else maxweek) + 1)
         ]
         results.append(
             {
@@ -517,7 +548,7 @@ def build(config_path, as_of=None):
                 "clues_universo_eds": len(cohorts[area]),
                 "series": series,
                 "sinba_total": sum(r["sinba"] for r in series),
-                "eds_total": sum(r["eds"] for r in series),
+                "eds_total": sum(r["eds"] or 0 for r in series),
             }
         )
     meta = {

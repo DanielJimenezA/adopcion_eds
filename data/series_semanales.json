@@ -1,12 +1,15 @@
 {
   "metadata": {
-    "version_corte": 2,
-    "id_proceso": "78570d8219514878b6ca7737981bfb6f",
+    "version_corte": 3,
+    "id_proceso": "a31bebae59f04332a3d16d83c229d7f5",
     "fecha_corte": "2026-12-17",
     "fecha_corte_2025": "2025-12-18",
+    "fecha_fin_historico_2025": "2025-12-31",
+    "ultima_semana_iso_2025": 52,
+    "cierre_anual_2025": 53,
     "ultima_semana_iso": 51,
     "semana_final_parcial": true,
-    "fecha_proceso": "2026-12-18",
+    "fecha_proceso": "2026-12-21",
     "ultima_semana_completa": "2026-12-13",
     "semana_iso_anio": 2026,
     "metodo_cruce": "Universo EDS por área: todas las CLUES con actividad EDS 2026, sin exigir histórico SINBA",
@@ -277,11 +280,21 @@
         },
         {
           "week": 51,
-          "sinba": 47687,
+          "sinba": 61147,
           "eds": 21673
+        },
+        {
+          "week": 52,
+          "sinba": 29880,
+          "eds": null
+        },
+        {
+          "week": 53,
+          "sinba": 14723,
+          "eds": null
         }
       ],
-      "sinba_total": 3649948,
+      "sinba_total": 3708011,
       "eds_total": 759818
     },
     {
@@ -551,11 +564,21 @@
         },
         {
           "week": 51,
-          "sinba": 57657,
+          "sinba": 74206,
           "eds": 21673
+        },
+        {
+          "week": 52,
+          "sinba": 35339,
+          "eds": null
+        },
+        {
+          "week": 53,
+          "sinba": 17429,
+          "eds": null
         }
       ],
-      "sinba_total": 4475873,
+      "sinba_total": 4545190,
       "eds_total": 759818
     },
     {
@@ -1367,11 +1390,21 @@
         },
         {
           "week": 51,
-          "sinba": 2780,
+          "sinba": 4311,
           "eds": 677
+        },
+        {
+          "week": 52,
+          "sinba": 2730,
+          "eds": null
+        },
+        {
+          "week": 53,
+          "sinba": 1434,
+          "eds": null
         }
       ],
-      "sinba_total": 224025,
+      "sinba_total": 229720,
       "eds_total": 50083
     },
     {
@@ -1639,11 +1672,21 @@
         },
         {
           "week": 51,
-          "sinba": 3060,
+          "sinba": 4709,
           "eds": 677
+        },
+        {
+          "week": 52,
+          "sinba": 3009,
+          "eds": null
+        },
+        {
+          "week": 53,
+          "sinba": 1584,
+          "eds": null
         }
       ],
-      "sinba_total": 243004,
+      "sinba_total": 249246,
       "eds_total": 50083
     },
     {
@@ -2453,11 +2496,21 @@
         },
         {
           "week": 51,
-          "sinba": 5617,
+          "sinba": 8775,
           "eds": 2670
+        },
+        {
+          "week": 52,
+          "sinba": 6873,
+          "eds": null
+        },
+        {
+          "week": 53,
+          "sinba": 3422,
+          "eds": null
         }
       ],
-      "sinba_total": 488305,
+      "sinba_total": 501758,
       "eds_total": 140956
     },
     {
@@ -2995,11 +3048,21 @@
         },
         {
           "week": 51,
-          "sinba": 9382,
+          "sinba": 16586,
           "eds": 5139
+        },
+        {
+          "week": 52,
+          "sinba": 16522,
+          "eds": null
+        },
+        {
+          "week": 53,
+          "sinba": 6647,
+          "eds": null
         }
       ],
-      "sinba_total": 1634487,
+      "sinba_total": 1664860,
       "eds_total": 265959
     },
     {
